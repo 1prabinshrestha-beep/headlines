@@ -874,7 +874,7 @@ function drawDeck(){const n=dk.list.length,stg=$("#stage");$("#prog").innerHTML=
  const tot=dk.list.filter(x=>!x.ad).length;
  if(dk.i>=n){$("#dcount").textContent="";stg.innerHTML=`<article class="scard done cur"><div style="font-size:3.4rem">✅</div><h2>${L("You're all caught up!","आजको लागि यति नै!")}</h2><p>${L(`${tot} stories read`,`${dev(tot)} समाचार पढियो`)}</p><div class="row" style="justify-content:center;margin-top:10px"><button id="dagain" style="flex:0">${L("Start over","फेरि सुरु")}</button><button class="btn-p" id="ddone" style="flex:0">${L("Back to feed","फिडमा फर्कनुहोस्")}</button></div></article>`;
   $("#dagain").onclick=()=>{dk.i=0;drawDeck()};$("#ddone").onclick=endDay;["ddis","dcm","dlike","dnext"].forEach(id=>$("#"+id).classList.add("hidden"));$("#dprev").disabled=false;return}
- const s=dk.list[dk.i];if(s.ad&&window.nativeAds&&nativeAds.ready&&!s.shown){s.shown=true;nativeAds.interstitial()}["ddis","dcm","dlike"].forEach(id=>$("#"+id).classList.toggle("hidden",!!s.ad));$("#dnext").classList.remove("hidden");
+ const s=dk.list[dk.i];["ddis","dcm","dlike"].forEach(id=>$("#"+id).classList.toggle("hidden",!!s.ad));$("#dnext").classList.remove("hidden");
  const v=s.ad?0:((st.eng[s.id]&&st.eng[s.id].voters||{})[voterId()]||0);$("#dlike").classList.toggle("on",v===1);$("#ddis").classList.toggle("on",v===-1);
  $("#dcount").textContent=s.ad?L("Ad","विज्ञापन"):`${num(dk.list.slice(0,dk.i+1).filter(x=>!x.ad).length)}/${num(tot)}`;
  stg.innerHTML=(dk.list[dk.i+1]?sCard(dk.list[dk.i+1],"next"):"")+sCard(s,"cur");
@@ -886,7 +886,7 @@ function deckGo(d,fly){if(dk.busy)return;const cur=$("#stage .scard.cur");if(d<0
  setTimeout(()=>{dk.i+=d;dk.busy=false;drawDeck()},230)}
 function deckVote(val){if(dk.busy)return;const s=dk.list[dk.i];if(!s)return;if(s.ad)return deckGo(1,val===1?"right":"left");setVote(s.id,val,false);
  toast(val===1?"👍 "+L("Liked","मन पर्‍यो"):"👎 "+L("Disliked","मन परेन"));deckGo(1,val===1?"right":"left")}
-function deckComment(){if(dk.busy)return;const s=dk.list[dk.i];if(!s||s.ad)return;const cur=$("#stage .scard.cur");if(cur)cur.style.transform="";openStory(s.id);
+function deckComment(){if(dk.busy)return;const s=dk.list[dk.i];if(!s)return;if(s.ad)return deckGo(1,"up");const cur=$("#stage .scard.cur");if(cur)cur.style.transform="";openStory(s.id);
  setTimeout(()=>{const c=$("#cmts");if(c)c.scrollIntoView({behavior:"smooth"});const t=$("#cTx");if(t)setTimeout(()=>t.focus(),350)},320)}
 function wireSwipe(el){if(!el)return;let pid=null,x0=0,y0=0,dx=0,dy=0;const st1=el.querySelector(".stamp.lk"),st2=el.querySelector(".stamp.dl"),st3=el.querySelector(".stamp.cm");
  const up=()=>-dy>Math.abs(dx);
@@ -1044,9 +1044,9 @@ function aAds(p){const a=st.ads,{r,tot}=adReport(),badge={live:"g",scheduled:"b"
  <label>Ad code (HTML / &lt;script&gt; from your network)</label><textarea id="acode" rows="6" style="font-family:monospace;font-size:.82rem" placeholder="&lt;script src=&quot;https://network.example/ad.js&quot; data-zone=&quot;123&quot;&gt;&lt;/script&gt;">${esc(a.netCode)}</textarea>
  <div class="row"><div><label>Ad height (px)</label><input id="ah" type="number" min="50" max="800" value="${a.netHeight}"></div><div></div></div>
  <p class="note">The code runs inside a sealed frame, so it can't read your users' data or change the app.</p></div>
- <div class="card"><h3 style="margin-top:0">📱 Android app ads (Google AdMob)</h3><p class="note">AdSense isn't allowed inside apps. In the Android app your sponsor ads fill the slots inside the feed and inside a story, and AdMob shows a full-screen ad between Start the Day cards. There is no floating banner. Leave IDs empty while testing — Google's test ads are used. ${isNative()?"✅ Running in the Android app.":"These settings take effect in the Android app."}</p>
+ <div class="card"><h3 style="margin-top:0">📱 Android app ads (Google AdMob)</h3><p class="note">AdSense isn't allowed inside apps. In the Android app your sponsor ads fill the slots inside the feed and inside a story, and in Start the Day they appear as their own swipeable card between stories. There is no floating banner and no full-screen ad. Leave IDs empty while testing — Google's test ads are used. ${isNative()?"✅ Running in the Android app.":"These settings take effect in the Android app."}</p>
  <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="amOn" ${a.admobOn?"checked":""} style="width:auto;min-height:0"> Show AdMob ads in the Android app</label>
- <div class="row"><div><label>Banner ad unit ID (unused)</label><input id="amB" placeholder="ca-app-pub-…/…" value="${esc(a.admobBanner)}"></div><div><label>Interstitial ad unit ID</label><input id="amI" placeholder="ca-app-pub-…/…" value="${esc(a.admobInter)}"></div></div>
+ <div class="row"><div><label>Banner ad unit ID (unused)</label><input id="amB" placeholder="ca-app-pub-…/…" value="${esc(a.admobBanner)}"></div><div><label>Interstitial ad unit ID (unused)</label><input id="amI" placeholder="ca-app-pub-…/…" value="${esc(a.admobInter)}"></div></div>
  <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="amT" ${a.admobTest?"checked":""} style="width:auto;min-height:0"> Test mode (turn off only for the Play Store release)</label>
  <p class="note">Your AdMob <b>App ID</b> goes in <code>android/app/src/main/AndroidManifest.xml</code> (see README).</p></div>
  <div class="card"><h3 style="margin-top:0">Frequency</h3><div class="row"><div><label>Feed: one ad every N stories</label><input id="aev" type="number" min="2" max="20" value="${a.every}"></div><div><label>Start the Day: one ad every N cards</label><input id="adv" type="number" min="2" max="10" value="${a.deckEvery}"></div></div>
@@ -1152,11 +1152,10 @@ function isNative(){const C=window.Capacitor;return!!(C&&C.isNativePlatform&&C.i
  if(P.App)P.App.addListener("appUrlOpen",ev=>{try{const id=new URL(ev.url).searchParams.get("story");if(id&&findStory(id))openStory(id)}catch(e){}});
  /* native share sheet instead of the web share buttons */
  /* AdMob (Google test IDs are used when no unit ID is set or test mode is on) */
- const TEST_B="ca-app-pub-3940256099942544/6300978111",TEST_I="ca-app-pub-3940256099942544/1033173712";
- window.nativeAds={ready:false,async init(){if(!P.AdMob)return;try{await P.AdMob.initialize({initializeForTesting:!!st.ads.admobTest});this.ready=true;this.refresh()}catch(e){}},
+  window.nativeAds={ready:false,async init(){if(!P.AdMob)return;try{await P.AdMob.initialize({initializeForTesting:!!st.ads.admobTest});this.ready=true;this.refresh()}catch(e){}},
   /* No docked banner: ads belong inside the feed, inside a story and between swipe cards. */
   async refresh(){document.documentElement.classList.remove("hasbanner");try{await P.AdMob.removeBanner()}catch(e){}},
-  async interstitial(){const a=st.ads;if(!this.ready||!a.enabled||!a.admobOn)return false;try{await P.AdMob.prepareInterstitial({adId:(!a.admobTest&&a.admobInter)||TEST_I,isTesting:!!a.admobTest});await P.AdMob.showInterstitial();return true}catch(e){return false}}};
+  async interstitial(){return false}};
  nativeAds.init();
  if(P.LocalNotifications){P.LocalNotifications.addListener("localNotificationActionPerformed",ev=>{const x=ev&&ev.notification&&ev.notification.extra;if(x&&x.action==="sod")startDay()});setTimeout(()=>scheduleSod(false),1500)}
  if(P.Share)navigator.share=o=>P.Share.share({title:o.title,text:o.text,url:o.url,dialogTitle:"Share story"});
