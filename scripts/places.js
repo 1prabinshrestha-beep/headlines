@@ -1,0 +1,25 @@
+// All 77 districts of Nepal (English, Nepali) with their main cities/towns (English|Nepali).
+// Used to tag each story with its district and city for the Local tab.
+module.exports = [
+ ["Taplejung","ताप्लेजुङ","Koshi",["Phungling|फुङलिङ"]],["Panchthar","पाँचथर","Koshi",["Phidim|फिदिम"]],["Ilam","इलाम","Koshi",["Ilam|इलाम"]],["Jhapa","झापा","Koshi",["Birtamod|बिर्तामोड","Damak|दमक","Mechinagar|मेचीनगर","Bhadrapur|भद्रपुर","Kakarbhitta|काँकडभिट्टा"]],
+ ["Morang","मोरङ","Koshi",["Biratnagar|विराटनगर","Urlabari|उर्लाबारी","Belbari|बेलबारी"]],["Sunsari","सुनसरी","Koshi",["Itahari|इटहरी","Dharan|धरान","Inaruwa|इनरुवा"]],["Dhankuta","धनकुटा","Koshi",["Dhankuta|धनकुटा"]],["Terhathum","तेह्रथुम","Koshi",["Myanglung|म्याङलुङ"]],
+ ["Sankhuwasabha","संखुवासभा","Koshi",["Khandbari|खाँदबारी"]],["Bhojpur","भोजपुर","Koshi",["Bhojpur|भोजपुर"]],["Solukhumbu","सोलुखुम्बु","Koshi",["Salleri|सल्लेरी","Lukla|लुक्ला","Namche|नाम्चे"]],["Okhaldhunga","ओखलढुंगा","Koshi",["Okhaldhunga|ओखलढुंगा"]],
+ ["Khotang","खोटाङ","Koshi",["Diktel|दिक्तेल"]],["Udayapur","उदयपुर","Koshi",["Gaighat|गाईघाट","Triyuga|त्रियुगा"]],
+ ["Saptari","सप्तरी","Madhesh",["Rajbiraj|राजविराज"]],["Siraha","सिराहा","Madhesh",["Siraha|सिराहा","Lahan|लहान"]],["Dhanusha","धनुषा","Madhesh",["Janakpur|जनकपुर"]],["Mahottari","महोत्तरी","Madhesh",["Jaleshwar|जलेश्वर"]],
+ ["Sarlahi","सर्लाही","Madhesh",["Malangwa|मलङ्गवा"]],["Rautahat","रौतहट","Madhesh",["Gaur|गौर","Chandrapur|चन्द्रपुर"]],["Bara","बारा","Madhesh",["Kalaiya|कलैया","Simara|सिमरा","Jitpur|जीतपुर"]],["Parsa","पर्सा","Madhesh",["Birgunj|वीरगञ्ज"]],
+ ["Sindhuli","सिन्धुली","Bagmati",["Sindhulimadi|सिन्धुलीमाढी","Kamalamai|कमलामाई"]],["Ramechhap","रामेछाप","Bagmati",["Manthali|मन्थली"]],["Dolakha","दोलखा","Bagmati",["Charikot|चरिकोट","Bhimeshwar|भीमेश्वर"]],["Sindhupalchok","सिन्धुपाल्चोक","Bagmati",["Chautara|चौतारा","Melamchi|मेलम्ची"]],
+ ["Kavrepalanchok","काभ्रेपलाञ्चोक","Bagmati",["Dhulikhel|धुलिखेल","Banepa|बनेपा","Panauti|पनौती"]],["Lalitpur","ललितपुर","Bagmati",["Lalitpur|ललितपुर","Patan|पाटन"]],["Bhaktapur","भक्तपुर","Bagmati",["Bhaktapur|भक्तपुर"]],["Kathmandu","काठमाडौं","Bagmati",["Kathmandu|काठमाडौं","Kirtipur|कीर्तिपुर"]],
+ ["Nuwakot","नुवाकोट","Bagmati",["Bidur|विदुर"]],["Rasuwa","रसुवा","Bagmati",["Dhunche|धुन्चे"]],["Dhading","धादिङ","Bagmati",["Dhadingbesi|धादिङबेसी","Nilkantha|नीलकण्ठ"]],["Makwanpur","मकवानपुर","Bagmati",["Hetauda|हेटौंडा","Hetauda|हेटौडा","Thaha|थाहा"]],
+ ["Chitwan","चितवन","Bagmati",["Bharatpur|भरतपुर","Ratnanagar|रत्ननगर","Sauraha|सौराहा"]],
+ ["Gorkha","गोरखा","Gandaki",["Gorkha|गोरखा"]],["Manang","मनाङ","Gandaki",["Chame|चामे"]],["Mustang","मुस्ताङ","Gandaki",["Jomsom|जोमसोम"]],["Myagdi","म्याग्दी","Gandaki",["Beni|बेनी"]],["Kaski","कास्की","Gandaki",["Pokhara|पोखरा"]],
+ ["Lamjung","लमजुङ","Gandaki",["Besisahar|बेसीशहर"]],["Tanahun","तनहुँ","Gandaki",["Damauli|दमौली","Byas|व्यास"]],["Nawalpur","नवलपुर","Gandaki",["Kawasoti|कावासोती","Gaindakot|गैंडाकोट"]],["Syangja","स्याङ्जा","Gandaki",["Putalibazar|पुतलीबजार","Waling|वालिङ"]],
+ ["Parbat","पर्वत","Gandaki",["Kushma|कुश्मा"]],["Baglung","बागलुङ","Gandaki",["Baglung|बागलुङ"]],
+ ["Rukum East","रुकुम पूर्व","Lumbini",["Rukumkot|रुकुमकोट"]],["Rolpa","रोल्पा","Lumbini",["Liwang|लिबाङ"]],["Pyuthan","प्युठान","Lumbini",["Pyuthan|प्युठान"]],["Gulmi","गुल्मी","Lumbini",["Tamghas|तम्घास"]],
+ ["Arghakhanchi","अर्घाखाँची","Lumbini",["Sandhikharka|सन्धिखर्क"]],["Palpa","पाल्पा","Lumbini",["Tansen|तानसेन"]],["Parasi","परासी","Lumbini",["Ramgram|रामग्राम","Sunwal|सुनवल"]],["Rupandehi","रुपन्देही","Lumbini",["Butwal|बुटवल","Bhairahawa|भैरहवा","Siddharthanagar|सिद्धार्थनगर","Lumbini|लुम्बिनी"]],
+ ["Kapilvastu","कपिलवस्तु","Lumbini",["Taulihawa|तौलिहवा"]],["Dang","दाङ","Lumbini",["Ghorahi|घोराही","Tulsipur|तुलसीपुर"]],["Banke","बाँके","Lumbini",["Nepalgunj|नेपालगञ्ज","Kohalpur|कोहलपुर"]],["Bardiya","बर्दिया","Lumbini",["Gulariya|गुलरिया"]],
+ ["Rukum West","रुकुम पश्चिम","Karnali",["Musikot|मुसिकोट"]],["Salyan","सल्यान","Karnali",["Salyan|सल्यान"]],["Dolpa","डोल्पा","Karnali",["Dunai|दुनै"]],["Humla","हुम्ला","Karnali",["Simkot|सिमकोट"]],["Jumla","जुम्ला","Karnali",["Chandannath|चन्दननाथ"]],
+ ["Kalikot","कालिकोट","Karnali",["Manma|मान्म"]],["Mugu","मुगु","Karnali",["Gamgadhi|गमगढी"]],["Surkhet","सुर्खेत","Karnali",["Birendranagar|वीरेन्द्रनगर"]],["Dailekh","दैलेख","Karnali",["Narayan|नारायण"]],["Jajarkot","जाजरकोट","Karnali",["Khalanga|खलङ्गा"]],
+ ["Darchula","दार्चुला","Sudurpashchim",["Darchula|दार्चुला"]],["Bajhang","बझाङ","Sudurpashchim",["Chainpur|चैनपुर"]],["Bajura","बाजुरा","Sudurpashchim",["Martadi|मार्तडी"]],["Baitadi","बैतडी","Sudurpashchim",["Dasharathchand|दशरथचन्द"]],
+ ["Doti","डोटी","Sudurpashchim",["Dipayal|दिपायल","Silgadhi|सिलगढी"]],["Achham","अछाम","Sudurpashchim",["Mangalsen|मंगलसेन"]],["Dadeldhura","डडेल्धुरा","Sudurpashchim",["Amargadhi|अमरगढी"]],["Kanchanpur","कञ्चनपुर","Sudurpashchim",["Mahendranagar|महेन्द्रनगर","Bhimdatta|भीमदत्त"]],
+ ["Kailali","कैलाली","Sudurpashchim",["Dhangadhi|धनगढी","Tikapur|टीकापुर","Attariya|अत्तरिया"]]
+];

@@ -43,16 +43,23 @@ const CAT_RULES = [
   ["Tech", /tech|digital|internet|mobile|startup|AI\b|cyber|प्रविधि/i], ["Health", /health|hospital|disease|medic|dengue|स्वास्थ्य|अस्पताल/i],
   ["Education", /educat|school|university|exam|SEE\b|student|शिक्षा|विद्यालय|परीक्षा/i], ["Culture", /culture|festival|art|entertain|film|music|book|चाड|संस्कृति|मनोरञ्जन|कला/i],
   ["World", /world|international|global|विश्व|अन्तर्राष्ट्रिय/i]];
-const PLACES = { Hetauda: ["Makwanpur", /hetauda|हेटौंडा|हेटौडा/i], Kathmandu: ["Kathmandu", /kathmandu|काठमाडौं/i], Lalitpur: ["Lalitpur", /lalitpur|patan|ललितपुर/i], Bhaktapur: ["Bhaktapur", /bhaktapur|भक्तपुर/i],
-  Pokhara: ["Kaski", /pokhara|पोखरा/i], Chitwan: ["Chitwan", /chitwan|bharatpur|चितवन|भरतपुर/i], Biratnagar: ["Morang", /biratnagar|विराटनगर/i], Butwal: ["Rupandehi", /butwal|bhairahawa|बुटवल/i],
-  Birgunj: ["Parsa", /birgunj|वीरगञ्ज/i], Dharan: ["Sunsari", /dharan|धरान/i], Janakpur: ["Dhanusha", /janakpur|जनकपुर/i], Nepalgunj: ["Banke", /nepalgunj|नेपालगञ्ज/i] };
-const MAKWANPUR = /makwanpur|मकवानपुर/i;
+// Places: city names are checked first (most specific), then district names, then province names.
+const DISTRICTS = require("./places.js");
+const rx = w => new RegExp((/^[A-Za-z]/.test(w) ? "\\b" : "") + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + (/[A-Za-z]$/.test(w) ? "\\b" : ""), "i");
+const CITY_RX = [], DIST_RX = [];
+DISTRICTS.forEach(([d, dn, prov, cities]) => { cities.forEach(c => { const [en, ne] = c.split("|"); CITY_RX.push([en, d, prov, rx(en), rx(ne)]); }); DIST_RX.push([d, prov, rx(d), rx(dn)]); });
+const PROV_RX = [["Koshi", /\bkoshi\b|कोशी/i], ["Madhesh", /\bmadhesh\b|मधेश/i], ["Bagmati", /\bbagmati\b|बागमती/i], ["Gandaki", /\bgandaki\b|गण्डकी/i], ["Lumbini", /lumbini province|लुम्बिनी प्रदेश/i], ["Karnali", /\bkarnali\b|कर्णाली/i], ["Sudurpashchim", /sudurpa(?:s|sh)chim|सुदूरपश्चिम/i]];
 function classify(f, t) {
-  const s = t.title + " " + t.cats + " " + t.desc; let cat = f.cat || (CAT_RULES.find(([, re]) => re.test(t.cats + " " + t.title)) || [])[0] || "Nepal";
-  let city = "", district = ""; for (const [c, [d, re]] of Object.entries(PLACES)) if (re.test(s)) { city = c; district = d; break; }
-  if (!district && MAKWANPUR.test(s)) { district = "Makwanpur"; city = "Makwanpur"; }
-  if (district === "Makwanpur" && f.region !== "World") cat = cat === "Nepal" ? "Local" : cat;
-  return { cat, city: city || (f.region === "World" ? "World" : "Nepal"), district: district || (f.region === "World" ? "World" : "Nepal"), country: f.region === "World" ? "World" : "Nepal" };
+  const s = t.title + " " + t.cats + " " + t.desc, world = f.region === "World";
+  let cat = f.cat || (CAT_RULES.find(([, re]) => re.test(t.cats + " " + t.title)) || [])[0] || "Nepal";
+  let city = "", district = "", province = "";
+  if (!world) {
+    const c = CITY_RX.find(x => x[3].test(s) || x[4].test(s)); if (c) { city = c[0]; district = c[1]; province = c[2]; }
+    if (!district) { const d = DIST_RX.find(x => x[2].test(s) || x[3].test(s)); if (d) { district = d[0]; province = d[1]; } }
+    if (!province) { const q = PROV_RX.find(x => x[1].test(s)); if (q) province = q[0]; }
+    if (district && district !== "Kathmandu" && cat === "Nepal") cat = "Local";
+  }
+  return { cat, city: city || (world ? "World" : ""), district: district || (world ? "World" : ""), province, country: world ? "World" : "Nepal" };
 }
 const idOf = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return "n" + (h >>> 0).toString(36); };
 async function get(url, ms) { const r = await fetch(url, { headers: { "User-Agent": "HeadlinesBot/1.0 (+news aggregator)" }, redirect: "follow", signal: AbortSignal.timeout(ms || 12000) }); if (!r.ok) throw new Error("HTTP " + r.status); return { text: (await r.text()).slice(0, 2000000), url: r.url }; }

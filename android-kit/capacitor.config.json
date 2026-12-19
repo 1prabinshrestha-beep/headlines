@@ -1,0 +1,10 @@
+{
+  "appId": "com.headlines.nepal",
+  "appName": "Headlines",
+  "webDir": "www",
+  "android": { "backgroundColor": "#c8102e" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 1200, "backgroundColor": "#c8102e", "showSpinner": false },
+    "StatusBar": { "backgroundColor": "#c8102e", "style": "DARK" }
+  }
+}

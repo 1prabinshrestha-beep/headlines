@@ -188,11 +188,14 @@ main{max-width:1100px;margin:auto;padding:6px 16px 30px}
 .deck.show{display:flex}
 .dtop{display:flex;align-items:center;gap:10px}
 .prog{flex:1;display:flex;gap:3px}.prog i{flex:1;height:4px;border-radius:4px;background:var(--line)}.prog i.done{background:var(--acc)}
-.stage{flex:1;position:relative;margin:12px 0;user-select:none;touch-action:pan-y}
+.stage{flex:1;position:relative;margin:12px 0;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:contain}
+.scard{touch-action:none;will-change:transform}
+.scard img{-webkit-user-drag:none}
 .scard{position:absolute;inset:0;border-radius:26px;box-shadow:0 12px 34px rgba(0,0,0,.22);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;transition:transform .3s,opacity .3s;cursor:grab;color:#fff;background:linear-gradient(160deg,var(--c,#555),#111)}
 .scard.next{transform:scale(.95) translateY(14px);opacity:.55}
 .scard img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.scard .ov{position:relative;padding:22px 22px 24px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.6) 22%,rgba(0,0,0,.92));max-height:100%;overflow:auto}
+.scard .ov{position:relative;padding:22px 22px 24px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.6) 22%,rgba(0,0,0,.92));max-height:100%;overflow:hidden}
+.scard .ov p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .scard h2{font-size:clamp(1.4rem,5vw,2rem);margin:10px 0}
 .scard .note{color:#ddd}
 .scard .tag{color:#fff;background:var(--c);padding:3px 8px;border-radius:6px}
@@ -304,7 +307,7 @@ const st={lang:S.get("lang","en"),theme:S.get("theme","light"),fs:S.get("fs",15)
  users:S.get("users",[]),session:S.get("session",null),saved:S.get("saved",[]),interests:S.get("interests",["Nepal","Economy","Local"]),
  custom:S.get("custom",[]),hidden:S.get("hidden",[]),brkOverride:S.get("brkOverride",{}),reminders:S.get("reminders",{}),cache:S.get("cache",{}),
  ads:Object.assign({},DEF_ADS,S.get("ads",{})),sync:S.get("sync",{on:true,int:60}),alertsOn:S.get("alertsOn",true),eng:S.get("eng",{}),
- loc:Object.assign({mode:"all",country:"Nepal",district:"Makwanpur",city:"Hetauda"},S.get("locDef",{})),cal:null,admTab:"dash",log:S.get("log",[])};
+ loc:Object.assign({mode:"district",country:"Nepal",province:"Bagmati",district:"Makwanpur",city:"Hetauda"},S.get("locDef",{})),cal:null,admTab:"dash",log:S.get("log",[])};
 const L=(en,ne)=>st.lang==="ne"?ne:en;
 const me=()=>st.users.find(u=>u.id===st.session)||null;
 /* Roles & permissions. tabs = Admin Panel sections the role may open. */
@@ -495,7 +498,7 @@ const emptyHtml=(icon,title,sub,btn)=>`<div class="empty"><div class="big">${ico
 /* ================= Views ================= */
 function vHome(m){const all=allStories(),cats=["All",...Object.keys(CATS)];let list=all;
  if(st.cat!=="All")list=list.filter(s=>s.cat===st.cat);else list=[...list].sort((a,b)=>(b.breaking-a.breaking)||(st.interests.includes(b.cat)-st.interests.includes(a.cat))||(b.ts-a.ts));
- const top=[...all].sort((a,b)=>(b.breaking-a.breaking)||(b.ts-a.ts)).slice(0,5),u=me(),hr=npt().h;
+ const top=rankTop(all,5),u=me(),hr=npt().h;
  const greet=hr<12?L("Good morning","शुभ प्रभात"):hr<17?L("Good afternoon","शुभ दिन"):L("Good evening","शुभ सन्ध्या");
  m.innerHTML=`<div class="sod"><div><h2>☀️ ${greet}${u?", "+esc(u.name.split(" ")[0]):""}</h2><div style="font-size:.88rem;opacity:.92">${L("Start the day with today's top stories, one card at a time.","आजका मुख्य समाचार, एक-एक कार्डमा।")}</div></div><button id="sodBtn">${L("Start the Day","दिन सुरु गर्नुहोस्")} →</button></div>
  <section class="card recap"><div style="display:flex;justify-content:space-between;align-items:center"><b>📰 ${L("5-Line Recap","५-लाइन सारांश")}</b><button class="btn-g" id="rcopy" style="min-height:0;padding:4px 8px">${L("Copy","कपी")}</button></div><ol>${top.map(s=>`<li><a href="#" data-open="${s.id}">${esc(H(s))}</a></li>`).join("")}</ol></section>
@@ -506,20 +509,32 @@ function vHome(m){const all=allStories(),cats=["All",...Object.keys(CATS)];let l
  $$("[data-open]",m).forEach(a=>a.onclick=e=>{e.preventDefault();openStory(a.dataset.open)});
  $("#rcopy").onclick=()=>copyText(top.map((s,i)=>`${i+1}. ${H(s)}`).join("\n"));wireBoard(m)}
 
-function vLocal(m){const all=allStories(),Lc=st.loc,uniq=k=>[...new Set(all.map(s=>s[k]))].sort();let list=all;
- if(Lc.mode==="city")list=list.filter(s=>s.city===Lc.city);else if(Lc.mode==="district")list=list.filter(s=>s.district===Lc.district);else if(Lc.mode==="country")list=list.filter(s=>s.country===Lc.country);
- const opt=(a,v)=>a.map(x=>`<option ${x===v?"selected":""}>${esc(x)}</option>`).join("");
- const lbl={all:L("All Region","सबै क्षेत्र"),city:L("City","शहर"),district:L("District","जिल्ला"),country:L("Country","देश")};
+const NP_PLACES=[["Taplejung","ताप्लेजुङ","Koshi",["Phungling"]],["Panchthar","पाँचथर","Koshi",["Phidim"]],["Ilam","इलाम","Koshi",["Ilam"]],["Jhapa","झापा","Koshi",["Birtamod","Damak","Mechinagar","Bhadrapur","Kakarbhitta"]],["Morang","मोरङ","Koshi",["Biratnagar","Urlabari","Belbari"]],["Sunsari","सुनसरी","Koshi",["Itahari","Dharan","Inaruwa"]],["Dhankuta","धनकुटा","Koshi",["Dhankuta"]],["Terhathum","तेह्रथुम","Koshi",["Myanglung"]],["Sankhuwasabha","संखुवासभा","Koshi",["Khandbari"]],["Bhojpur","भोजपुर","Koshi",["Bhojpur"]],["Solukhumbu","सोलुखुम्बु","Koshi",["Salleri","Lukla","Namche"]],["Okhaldhunga","ओखलढुंगा","Koshi",["Okhaldhunga"]],["Khotang","खोटाङ","Koshi",["Diktel"]],["Udayapur","उदयपुर","Koshi",["Gaighat","Triyuga"]],["Saptari","सप्तरी","Madhesh",["Rajbiraj"]],["Siraha","सिराहा","Madhesh",["Siraha","Lahan"]],["Dhanusha","धनुषा","Madhesh",["Janakpur"]],["Mahottari","महोत्तरी","Madhesh",["Jaleshwar"]],["Sarlahi","सर्लाही","Madhesh",["Malangwa"]],["Rautahat","रौतहट","Madhesh",["Gaur","Chandrapur"]],["Bara","बारा","Madhesh",["Kalaiya","Simara","Jitpur"]],["Parsa","पर्सा","Madhesh",["Birgunj"]],["Sindhuli","सिन्धुली","Bagmati",["Sindhulimadi","Kamalamai"]],["Ramechhap","रामेछाप","Bagmati",["Manthali"]],["Dolakha","दोलखा","Bagmati",["Charikot","Bhimeshwar"]],["Sindhupalchok","सिन्धुपाल्चोक","Bagmati",["Chautara","Melamchi"]],["Kavrepalanchok","काभ्रेपलाञ्चोक","Bagmati",["Dhulikhel","Banepa","Panauti"]],["Lalitpur","ललितपुर","Bagmati",["Lalitpur","Patan"]],["Bhaktapur","भक्तपुर","Bagmati",["Bhaktapur"]],["Kathmandu","काठमाडौं","Bagmati",["Kathmandu","Kirtipur"]],["Nuwakot","नुवाकोट","Bagmati",["Bidur"]],["Rasuwa","रसुवा","Bagmati",["Dhunche"]],["Dhading","धादिङ","Bagmati",["Dhadingbesi","Nilkantha"]],["Makwanpur","मकवानपुर","Bagmati",["Hetauda","Thaha"]],["Chitwan","चितवन","Bagmati",["Bharatpur","Ratnanagar","Sauraha"]],["Gorkha","गोरखा","Gandaki",["Gorkha"]],["Manang","मनाङ","Gandaki",["Chame"]],["Mustang","मुस्ताङ","Gandaki",["Jomsom"]],["Myagdi","म्याग्दी","Gandaki",["Beni"]],["Kaski","कास्की","Gandaki",["Pokhara"]],["Lamjung","लमजुङ","Gandaki",["Besisahar"]],["Tanahun","तनहुँ","Gandaki",["Damauli","Byas"]],["Nawalpur","नवलपुर","Gandaki",["Kawasoti","Gaindakot"]],["Syangja","स्याङ्जा","Gandaki",["Putalibazar","Waling"]],["Parbat","पर्वत","Gandaki",["Kushma"]],["Baglung","बागलुङ","Gandaki",["Baglung"]],["Rukum East","रुकुम पूर्व","Lumbini",["Rukumkot"]],["Rolpa","रोल्पा","Lumbini",["Liwang"]],["Pyuthan","प्युठान","Lumbini",["Pyuthan"]],["Gulmi","गुल्मी","Lumbini",["Tamghas"]],["Arghakhanchi","अर्घाखाँची","Lumbini",["Sandhikharka"]],["Palpa","पाल्पा","Lumbini",["Tansen"]],["Parasi","परासी","Lumbini",["Ramgram","Sunwal"]],["Rupandehi","रुपन्देही","Lumbini",["Butwal","Bhairahawa","Siddharthanagar","Lumbini"]],["Kapilvastu","कपिलवस्तु","Lumbini",["Taulihawa"]],["Dang","दाङ","Lumbini",["Ghorahi","Tulsipur"]],["Banke","बाँके","Lumbini",["Nepalgunj","Kohalpur"]],["Bardiya","बर्दिया","Lumbini",["Gulariya"]],["Rukum West","रुकुम पश्चिम","Karnali",["Musikot"]],["Salyan","सल्यान","Karnali",["Salyan"]],["Dolpa","डोल्पा","Karnali",["Dunai"]],["Humla","हुम्ला","Karnali",["Simkot"]],["Jumla","जुम्ला","Karnali",["Chandannath"]],["Kalikot","कालिकोट","Karnali",["Manma"]],["Mugu","मुगु","Karnali",["Gamgadhi"]],["Surkhet","सुर्खेत","Karnali",["Birendranagar"]],["Dailekh","दैलेख","Karnali",["Narayan"]],["Jajarkot","जाजरकोट","Karnali",["Khalanga"]],["Darchula","दार्चुला","Sudurpashchim",["Darchula"]],["Bajhang","बझाङ","Sudurpashchim",["Chainpur"]],["Bajura","बाजुरा","Sudurpashchim",["Martadi"]],["Baitadi","बैतडी","Sudurpashchim",["Dasharathchand"]],["Doti","डोटी","Sudurpashchim",["Dipayal","Silgadhi"]],["Achham","अछाम","Sudurpashchim",["Mangalsen"]],["Dadeldhura","डडेल्धुरा","Sudurpashchim",["Amargadhi"]],["Kanchanpur","कञ्चनपुर","Sudurpashchim",["Mahendranagar","Bhimdatta"]],["Kailali","कैलाली","Sudurpashchim",["Dhangadhi","Tikapur","Attariya"]]];
+const PROVS=["Koshi","Madhesh","Bagmati","Gandaki","Lumbini","Karnali","Sudurpashchim"],PROV_NE={Koshi:"कोशी",Madhesh:"मधेश",Bagmati:"बागमती",Gandaki:"गण्डकी",Lumbini:"लुम्बिनी",Karnali:"कर्णाली",Sudurpashchim:"सुदूरपश्चिम"};
+const distNe=d=>{const x=NP_PLACES.find(p=>p[0]===d);return x?x[1]:d};
+function vLocal(m){const all=allStories().filter(s=>s.country!=="World"),Lc=st.loc;Lc.province=Lc.province||(NP_PLACES.find(p=>p[0]===Lc.district)||[])[2]||"Bagmati";
+ const dists=NP_PLACES.filter(p=>p[2]===Lc.province),dRow=NP_PLACES.find(p=>p[0]===Lc.district)||dists[0];if(!dRow||dRow[2]!==Lc.province){Lc.district=dists[0][0];Lc.city=dists[0][3][0]}
+ const cities=(NP_PLACES.find(p=>p[0]===Lc.district)||[,,,[]])[3];if(!cities.includes(Lc.city))Lc.city=cities[0];
+ const pOf=s=>s.province||(NP_PLACES.find(p=>p[0]===s.district)||[])[2]||"";
+ let list=all;if(Lc.mode==="city")list=all.filter(s=>s.city===Lc.city);else if(Lc.mode==="district")list=all.filter(s=>s.district===Lc.district);else if(Lc.mode==="province")list=all.filter(s=>pOf(s)===Lc.province);else list=all.filter(s=>s.district||s.city);
+ const cnt=f=>all.filter(f).length,ne=st.lang==="ne";
+ const lbl={all:L("All local","सबै स्थानीय"),province:L("Province","प्रदेश"),district:L("District","जिल्ला"),city:L("City","शहर")};
+ const where={all:L("anywhere in Nepal","नेपालभर"),province:ne?PROV_NE[Lc.province]+" प्रदेश":Lc.province+" Province",district:ne?distNe(Lc.district):Lc.district,city:Lc.city}[Lc.mode];
  m.innerHTML=`<div class="sec-t"><h2>📍 ${L("Local news","स्थानीय समाचार")}</h2></div>
- <div class="seg" style="margin-bottom:12px">${["all","city","district","country"].map(k=>`<button data-lm="${k}" class="${Lc.mode===k?"on":""}">${lbl[k]}</button>`).join("")}</div>
- <div class="card ${Lc.mode==="all"?"hidden":""}"><div class="row">
- <div class="${Lc.mode==="country"?"":"hidden"}"><label>${lbl.country}</label><select id="lc">${opt(uniq("country"),Lc.country)}</select></div>
- <div class="${Lc.mode==="district"?"":"hidden"}"><label>${lbl.district}</label><select id="ld">${opt(uniq("district"),Lc.district)}</select></div>
- <div class="${Lc.mode==="city"?"":"hidden"}"><label>${lbl.city}</label><select id="lci">${opt(uniq("city"),Lc.city)}</select></div></div></div>
- ${list.length?boardHtml(list,"pinboard"):emptyHtml("📭",L("No local stories","कुनै स्थानीय समाचार छैन"),L("Try a different place.","अर्को स्थान छान्नुहोस्।"))}`;
+ <div class="seg" style="margin-bottom:12px">${["all","province","district","city"].map(k=>`<button data-lm="${k}" class="${Lc.mode===k?"on":""}">${lbl[k]}</button>`).join("")}</div>
+ <div class="card"><div class="row">
+ <div><label>${lbl.province}</label><select id="lp">${PROVS.map(p=>`<option value="${p}" ${p===Lc.province?"selected":""}>${ne?PROV_NE[p]:p} (${num(cnt(s=>pOf(s)===p))})</option>`).join("")}</select></div>
+ <div><label>${lbl.district}</label><select id="ld">${dists.map(p=>`<option value="${p[0]}" ${p[0]===Lc.district?"selected":""}>${ne?p[1]:p[0]} (${num(cnt(s=>s.district===p[0]))})</option>`).join("")}</select></div>
+ <div><label>${lbl.city}</label><select id="lci">${cities.map(c=>`<option ${c===Lc.city?"selected":""}>${esc(c)} (${num(cnt(s=>s.city===c))})</option>`).join("")}</select></div></div>
+ <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="lDef" style="width:auto;min-height:0"> ${L("Make this my home area (used for Start the Day)","यसलाई मेरो क्षेत्र बनाउनुहोस्")}</label></div>
+ <p class="note">${L(`Showing news from ${where}`,`${where} का समाचार`)} · ${num(list.length)}</p>
+ ${list.length?boardHtml(list,"pinboard"):emptyHtml("📭",L("No recent news from here","यहाँबाट भर्खरको समाचार छैन"),L("Stories mentioning this place in the last 3 days appear here. Try the district or province.","पछिल्लो ३ दिनमा यो ठाउँ उल्लेख भएका समाचार यहाँ देखिन्छन्।"))}`;
+ const pick=v=>v.replace(/ \(.*\)$/,"");
  $$("[data-lm]",m).forEach(b=>b.onclick=()=>{Lc.mode=b.dataset.lm;renderMain()});
- $("#lc").onchange=e=>{Lc.country=e.target.value;renderMain()};$("#ld").onchange=e=>{Lc.district=e.target.value;renderMain()};$("#lci").onchange=e=>{Lc.city=e.target.value;renderMain()};wireBoard(m)}
-
+ $("#lp").onchange=e=>{Lc.province=e.target.value;const d=NP_PLACES.find(p=>p[2]===Lc.province);Lc.district=d[0];Lc.city=d[3][0];Lc.mode="province";renderMain()};
+ $("#ld").onchange=e=>{Lc.district=e.target.value;Lc.city=(NP_PLACES.find(p=>p[0]===Lc.district)||[,,,[""]])[3][0];if(Lc.mode==="all"||Lc.mode==="province")Lc.mode="district";renderMain()};
+ $("#lci").onchange=e=>{Lc.city=pick(e.target.value);Lc.mode="city";renderMain()};
+ $("#lDef").onchange=e=>{if(e.target.checked){S.set("locDef",{province:Lc.province,district:Lc.district,city:Lc.city,country:"Nepal"});toast(L("Home area saved","क्षेत्र सेभ भयो"))}};wireBoard(m)}
 function vSaved(m){const list=allStories().filter(s=>st.saved.includes(s.id));
  m.innerHTML=`<div class="sec-t"><h2>📌 ${L("Saved stories","सेभ गरिएका समाचार")}</h2>${list.length?`<button class="btn-g" id="clrSaved">${L("Clear all","सबै हटाउनुहोस्")}</button>`:""}</div>
  ${list.length?boardHtml(list,"pinboard",true):emptyHtml("📌",L("Nothing saved yet","अहिलेसम्म केही सेभ गरिएको छैन"),L("Tap 📌 on any story to read it later.","पछि पढ्न कुनै पनि समाचारमा 📌 थिच्नुहोस्।"),`<button class="btn-p" data-go2="home">${L("Browse news","समाचार हेर्नुहोस्")}</button>`)}`;
@@ -574,6 +589,7 @@ function vMe(m){const u=me();
  <div class="li"><span class="ic">🌙</span><span class="tx">${L("Dark mode","डार्क मोड")}</span>${sw("swDark",st.theme==="dark")}</div>
  <div class="li"><span class="ic">🔠</span><span class="tx">${L("Text size","अक्षर आकार")}</span><div class="seg" style="width:150px"><button data-fs="14" class="${st.fs==14?"on":""}">A-</button><button data-fs="15" class="${st.fs==15?"on":""}">A</button><button data-fs="17" class="${st.fs==17?"on":""}">A+</button></div></div>
  <div class="li"><span class="ic">🔄</span><span class="tx">${L("Auto-refresh","स्वतः ताजा")}</span><select id="syncInt" style="width:auto;min-height:36px;padding:4px 8px"><option value="30">30s</option><option value="60">1m</option><option value="300">5m</option><option value="900">15m</option></select>${sw("swSync",st.sync.on)}</div>
+ <div class="li"><span class="ic">⏰</span><span class="tx">${L("Daily Start the Day reminder","दैनिक 'दिन सुरु' सूचना")}<small>${isNative()?L("A notification each morning with today's top stories","हरेक बिहान मुख्य समाचारको सूचना"):L("Works in the Android app","एन्ड्रोइड एपमा मात्र")}</small></span><input type="time" id="sodTime" value="${esc(S.get("sodTime","07:00"))}" style="width:auto;min-height:36px;padding:4px 8px">${sw("swSod",S.get("sodOn",true))}</div>
  <div class="li"><span class="ic">🔴</span><span class="tx">${L("Breaking alerts","ताजा सूचना")}</span>${sw("swAlert",st.alertsOn)}</div>
  <button class="li" data-go2="privacy"><span class="ic">🔒</span><span class="tx">${L("Privacy policy","गोपनीयता नीति")}</span><span class="chev">›</span></button>
  <button class="li" id="replayOn"><span class="ic">👋</span><span class="tx">${L("Show welcome guide again","स्वागत गाइड फेरि हेर्नुहोस्")}</span><span class="chev">›</span></button></div>
@@ -581,10 +597,11 @@ function vMe(m){const u=me();
  <button class="li" id="chPw"><span class="ic">🔑</span><span class="tx">${L("Change password","पासवर्ड बदल्नुहोस्")}</span><span class="chev">›</span></button>
  <button class="li" id="logout"><span class="ic">🚪</span><span class="tx">${L("Sign out","साइन आउट")}</span><span class="chev">›</span></button>
  <button class="li danger" id="delAcc"><span class="ic">🗑</span><span class="tx">${L("Delete my account","मेरो खाता मेटाउनुहोस्")}<small>${L("Removes your profile, comments and saved stories","प्रोफाइल, प्रतिक्रिया र सेभ हटाउँछ")}</small></span><span class="chev">›</span></button></div>`
- :`<div class="list"><button class="li" id="admLogin"><span class="ic">★</span><span class="tx">${L("Admin access","एडमिन पहुँच")}<small>${L("For Super Users","सुपर युजरका लागि")}</small></span><span class="chev">›</span></button></div>`}
- <p class="note" style="text-align:center">Headlines · ${L("Accounts are stored in this browser only (demo). Connect a server for real login.","खाता यो ब्राउजरमा मात्र (डेमो)।")}</p>`;
+ :""}
+ <p class="note" style="text-align:center;user-select:none" id="verTap">Headlines v1.1 · ${L("Accounts are stored in this browser only (demo). Connect a server for real login.","खाता यो ब्राउजरमा मात्र (डेमो)।")}</p>`;
  wireBack(m);$("#syncInt").value=String(st.sync.int);
  const on=(id,f)=>{const el=$("#"+id);if(el)el.onclick=f};
+ if($("#verTap"))$("#verTap").onclick=()=>{st._vt=(st._vt||0)+1;clearTimeout(st._vtT);st._vtT=setTimeout(()=>st._vt=0,2500);if(st._vt>=7){st._vt=0;openAuth("admin")}};
  on("goIn",()=>openAuth("signin"));on("goUp",()=>openAuth("signup"));on("admLogin",()=>openAuth("admin"));on("editP",editProfile);on("openAdm",openAdmin);on("chPw",changePw);on("logout",logout);on("delAcc",deleteAccount);on("replayOn",()=>onboarding(0));
  $$("[data-lang]",m).forEach(b=>b.onclick=()=>{st.lang=b.dataset.lang;S.set("lang",st.lang);renderAll()});
  $$("[data-nl]",m).forEach(b=>b.onclick=()=>{st.newsLang=b.dataset.nl;S.set("newsLang",st.newsLang);renderMain()});
@@ -592,6 +609,7 @@ function vMe(m){const u=me();
  $("#swDark").onchange=e=>{st.theme=e.target.checked?"dark":"light";S.set("theme",st.theme);applyTheme()};
  $("#swSync").onchange=e=>{st.sync.on=e.target.checked;S.set("sync",st.sync);nextAt=Date.now()+st.sync.int*1000;syncTick()};
  $("#syncInt").onchange=e=>{st.sync.int=+e.target.value;S.set("sync",st.sync);nextAt=Date.now()+st.sync.int*1000;syncTick()};
+ $("#swSod").onchange=e=>{S.set("sodOn",e.target.checked);scheduleSod(true)};$("#sodTime").onchange=e=>{S.set("sodTime",e.target.value||"07:00");scheduleSod(true)};
  $("#swAlert").onchange=e=>{st.alertsOn=e.target.checked;S.set("alertsOn",st.alertsOn)}}
 
 function vInterests(m){m.innerHTML=back("me","⭐ "+L("Interests","रुचि"))+`<div class="card"><p class="note">${L("Pick topics you care about. Your feed puts them first and picks a layout to match.","मनपर्ने विषय छान्नुहोस्। फिडले तिनलाई पहिले देखाउँछ।")}</p>
@@ -608,7 +626,7 @@ function vWidgets(m){const e=todayEpoch(),b=bsFromEpoch(e),f=b&&FEST[`${b.y}-${b
  <div><p class="note">${L("Medium (4×2)","मध्यम (४×२)")}</p><div class="wd m"><b>Headlines</b><ul>${li(top.slice(0,2))}</ul></div></div>
  <div><p class="note">${L("Large (4×4)","ठूलो (४×४)")}</p><div class="wd l"><b>Headlines · ${b?num(b.d)+" "+MN()[b.m-1]:""}</b><ul>${li(top)}</ul></div></div></div>`;wireBack(m)}
 
-function vRecap(m){const top=[...allStories()].sort((a,b)=>(b.breaking-a.breaking)||(b.ts-a.ts)).slice(0,5);
+function vRecap(m){const top=rankTop(allStories(),5);
  m.innerHTML=back("me","📰 "+L("Daily 5-Line Recap","दैनिक ५-लाइन सारांश"))+`<div class="card recap"><ol style="font-size:1.05rem">${top.map(s=>`<li><a href="#" data-open="${s.id}">${esc(H(s))}</a> <span class="note">— ${esc(s.source)}</span></li>`).join("")}</ol><button id="rc2">${L("Copy recap","सारांश कपी")}</button></div>`;
  wireBack(m);$$("[data-open]",m).forEach(a=>a.onclick=e=>{e.preventDefault();openStory(a.dataset.open)});$("#rc2").onclick=()=>copyText(top.map((s,i)=>`${i+1}. ${H(s)}`).join("\n"))}
 
@@ -650,7 +668,7 @@ function openAuth(mode){const tabs=`<div class="seg" style="margin:6px 0 10px"><
   <label for="aE">${L("Email","इमेल")}</label><input id="aE" type="email" autocomplete="email" required><label for="aP">${L("Password (min 6 characters)","पासवर्ड (कम्तीमा ६ अक्षर)")}</label><input id="aP" type="password" autocomplete="new-password" required>
   <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="aT" style="width:auto;min-height:0"> ${L("I agree to keep comments respectful and accept the","म सम्मानजनक प्रतिक्रिया दिन र")} <a href="#" id="pvLink">${L("privacy policy","गोपनीयता नीति")}</a>${L("."," स्वीकार गर्छु।")}</label><div class="err" id="aErr"></div><button class="btn-p w100" type="submit">${L("Create account","खाता बनाउनुहोस्")}</button></form>`;
  else if(mode==="admin")body=`<h2>★ ${L("Admin access","एडमिन पहुँच")}</h2><p class="note">${L("Enter the Super User passcode.","सुपर युजर पासकोड हाल्नुहोस्।")}</p><form id="af"><label for="aK">${L("Passcode","पासकोड")}</label><input id="aK" type="password" autocomplete="off"><div class="err" id="aErr"></div><button class="btn-b w100" type="submit">${L("Unlock Admin Panel","एडमिन प्यानल खोल्नुहोस्")}</button></form><p class="note">${L("Demo only: the passcode is checked in the browser. Default: admin2083 — change it in Admin → Settings.","डेमो मात्र। पूर्वनिर्धारित: admin2083")}</p>`;
- else body=`<h2>${L("Welcome back","फेरि स्वागत छ")}</h2>${tabs}<form id="af" novalidate><label for="aE">${L("Email","इमेल")}</label><input id="aE" type="email" autocomplete="email"><label for="aP">${L("Password","पासवर्ड")}</label><input id="aP" type="password" autocomplete="current-password"><div class="err" id="aErr"></div><button class="btn-p w100" type="submit">${L("Sign in","साइन इन")}</button></form><p style="text-align:center"><button class="btn-g" id="toAdm">★ ${L("Admin access","एडमिन पहुँच")}</button></p>`;
+ else body=`<h2>${L("Welcome back","फेरि स्वागत छ")}</h2>${tabs}<form id="af" novalidate><label for="aE">${L("Email","इमेल")}</label><input id="aE" type="email" autocomplete="email"><label for="aP">${L("Password","पासवर्ड")}</label><input id="aP" type="password" autocomplete="current-password"><div class="err" id="aErr"></div><button class="btn-p w100" type="submit">${L("Sign in","साइन इन")}</button></form>`;
  openModal(body);
  $$("[data-am]").forEach(b=>b.onclick=()=>openAuth(b.dataset.am));if($("#pvLink"))$("#pvLink").onclick=e=>{e.preventDefault();closeModal();go("privacy")};if($("#toAdm"))$("#toAdm").onclick=()=>openAuth("admin");
  const err=t=>{$("#aErr").textContent=t};
@@ -786,9 +804,21 @@ function setVote(id,val,toggle){const e=E(id),k=voterId(),cur=e.voters[k]||0;if(
  if(nv)e.voters[k]=nv;else delete e.voters[k];saveEng();return nv}
 function refreshBehind(){if($("#deck").classList.contains("show"))drawDeck();else if(!$("#adm").classList.contains("show"))renderMain()}
 
+/* ---- Top stories ranking ----
+   score = freshness (halves every 6 h) + BREAKING bonus + your interests + your district/city
+           + engagement (likes, comments, shares; dislikes count against) ; then at most 2 per source
+           and at most 3 per category so the top list covers different outlets and topics. */
+function storyScore(s){const hrs=Math.max(0,(Date.now()-s.ts)/36e5),e=st.eng[s.id]||{},loc=st.loc||{};
+ let sc=100*Math.pow(.5,hrs/6);if(s.breaking)sc+=60;if(st.interests.includes(s.cat))sc+=25;
+ if(s.district&&s.district===loc.district)sc+=30;if(s.city&&s.city===loc.city)sc+=15;
+ sc+=Math.min(30,(e.likes||0)*2+((e.comments||[]).length)*3+(e.shares||0)*3-(e.dislikes||0)*2);
+ if(s.verifiedSourcePhotoUrl)sc+=5;if(s.custom)sc+=10;return sc}
+function rankTop(list,n){const out=[],perSrc={},perCat={};
+ for(const s of [...list].sort((a,b)=>storyScore(b)-storyScore(a))){if(out.length>=n)break;if((perSrc[s.source]||0)>=2||(perCat[s.cat]||0)>=3)continue;perSrc[s.source]=(perSrc[s.source]||0)+1;perCat[s.cat]=(perCat[s.cat]||0)+1;out.push(s)}
+ if(out.length<n)for(const s of [...list].sort((a,b)=>storyScore(b)-storyScore(a))){if(out.length>=n)break;if(!out.includes(s))out.push(s)}return out}
 /* ================= Start the Day deck ================= */
 const dk={list:[],i:0};
-function startDay(){const top=[...allStories()].sort((a,b)=>(b.breaking-a.breaking)||(st.interests.includes(b.cat)-st.interests.includes(a.cat))||(b.ts-a.ts)).slice(0,10),ev=Math.max(2,+st.ads.deckEvery||3);
+function startDay(){dk.busy=false;const top=rankTop(allStories(),10),ev=Math.max(2,+st.ads.deckEvery||3);
  dk.list=[];top.forEach((s,j)=>{dk.list.push(s);if(st.ads.enabled&&(j+1)%ev===0&&j<top.length-1)(()=>{const n=dk.list.filter(x=>x.ad).length,o=adSlot("deck",n);if(o)dk.list.push({ad:true,o,n:"d"+n})})()});dk.i=0;
  $("#deck").classList.add("show");document.body.style.overflow="hidden";drawDeck();extractPhotos(top).then(n=>{if(n&&$("#deck").classList.contains("show"))drawDeck()})}
 function endDay(){$("#deck").classList.remove("show");document.body.style.overflow="";renderMain()}
@@ -807,24 +837,27 @@ function drawDeck(){const n=dk.list.length,stg=$("#stage");$("#prog").innerHTML=
  stg.innerHTML=(dk.list[dk.i+1]?sCard(dk.list[dk.i+1],"next"):"")+sCard(s,"cur");
  $("#dprev").disabled=dk.i===0;wireSwipe(stg.querySelector(".scard.cur"));activateAds(stg)}
 /* fly: "right" | "left" | "up" | "back" */
-function deckGo(d,fly){const cur=$("#stage .scard.cur");if(d<0&&dk.i===0){if(cur)cur.style.transform="";return}if(d>0&&dk.i>=dk.list.length)return;
- if(cur){const f=fly||(d>0?"left":"right");cur.style.transform=f==="right"?"translateX(130%) rotate(14deg)":f==="up"?"translateY(-120%)":"translateX(-130%) rotate(-14deg)";cur.style.opacity="0"}
- setTimeout(()=>{dk.i+=d;drawDeck()},220)}
-function deckVote(val){const s=dk.list[dk.i];if(!s)return;if(s.ad)return deckGo(1,val===1?"right":"left");setVote(s.id,val,false);
+/* fly: "right" | "left" | "up" | "back". dk.busy blocks new gestures while a card is leaving. */
+function deckGo(d,fly){if(dk.busy)return;const cur=$("#stage .scard.cur");if(d<0&&dk.i===0){if(cur)cur.style.transform="";return}if(d>0&&dk.i>=dk.list.length)return;
+ dk.busy=true;if(cur){const f=fly||(d>0?"left":"right");cur.style.transition="transform .22s ease-out,opacity .22s";cur.style.transform=f==="right"?"translateX(130%) rotate(14deg)":f==="up"?"translateY(-120%)":"translateX(-130%) rotate(-14deg)";cur.style.opacity="0"}
+ setTimeout(()=>{dk.i+=d;dk.busy=false;drawDeck()},230)}
+function deckVote(val){if(dk.busy)return;const s=dk.list[dk.i];if(!s)return;if(s.ad)return deckGo(1,val===1?"right":"left");setVote(s.id,val,false);
  toast(val===1?"👍 "+L("Liked","मन पर्‍यो"):"👎 "+L("Disliked","मन परेन"));deckGo(1,val===1?"right":"left")}
-function deckComment(){const s=dk.list[dk.i];if(!s||s.ad)return;const cur=$("#stage .scard.cur");if(cur)cur.style.transform="";openStory(s.id);
+function deckComment(){if(dk.busy)return;const s=dk.list[dk.i];if(!s||s.ad)return;const cur=$("#stage .scard.cur");if(cur)cur.style.transform="";openStory(s.id);
  setTimeout(()=>{const c=$("#cmts");if(c)c.scrollIntoView({behavior:"smooth"});const t=$("#cTx");if(t)setTimeout(()=>t.focus(),350)},320)}
-function wireSwipe(el){if(!el)return;let x0=null,y0=0,dx=0,dy=0;const st1=el.querySelector(".stamp.lk"),st2=el.querySelector(".stamp.dl"),st3=el.querySelector(".stamp.cm");
- const stamps=()=>{const up=-dy>Math.abs(dx);if(st1)st1.style.opacity=!up&&dx>0?Math.min(1,dx/90):0;if(st2)st2.style.opacity=!up&&dx<0?Math.min(1,-dx/90):0;if(st3)st3.style.opacity=up?Math.min(1,-dy/90):0};
- el.onpointerdown=e=>{if(e.target.closest("a,button"))return;x0=e.clientX;y0=e.clientY;dx=dy=0;el.style.transition="none";try{el.setPointerCapture(e.pointerId)}catch(_){}};
- el.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;dy=e.clientY-y0;const up=-dy>Math.abs(dx);el.style.transform=up?`translateY(${Math.max(dy,-160)}px)`:`translateX(${dx}px) rotate(${dx/20}deg)`;stamps()};
- const end=()=>{if(x0===null)return;x0=null;el.style.transition="";const up=-dy>Math.abs(dx);
+function wireSwipe(el){if(!el)return;let pid=null,x0=0,y0=0,dx=0,dy=0;const st1=el.querySelector(".stamp.lk"),st2=el.querySelector(".stamp.dl"),st3=el.querySelector(".stamp.cm");
+ const up=()=>-dy>Math.abs(dx);
+ const stamps=()=>{const u=up();if(st1)st1.style.opacity=!u&&dx>0?Math.min(1,dx/90):0;if(st2)st2.style.opacity=!u&&dx<0?Math.min(1,-dx/90):0;if(st3)st3.style.opacity=u?Math.min(1,-dy/90):0};
+ const reset=()=>{[st1,st2,st3].forEach(s=>s&&(s.style.opacity=0));el.style.transition="transform .2s";el.style.transform=""};
+ el.addEventListener("pointerdown",e=>{if(dk.busy||pid!==null||e.target.closest("a,button"))return;pid=e.pointerId;x0=e.clientX;y0=e.clientY;dx=dy=0;el.style.transition="none";try{el.setPointerCapture(pid)}catch(_){}});
+ el.addEventListener("pointermove",e=>{if(e.pointerId!==pid)return;dx=e.clientX-x0;dy=e.clientY-y0;el.style.transform=up()?`translateY(${Math.max(dy,-160)}px)`:`translateX(${dx}px) rotate(${dx/20}deg)`;stamps()});
+ const finish=(e,cancelled)=>{if(e.pointerId!==pid)return;pid=null;try{el.releasePointerCapture(e.pointerId)}catch(_){}
   [st1,st2,st3].forEach(s=>s&&(s.style.opacity=0));
-  if(up&&-dy>90){el.style.transform="";deckComment()}
-  else if(!up&&dx>90)deckVote(1);
-  else if(!up&&dx<-90)deckVote(-1);
-  else{el.style.transform="";const it=dk.list[dk.i];if(Math.abs(dx)<8&&Math.abs(dy)<8&&it&&!it.ad)openStory(it.id)}};
- el.onpointerup=end;el.onpointercancel=end}
+  if(!cancelled&&up()&&-dy>90){reset();deckComment()}
+  else if(!cancelled&&!up()&&dx>90)deckVote(1);
+  else if(!cancelled&&!up()&&dx<-90)deckVote(-1);
+  else{reset();const it=dk.list[dk.i];if(!cancelled&&Math.abs(dx)<10&&Math.abs(dy)<10&&it&&!it.ad)openStory(it.id)}};
+ el.addEventListener("pointerup",e=>finish(e,false));el.addEventListener("pointercancel",e=>finish(e,true));el.addEventListener("lostpointercapture",e=>{if(e.pointerId===pid)finish(e,true)})}
 $("#dclose").onclick=endDay;$("#dprev").onclick=()=>deckGo(-1,"back");$("#dnext").onclick=()=>deckGo(1,"up");
 $("#dlike").onclick=()=>deckVote(1);$("#ddis").onclick=()=>deckVote(-1);$("#dcm").onclick=deckComment;
 document.addEventListener("keydown",e=>{if(!$("#deck").classList.contains("show")||$("#reader").classList.contains("show")||$("#modal").classList.contains("show"))return;
@@ -1051,6 +1084,13 @@ function aLog(p){p.innerHTML=`<h1>🧾 Activity log</h1><div class="list">${st.l
  if($("#clrLog"))$("#clrLog").onclick=()=>{st.log=[];S.set("log",[]);aLog(p)}}
 
 
+/* Daily "Start the Day" notification (Android): repeats every day at the chosen time; tapping it opens the deck. */
+async function scheduleSod(show){const P=window.Capacitor&&window.Capacitor.Plugins;const LN=P&&P.LocalNotifications;if(!isNative()||!LN)return;
+ try{await LN.cancel({notifications:[{id:701}]})}catch(e){}if(!S.get("sodOn",true))return show&&toast(L("Daily reminder off","दैनिक सूचना बन्द"));
+ try{let p=await LN.checkPermissions();if(p.display!=="granted")p=await LN.requestPermissions();if(p.display!=="granted")return show&&toast(L("Allow notifications in Android settings","Android सेटिङमा सूचना अनुमति दिनुहोस्"));
+  const[hh,mm]=(S.get("sodTime","07:00")||"07:00").split(":").map(Number),top=rankTop(allStories(),1)[0];
+  await LN.schedule({notifications:[{id:701,title:L("☀️ Start the Day","☀️ दिन सुरु गर्नुहोस्"),body:top?H(top):L("Your top stories are ready","आजका मुख्य समाचार तयार छन्"),schedule:{on:{hour:hh,minute:mm},allowWhileIdle:true},extra:{action:"sod"},iconColor:"#c8102e"}]});
+  if(show)toast(L(`Reminder set for ${S.get("sodTime","07:00")} every day`,`हरेक दिन ${S.get("sodTime","07:00")} मा सूचना`))}catch(e){if(show)toast(L("Couldn't set the reminder","सूचना राख्न सकिएन"))}}
 function isNative(){const C=window.Capacitor;return!!(C&&C.isNativePlatform&&C.isNativePlatform())}
 /* ================= Android (Capacitor) bridge — does nothing in a normal browser ================= */
 (function(){const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;const P=C.Plugins||{};
@@ -1075,6 +1115,7 @@ function isNative(){const C=window.Capacitor;return!!(C&&C.isNativePlatform&&C.i
    try{await P.AdMob.showBanner({adId:(!a.admobTest&&a.admobBanner)||TEST_B,adSize:"ADAPTIVE_BANNER",position:"BOTTOM_CENTER",margin:64,isTesting:!!a.admobTest})}catch(e){document.documentElement.classList.remove("hasbanner")}},
   async interstitial(){const a=st.ads;if(!this.ready||!a.enabled||!a.admobOn)return false;try{await P.AdMob.prepareInterstitial({adId:(!a.admobTest&&a.admobInter)||TEST_I,isTesting:!!a.admobTest});await P.AdMob.showInterstitial();return true}catch(e){return false}}};
  nativeAds.init();
+ if(P.LocalNotifications){P.LocalNotifications.addListener("localNotificationActionPerformed",ev=>{const x=ev&&ev.notification&&ev.notification.extra;if(x&&x.action==="sod")startDay()});setTimeout(()=>scheduleSod(false),1500)}
  if(P.Share)navigator.share=o=>P.Share.share({title:o.title,text:o.text,url:o.url,dialogTitle:"Share story"});
  /* external links open in the system browser */
  document.addEventListener("click",e=>{const a=e.target.closest('a[target="_blank"]');if(a&&/^https?:/.test(a.href)){e.preventDefault();window.open(a.href,"_system")}},true);
