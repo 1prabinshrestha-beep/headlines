@@ -257,6 +257,9 @@ main{max-width:1100px;margin:auto;padding:6px 16px 30px}
 .toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:120;opacity:0;transition:.25s;pointer-events:none;font-size:.9rem;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%)}
 </style>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 </head>
 <body>
 <header>
@@ -292,6 +295,20 @@ main{max-width:1100px;margin:auto;padding:6px 16px 30px}
 
 <script>
 "use strict";
+/* ================= Firebase ================= */
+const FB_CFG={apiKey:"AIzaSyARcuBSuSN1ySz9ooUkt6GPWLitsIPAUHw",authDomain:"headlines-np-2083.firebaseapp.com",projectId:"headlines-np-2083",storageBucket:"headlines-np-2083.firebasestorage.app",messagingSenderId:"805334053667",appId:"1:805334053667:web:ab30ca3e4ee56e5a615296"};
+let fb=null,fbAuth=null,fbDb=null,fbReady=false;
+try{if(typeof firebase!=="undefined"){fb=firebase.initializeApp(FB_CFG);fbAuth=firebase.auth();fbDb=firebase.firestore();fbReady=true}}catch(e){console.warn("Firebase init failed, running offline:",e)}
+/* FB helper: write/read Firestore with localStorage fallback */
+const FB={
+ async setDoc(col,id,data){if(!fbReady)return;try{await fbDb.collection(col).doc(id).set(data,{merge:true})}catch(e){console.warn("FB setDoc",col,id,e)}},
+ async getDoc(col,id){if(!fbReady)return null;try{const d=await fbDb.collection(col).doc(id).get();return d.exists?d.data():null}catch(e){console.warn("FB getDoc",e);return null}},
+ async deleteDoc(col,id){if(!fbReady)return;try{await fbDb.collection(col).doc(id).delete()}catch(e){console.warn("FB deleteDoc",e)}},
+ async getCol(col){if(!fbReady)return[];try{const s=await fbDb.collection(col).get();return s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){console.warn("FB getCol",e);return[]}},
+ async subSet(col,docId,sub,subId,data){if(!fbReady)return;try{await fbDb.collection(col).doc(docId).collection(sub).doc(subId).set(data,{merge:true})}catch(e){console.warn("FB subSet",e)}},
+ async subGet(col,docId,sub){if(!fbReady)return[];try{const s=await fbDb.collection(col).doc(docId).collection(sub).get();return s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){console.warn("FB subGet",e);return[]}},
+ async subDel(col,docId,sub,subId){if(!fbReady)return;try{await fbDb.collection(col).doc(docId).collection(sub).doc(subId).delete()}catch(e){console.warn("FB subDel",e)}}
+};
 /* ================= Storage (safe) ================= */
 const MEM={};
 const S={get(k,d){try{const v=localStorage.getItem("hl_"+k);if(v!==null)return JSON.parse(v)}catch(e){}return k in MEM?MEM[k]:d},
@@ -678,9 +695,9 @@ function onboarding(step){const n=4,steps=`<div class="steps">${[0,1,2,3].map(i=
 
 /* ================= Auth ================= */
 async function hashPw(pw,salt){const s=salt+":"+pw;try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return "f"+(h>>>0).toString(16)}}
-const saveUsers=()=>S.set("users",st.users);
+const saveUsers=()=>{S.set("users",st.users);/* also sync current user profile to Firestore */const u=me();if(u&&fbReady&&u.id!=="admin")FB.setDoc("users",u.id,{name:u.name,email:u.email,role:u.role,created:u.created,banned:!!u.banned,np:u.np||{},area:u.area||null}).catch(()=>{})};
 const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
-function setSession(u){st.session=u?u.id:null;S.set("session",st.session);renderAll()}
+function setSession(u){st.session=u?u.id:null;S.set("session",st.session);renderAll();/* sync engagement & notifs from Firestore for this user */if(u&&fbReady)fbSyncUser(u.id)}
 function openAuth(mode){const tabs=`<div class="seg" style="margin:6px 0 10px"><button data-am="signin" class="${mode==="signin"?"on":""}">${L("Sign in","साइन इन")}</button><button data-am="signup" class="${mode==="signup"?"on":""}">${L("Create account","खाता बनाउनुहोस्")}</button></div>`;
  let body;
  if(mode==="signup")body=`<h2>${L("Create your account","आफ्नो खाता बनाउनुहोस्")}</h2>${tabs}<form id="af" novalidate><label for="aN">${L("Full name","पूरा नाम")}</label><input id="aN" autocomplete="name" required>
@@ -698,11 +715,16 @@ function openAuth(mode){const tabs=`<div class="seg" style="margin:6px 0 10px"><
   const email=($("#aE").value||"").trim().toLowerCase(),pw=$("#aP").value;
   if(mode==="signup"){const name=$("#aN").value.trim();if(name.length<2)return err(L("Please enter your name.","नाम लेख्नुहोस्।"));if(!validEmail(email))return err(L("Please enter a valid email.","मान्य इमेल लेख्नुहोस्।"));
    if(pw.length<6)return err(L("Password must be at least 6 characters.","पासवर्ड कम्तीमा ६ अक्षर।"));if(!$("#aT").checked)return err(L("Please accept the comment guideline.","नियम स्वीकार गर्नुहोस्।"));
-   if(st.users.some(u=>u.email===email))return err(L("An account with this email already exists. Try signing in.","यो इमेलको खाता छ। साइन इन गर्नुहोस्।"));
-   const salt=uid(),u={id:uid(),name,email,salt,pw:await hashPw(pw,salt),role:"user",created:Date.now(),banned:false};st.users.push(u);saveUsers();closeModal();setSession(u);logA("New signup: "+email);toast(L(`Welcome, ${name.split(" ")[0]}!`,`स्वागत छ, ${name.split(" ")[0]}!`));go("me");setTimeout(()=>areaModal(),400);return}
-  const u=st.users.find(x=>x.email===email);if(!u||!u.pw||u.pw!==await hashPw(pw,u.salt))return err(L("Email or password is incorrect.","इमेल वा पासवर्ड मिलेन।"));
+   if(fbReady){try{const cred=await fbAuth.createUserWithEmailAndPassword(email,pw);const fbu=cred.user;await fbu.updateProfile({displayName:name});const u={id:fbu.uid,name,email,role:"user",created:Date.now(),banned:false,area:null,np:{}};
+    await FB.setDoc("users",fbu.uid,u);st.users=st.users.filter(x=>x.email!==email);st.users.push(u);S.set("users",st.users);closeModal();setSession(u);logA("New signup: "+email);toast(L(`Welcome, ${name.split(" ")[0]}!`,`स्वागत छ, ${name.split(" ")[0]}!`));go("me");setTimeout(()=>areaModal(),400);return}catch(fe){const c=fe.code;if(c==="auth/email-already-in-use")return err(L("An account with this email already exists. Try signing in.","यो इमेलको खाता छ। साइन इन गर्नुहोस्।"));if(c==="auth/weak-password")return err(L("Password must be at least 6 characters.","पासवर्ड कम्तीमा ६ अक्षर।"));return err(fe.message)}}
+   else{if(st.users.some(u=>u.email===email))return err(L("An account with this email already exists. Try signing in.","यो इमेलको खाता छ। साइन इन गर्नुहोस्।"));
+   const salt=uid(),u={id:uid(),name,email,salt,pw:await hashPw(pw,salt),role:"user",created:Date.now(),banned:false};st.users.push(u);saveUsers();closeModal();setSession(u);logA("New signup: "+email);toast(L(`Welcome, ${name.split(" ")[0]}!`,`स्वागत छ, ${name.split(" ")[0]}!`));go("me");setTimeout(()=>areaModal(),400);return}}
+  if(fbReady){try{const cred=await fbAuth.signInWithEmailAndPassword(email,pw);const fbu=cred.user;let u=st.users.find(x=>x.id===fbu.uid);
+   if(!u){const prof=await FB.getDoc("users",fbu.uid);u=prof?{id:fbu.uid,...prof}:{id:fbu.uid,name:fbu.displayName||email.split("@")[0],email,role:"user",created:Date.now(),banned:false};st.users.push(u);S.set("users",st.users)}
+   if(u.banned)return err(L("This account has been suspended.","यो खाता निलम्बित छ।"));if(u.area){Object.assign(st.loc,u.area);S.set("locDef",u.area)}closeModal();setSession(u);toast(L("Signed in","साइन इन भयो")+(u.role!=="user"?` · ${roleName(u.role)}`:""));return}catch(fe){const c=fe.code;if(c==="auth/user-not-found"||c==="auth/wrong-password"||c==="auth/invalid-credential")return err(L("Email or password is incorrect.","इमेल वा पासवर्ड मिलेन।"));return err(fe.message)}}
+  else{const u=st.users.find(x=>x.email===email);if(!u||!u.pw||u.pw!==await hashPw(pw,u.salt))return err(L("Email or password is incorrect.","इमेल वा पासवर्ड मिलेन।"));
   if(u.banned)return err(L("This account has been suspended.","यो खाता निलम्बित छ।"));if(u.area){Object.assign(st.loc,u.area);S.set("locDef",u.area)}closeModal();setSession(u);toast(L("Signed in","साइन इन भयो")+(u.role!=="user"?` · ${roleName(u.role)}`:""));
-  if(u.mustChange)setTimeout(()=>changePw(true),250)}}
+  if(u.mustChange)setTimeout(()=>changePw(true),250)}}}
 function editProfile(){const u=me();openModal(`<h2>${L("Edit profile","प्रोफाइल सम्पादन")}</h2><form id="pf"><label for="pN">${L("Name","नाम")}</label><input id="pN" value="${esc(u.name)}">${u.id==="admin"?"":`<label for="pE">${L("Email","इमेल")}</label><input id="pE" type="email" value="${esc(u.email)}">`}<div class="err" id="pErr"></div><button class="btn-p w100" type="submit">${L("Save changes","परिवर्तन सेभ")}</button></form>`);
  $("#pf").onsubmit=e=>{e.preventDefault();const n=$("#pN").value.trim();if(n.length<2)return $("#pErr").textContent=L("Name is too short.","नाम छोटो भयो।");
   if($("#pE")){const em=$("#pE").value.trim().toLowerCase();if(!validEmail(em))return $("#pErr").textContent=L("Invalid email.","अमान्य इमेल।");if(st.users.some(x=>x.email===em&&x.id!==u.id))return $("#pErr").textContent=L("Email already used.","इमेल पहिल्यै प्रयोग भएको।");u.email=em}
@@ -711,11 +733,13 @@ function changePw(forced){const u=me();if(u.id==="admin")return toast(L("Change 
  openModal(`<h2>🔑 ${forced?L("Set your own password","आफ्नै पासवर्ड राख्नुहोस्"):L("Change password","पासवर्ड बदल्नुहोस्")}</h2>${forced?`<p class="note">${L("You signed in with a temporary password from an admin. Please choose your own.","तपाईंले एडमिनबाट पाएको अस्थायी पासवर्डले साइन इन गर्नुभयो। आफ्नै पासवर्ड राख्नुहोस्।")}</p>`:""}<form id="cpf"><label>${forced?L("Temporary password","अस्थायी पासवर्ड"):L("Current password","हालको पासवर्ड")}</label><input id="c1" type="password" autocomplete="current-password"><label>${L("New password","नयाँ पासवर्ड")}</label><input id="c2" type="password" autocomplete="new-password"><div class="err" id="cErr"></div><button class="btn-p w100" type="submit">${L("Update password","पासवर्ड अपडेट")}</button></form>`);
  $("#cpf").onsubmit=async e=>{e.preventDefault();if(await hashPw($("#c1").value,u.salt)!==u.pw)return $("#cErr").textContent=L("Current password is wrong.","हालको पासवर्ड मिलेन।");if($("#c2").value.length<6)return $("#cErr").textContent=L("New password must be 6+ characters.","नयाँ पासवर्ड ६+ अक्षर।");
   u.salt=uid();u.pw=await hashPw($("#c2").value,u.salt);u.mustChange=false;saveUsers();closeModal();renderMain();toast(L("Password updated","पासवर्ड अपडेट भयो"))}}
-function logout(){confirmBox({title:L("Sign out?","साइन आउट गर्ने?"),msg:L("You can sign back in any time.","जहिले पनि फेरि साइन इन गर्न सकिन्छ।"),ok:L("Sign out","साइन आउट"),danger:false,onOk:()=>{closeAdmin(true);setSession(null);go("home");toast(L("Signed out","साइन आउट भयो"))}})}
-function purgeUser(id){Object.values(st.eng).forEach(x=>{x.comments=(x.comments||[]).filter(c=>c.uid!==id)});S.set("eng",st.eng);delete st.notifs[id];S.set("notifs",st.notifs);st.users=st.users.filter(u=>u.id!==id);saveUsers()}
+function logout(){confirmBox({title:L("Sign out?","साइन आउट गर्ने?"),msg:L("You can sign back in any time.","जहिले पनि फेरि साइन इन गर्न सकिन्छ।"),ok:L("Sign out","साइन आउट"),danger:false,onOk:()=>{closeAdmin(true);if(fbReady)fbAuth.signOut().catch(()=>{});setSession(null);go("home");toast(L("Signed out","साइन आउट भयो"))}})}
+function purgeUser(id){Object.values(st.eng).forEach(x=>{x.comments=(x.comments||[]).filter(c=>c.uid!==id)});S.set("eng",st.eng);delete st.notifs[id];S.set("notifs",st.notifs);if(fbReady)FB.deleteDoc("notifications",id).catch(()=>{});st.users=st.users.filter(u=>u.id!==id);saveUsers()}
 function deleteAccount(){const u=me();if(u.id==="admin")return toast(L("The built-in admin can't be deleted.","मुख्य एडमिन मेटाउन मिल्दैन।"));
- confirmBox({title:L("Delete your account?","खाता मेटाउने?"),msg:L("This permanently removes your profile, comments and saved stories from this device. It can't be undone.","यसले तपाईंको प्रोफाइल, प्रतिक्रिया र सेभ स्थायी रूपमा हटाउँछ।"),typed:"DELETE",ok:L("Delete account","खाता मेटाउनुहोस्"),
-  onOk:()=>{purgeUser(u.id);st.saved=[];S.set("saved",[]);logA("Account deleted: "+u.email);setSession(null);go("home");toast(L("Your account was deleted","तपाईंको खाता मेटाइयो"))}})}
+ confirmBox({title:L("Delete your account?","खाता मेटाउने?"),msg:L("This permanently removes your profile, comments and saved stories. It can't be undone.","यसले तपाईंको प्रोफाइल, प्रतिक्रिया र सेभ स्थायी रूपमा हटाउँछ।"),typed:"DELETE",ok:L("Delete account","खाता मेटाउनुहोस्"),
+  onOk:async()=>{const eid=u.id;purgeUser(eid);st.saved=[];S.set("saved",[]);logA("Account deleted: "+u.email);
+   if(fbReady){try{await FB.deleteDoc("users",eid);const fbUser=fbAuth.currentUser;if(fbUser)await fbUser.delete()}catch(e){console.warn("FB delete user:",e)}}
+   setSession(null);go("home");toast(L("Your account was deleted","तपाईंको खाता मेटाइयो"))}})}
 
 /* ================= Reader ================= */
 function copyText(s){const ok=()=>toast(L("Copied","कपी भयो"));try{navigator.clipboard.writeText(s).then(ok,()=>fbCopy(s))}catch(e){fbCopy(s)}}
@@ -737,7 +761,8 @@ $("#scrim").onclick=closeReader;
 
 /* ================= Engagement ================= */
 const E=id=>{const e=st.eng[id]||(st.eng[id]={likes:0,dislikes:0,shares:0,comments:[],voters:{}});e.voters=e.voters||{};e.dislikes=e.dislikes||0;e.comments=e.comments||[];return e};
-const saveEng=()=>S.set("eng",st.eng);
+const saveEng=(sid)=>{S.set("eng",st.eng);/* sync the changed story's engagement to Firestore */if(fbReady&&sid){const e=st.eng[sid];if(e)FB.setDoc("engagement",sid,{likes:e.likes||0,dislikes:e.dislikes||0,shares:e.shares||0,comments:e.comments||[],voters:e.voters||{}}).catch(()=>{})}};
+const saveEngAll=()=>S.set("eng",st.eng);
 const voterId=()=>st.session||"guest";
 /* ---- Share links ----
    appBase(): where the app is publicly hosted (Admin → Settings → Sharing, or the current http(s) page).
@@ -768,13 +793,13 @@ function renderEng(s){const box=$("#engBox");if(!box)return;const e=E(s.id),u=me
  const vote=val=>{setVote(s.id,val,true);renderEng(s);refreshBehind()};
  $("#eLike").onclick=()=>vote(1);$("#eDis").onclick=()=>vote(-1);
  $("#eCm").onclick=()=>{$("#cmts").scrollIntoView({behavior:"smooth"});const t=$("#cTx");if(t)setTimeout(()=>t.focus(),350)};
- const shared=()=>{e.shares=(e.shares||0)+1;saveEng()};
+ const shared=()=>{e.shares=(e.shares||0)+1;saveEng(s.id)};
  $("#eSh").onclick=()=>{const w=$("#shrw");w.classList.toggle("show");if(w.classList.contains("show"))w.scrollIntoView({behavior:"smooth",block:"nearest"})};
  if($("#shNative"))$("#shNative").onclick=async()=>{try{await navigator.share({title:H(s),text:txt,url:link});shared()}catch(er){}};
  $$("[data-sh]",box).forEach(a=>a.addEventListener("click",shared));if($("#shCopy"))$("#shCopy").onclick=()=>{copyText(link);shared()};
  if($("#cRx"))$("#cRx").onclick=()=>{st._replyTo=null;renderEng(s)};
  if($("#cf"))$("#cf").onsubmit=ev=>{ev.preventDefault();const t=$("#cTx").value.trim();if(!t)return;
-  const c={id:uid(),uid:u.id,name:u.name,admin:u.role!=="user",text:t.slice(0,500),ts:Date.now(),likers:[],dislikers:[],replyTo:rt?rt.id:null};e.comments.push(c);saveEng();
+  const c={id:uid(),uid:u.id,name:u.name,admin:u.role!=="user",text:t.slice(0,500),ts:Date.now(),likers:[],dislikers:[],replyTo:rt?rt.id:null};e.comments.push(c);saveEng(s.id);
   if(rt)notify(rt.uid,{type:"reply",sid:s.id,cid:c.id,text:c.text});
   e.comments.filter(x=>x.uid&&x.uid!==u.id&&x.uid!==(rt&&rt.uid)&&new RegExp("@"+x.name.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i").test(t)).forEach(x=>notify(x.uid,{type:"mention",sid:s.id,cid:c.id,text:c.text}));
   st._replyTo=null;renderEng(s);refreshBehind();toast(rt?L("Reply posted","जवाफ पठाइयो"):L("Comment posted","प्रतिक्रिया पठाइयो"))};
@@ -782,31 +807,32 @@ function renderEng(s){const box=$("#engBox");if(!box)return;const e=E(s.id),u=me
  const C=id=>e.comments.find(c=>c.id===id);
  const react=(id,kind)=>{const c=C(id);if(!c)return;const k=voterId(),A=kind===1?c.likers:c.dislikers,B=kind===1?c.dislikers:c.likers,i=A.indexOf(k);
   const t1=kind===1?"like":"dislike",t2=kind===1?"dislike":"like";
-  if(i>=0){A.splice(i,1);unnotify(c.uid,t1,c.id)}else{A.push(k);const j=B.indexOf(k);if(j>=0){B.splice(j,1);unnotify(c.uid,t2,c.id)}notify(c.uid,{type:t1,sid:s.id,cid:c.id,text:c.text})}saveEng();renderEng(s)};
+  if(i>=0){A.splice(i,1);unnotify(c.uid,t1,c.id)}else{A.push(k);const j=B.indexOf(k);if(j>=0){B.splice(j,1);unnotify(c.uid,t2,c.id)}notify(c.uid,{type:t1,sid:s.id,cid:c.id,text:c.text})}saveEng(s.id);renderEng(s)};
  $$("[data-cl]",box).forEach(b=>b.onclick=()=>react(b.dataset.cl,1));$$("[data-cdl]",box).forEach(b=>b.onclick=()=>react(b.dataset.cdl,-1));
  $$("[data-cr]",box).forEach(b=>b.onclick=()=>{st._replyTo={sid:s.id,cid:b.dataset.cr};renderEng(s);const t=$("#cTx");if(t){t.focus();t.scrollIntoView({behavior:"smooth",block:"center"})}});
- $$("[data-cd]",box).forEach(b=>b.onclick=()=>confirmBox({title:L("Delete comment?","प्रतिक्रिया मेटाउने?"),msg:L("Replies to it will stay, shown on their own.","यसका जवाफहरू रहनेछन्।"),ok:L("Delete","मेटाउनुहोस्"),onOk:()=>{e.comments=e.comments.filter(c=>c.id!==b.dataset.cd);saveEng();renderEng(s);refreshBehind();toast(L("Comment deleted","प्रतिक्रिया मेटाइयो"))}}))}
+ $$("[data-cd]",box).forEach(b=>b.onclick=()=>confirmBox({title:L("Delete comment?","प्रतिक्रिया मेटाउने?"),msg:L("Replies to it will stay, shown on their own.","यसका जवाफहरू रहनेछन्।"),ok:L("Delete","मेटाउनुहोस्"),onOk:()=>{e.comments=e.comments.filter(c=>c.id!==b.dataset.cd);saveEng(s.id);renderEng(s);refreshBehind();toast(L("Comment deleted","प्रतिक्रिया मेटाइयो"))}}))}
 
 /* ================= Notifications =================
    Stored per user id. Created when another person replies to, mentions, likes or dislikes your comment.
    Reactions on the same comment are grouped so the bell doesn't fill up. */
 st.notifs=S.get("notifs",{});
-const saveNotifs=()=>S.set("notifs",st.notifs);
+const saveNotifs=(uid)=>{S.set("notifs",st.notifs);/* sync this user's notifs to Firestore */if(fbReady&&uid){const list=st.notifs[uid]||[];FB.setDoc("notifications",uid,{items:list}).catch(()=>{})}};
+const saveNotifsAll=()=>S.set("notifs",st.notifs);
 function notifPrefs(id){const u=st.users.find(x=>x.id===id);return Object.assign({reply:true,mention:true,like:true,dislike:true},u&&u.np)}
 function notify(toUid,o){if(!toUid)return;const actor=me(),actorId=actor?actor.id:"guest";if(toUid===actorId)return;
  const to=st.users.find(x=>x.id===toUid);if(!to||!notifPrefs(toUid)[o.type])return;
  const list=st.notifs[toUid]=st.notifs[toUid]||[],from=actor?actor.name:L("A reader","एक पाठक");
- if(o.type==="like"||o.type==="dislike"){const g=list.find(n=>n.type===o.type&&n.cid===o.cid&&!n.read);if(g){if(!g.from.includes(from))g.from.unshift(from);g.ts=Date.now();saveNotifs();renderHeader();return}}
- list.unshift({id:uid(),type:o.type,from:[from],sid:o.sid,cid:o.cid,text:(o.text||"").slice(0,120),ts:Date.now(),read:false});st.notifs[toUid]=list.slice(0,100);saveNotifs();renderHeader()}
+ if(o.type==="like"||o.type==="dislike"){const g=list.find(n=>n.type===o.type&&n.cid===o.cid&&!n.read);if(g){if(!g.from.includes(from))g.from.unshift(from);g.ts=Date.now();saveNotifs(toUid);renderHeader();return}}
+ list.unshift({id:uid(),type:o.type,from:[from],sid:o.sid,cid:o.cid,text:(o.text||"").slice(0,120),ts:Date.now(),read:false});st.notifs[toUid]=list.slice(0,100);saveNotifs(toUid);renderHeader()}
 /* withdraw a reaction notification when the person undoes or switches their reaction (unread ones only) */
 function unnotify(toUid,type,cid){const list=st.notifs[toUid];if(!list)return;const a=me(),from=a?a.name:L("A reader","एक पाठक");
- const n=list.find(x=>x.type===type&&x.cid===cid&&!x.read);if(!n)return;n.from=n.from.filter(f=>f!==from);if(!n.from.length)list.splice(list.indexOf(n),1);saveNotifs();renderHeader()}
+ const n=list.find(x=>x.type===type&&x.cid===cid&&!x.read);if(!n)return;n.from=n.from.filter(f=>f!==from);if(!n.from.length)list.splice(list.indexOf(n),1);saveNotifs(toUid);renderHeader()}
 function myNotifs(){const u=me();return u?(st.notifs[u.id]||[]):[]}
 function unreadCount(){return myNotifs().filter(n=>!n.read).length}
 function notifLine(n){const who=n.from.length>1?L(`${n.from[0]} and ${n.from.length-1} other${n.from.length>2?"s":""}`,`${n.from[0]} र अरू ${dev(n.from.length-1)} जना`):n.from[0];
  return {reply:["💬",L(`${who} replied to your comment`,`${who} ले तपाईंको प्रतिक्रियामा जवाफ दिनुभयो`)],mention:["@",L(`${who} mentioned you`,`${who} ले तपाईंलाई उल्लेख गर्नुभयो`)],
   like:["👍",L(`${who} liked your comment`,`${who} लाई तपाईंको प्रतिक्रिया मन पर्‍यो`)],dislike:["👎",L(`${who} disliked your comment`,`${who} लाई तपाईंको प्रतिक्रिया मन परेन`)]}[n.type]||["🔔",who]}
-function openNotif(n){n.read=true;saveNotifs();renderHeader();const s=findStory(n.sid);if(!s){toast(L("That story is no longer available","त्यो समाचार अब उपलब्ध छैन"));return renderMain()}
+function openNotif(n){n.read=true;const mu=me();saveNotifs(mu?mu.id:null);renderHeader();const s=findStory(n.sid);if(!s){toast(L("That story is no longer available","त्यो समाचार अब उपलब्ध छैन"));return renderMain()}
  renderMain();openStory(s.id);setTimeout(()=>{const el=document.getElementById("c-"+n.cid);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash")}else toast(L("That comment was deleted","त्यो प्रतिक्रिया मेटाइएको छ"))},380)}
 function vNotifs(m){const u=me();if(!u){go("home");return openAuth("signin")}const list=myNotifs(),np=notifPrefs(u.id);
  m.innerHTML=back("me","🔔 "+L("Notifications","सूचनाहरू"))+(list.length?`<div class="row" style="margin-bottom:10px"><button id="nRead">✓ ${L("Mark all read","सबै पढिएको")}</button><button class="btn-d" id="nClr">${L("Clear all","सबै हटाउनुहोस्")}</button></div>
@@ -814,13 +840,13 @@ function vNotifs(m){const u=me();if(!u){go("home");return openAuth("signin")}con
   :emptyHtml("🔔",L("No notifications yet","अहिलेसम्म कुनै सूचना छैन"),L("When someone replies to, likes or dislikes your comment, you'll see it here.","कसैले तपाईंको प्रतिक्रियामा जवाफ दिँदा वा मन पराउँदा यहाँ देखिन्छ।")))+
  `<div class="sec-t"><h2 style="font-size:1rem">${L("Notify me about","यसबारे सूचना दिनुहोस्")}</h2></div><div class="list">${[["reply","💬",L("Replies to my comments","मेरा प्रतिक्रियाको जवाफ")],["mention","@",L("Mentions","उल्लेख")],["like","👍",L("Likes on my comments","मेरा प्रतिक्रियामा लाइक")],["dislike","👎",L("Dislikes on my comments","मेरा प्रतिक्रियामा डिसलाइक")]].map(([k,ic,t])=>`<div class="li"><span class="ic">${ic}</span><span class="tx">${t}</span><label class="switch"><input type="checkbox" data-np="${k}" ${np[k]?"checked":""}><i></i></label></div>`).join("")}</div>`;
  wireBack(m);$$("[data-n]",m).forEach(b=>b.onclick=()=>openNotif(list[+b.dataset.n]));
- if($("#nRead"))$("#nRead").onclick=()=>{list.forEach(n=>n.read=true);saveNotifs();renderHeader();renderMain()};
- if($("#nClr"))$("#nClr").onclick=()=>confirmBox({title:L("Clear all notifications?","सबै सूचना हटाउने?"),msg:L("This can't be undone.","यो फिर्ता गर्न सकिँदैन।"),ok:L("Clear","हटाउनुहोस्"),onOk:()=>{st.notifs[u.id]=[];saveNotifs();renderHeader();renderMain()}});
+ if($("#nRead"))$("#nRead").onclick=()=>{list.forEach(n=>n.read=true);saveNotifs(u.id);renderHeader();renderMain()};
+ if($("#nClr"))$("#nClr").onclick=()=>confirmBox({title:L("Clear all notifications?","सबै सूचना हटाउने?"),msg:L("This can't be undone.","यो फिर्ता गर्न सकिँदैन।"),ok:L("Clear","हटाउनुहोस्"),onOk:()=>{st.notifs[u.id]=[];saveNotifs(u.id);renderHeader();renderMain()}});
  $$("[data-np]",m).forEach(c=>c.onchange=()=>{u.np=Object.assign(notifPrefs(u.id),{[c.dataset.np]:c.checked});saveUsers()})}
 /* val: 1 like, -1 dislike. toggle=true un-votes when repeated; false always sets. */
 function setVote(id,val,toggle){const e=E(id),k=voterId(),cur=e.voters[k]||0;if(cur===1)e.likes--;if(cur===-1)e.dislikes--;
  const nv=(toggle&&cur===val)?0:val;if(nv===1)e.likes++;if(nv===-1)e.dislikes++;e.likes=Math.max(0,e.likes);e.dislikes=Math.max(0,e.dislikes);
- if(nv)e.voters[k]=nv;else delete e.voters[k];saveEng();return nv}
+ if(nv)e.voters[k]=nv;else delete e.voters[k];saveEng(id);return nv}
 function refreshBehind(){if($("#deck").classList.contains("show"))drawDeck();else if(!$("#adm").classList.contains("show"))renderMain()}
 
 /* ---- Top stories ranking ----
@@ -943,7 +969,7 @@ function aStories(p){const q=(st._sq||"").toLowerCase(),f=st._sf||"all";let list
  $$("[data-sb]",p).forEach(b=>b.onclick=()=>{const s=byId(b.dataset.sb);st.brkOverride[s.id]=!s.breaking;s.breaking=!s.breaking;S.set("brkOverride",st.brkOverride);if(s.custom)S.set("custom",st.custom);logA((s.breaking?"Marked breaking: ":"Unmarked breaking: ")+(s.en||s.ne));aStories(p)});
  $$("[data-se]",p).forEach(b=>b.onclick=()=>{st.admTab="publish";$$("#admNav [data-at]").forEach(x=>x.classList.toggle("on",x.dataset.at==="publish"));aPublish(p,+b.dataset.se)});
  $$("[data-sh2]",p).forEach(b=>b.onclick=()=>{const id=byId(b.dataset.sh2).id;st.hidden=st.hidden.includes(id)?st.hidden.filter(x=>x!==id):[...st.hidden,id];S.set("hidden",st.hidden);logA("Toggled visibility of story "+id);aStories(p)});
- $$("[data-sd]",p).forEach(b=>b.onclick=()=>{const s=byId(b.dataset.sd);confirmBox({title:"Delete this story?",msg:`“${s.en||s.ne}” and its comments will be permanently removed.`,ok:"Delete story",onOk:()=>{st.custom=st.custom.filter(x=>x.id!==s.id);delete st.eng[s.id];S.set("custom",st.custom);saveEng();logA("Deleted story: "+(s.en||s.ne));toast("Story deleted");aStories(p)}})})}
+ $$("[data-sd]",p).forEach(b=>b.onclick=()=>{const s=byId(b.dataset.sd);confirmBox({title:"Delete this story?",msg:`“${s.en||s.ne}” and its comments will be permanently removed.`,ok:"Delete story",onOk:()=>{st.custom=st.custom.filter(x=>x.id!==s.id);delete st.eng[s.id];S.set("custom",st.custom);saveEngAll();logA("Deleted story: "+(s.en||s.ne));toast("Story deleted");aStories(p)}})})}
 function aComments(p){const q=(st._cq||"").toLowerCase(),list=allComments().filter(x=>!q||(x.c.text+x.c.name).toLowerCase().includes(q));
  p.innerHTML=`<h1>💬 Comments</h1><div class="toolbar"><input id="cq" placeholder="Search comments or names…" value="${esc(st._cq||"")}"></div>
  <div class="tblwrap"><table class="tbl"><thead><tr><th>Comment</th><th>Author</th><th>Story</th><th></th></tr></thead><tbody>
@@ -951,7 +977,7 @@ function aComments(p){const q=(st._cq||"").toLowerCase(),list=allComments().filt
  $("#cq").oninput=e=>{st._cq=e.target.value;const pos=e.target.selectionStart;aComments(p);const n=$("#cq");n.focus();n.setSelectionRange(pos,pos)};
  $$("[data-cv]",p).forEach(b=>b.onclick=()=>openStory(b.dataset.cv));
  $$("[data-cb]",p).forEach(b=>b.onclick=()=>{const u=st.users.find(x=>x.id===b.dataset.cb);if(!u)return toast("User no longer exists");u.banned=true;saveUsers();logA("Suspended "+u.email);toast(u.name+" suspended");aComments(p)});
- $$("[data-cx]",p).forEach(b=>b.onclick=()=>{const x=list[+b.dataset.cx];confirmBox({title:"Delete comment?",msg:`“${x.c.text.slice(0,80)}” by ${x.c.name}`,ok:"Delete",onOk:()=>{const e=st.eng[x.s.id];e.comments=e.comments.filter(c=>c!==x.c);saveEng();logA("Deleted comment by "+x.c.name);toast("Comment deleted");aComments(p)}})})}
+ $$("[data-cx]",p).forEach(b=>b.onclick=()=>{const x=list[+b.dataset.cx];confirmBox({title:"Delete comment?",msg:`“${x.c.text.slice(0,80)}” by ${x.c.name}`,ok:"Delete",onOk:()=>{const e=st.eng[x.s.id];e.comments=e.comments.filter(c=>c!==x.c);saveEng(x.s.id);logA("Deleted comment by "+x.c.name);toast("Comment deleted");aComments(p)}})})}
 function aUsers(p){const meU=me(),sup=meU.role==="super",cnt=id=>allComments().filter(x=>x.c.uid===id).length;
  const q=(st._uq||"").toLowerCase(),rf=st._ur||"all";let list=st.users.filter(u=>(!q||(u.name+u.email).toLowerCase().includes(q))&&(rf==="all"||u.role===rf||(rf==="banned"&&u.banned)));
  const canMod=u=>u.id!=="admin"&&u.id!==meU.id&&(sup||(meU.role==="moderator"&&u.role==="user"));
@@ -1139,11 +1165,23 @@ function isNative(){const C=window.Capacitor;return!!(C&&C.isNativePlatform&&C.i
  /* external links open in the system browser */
  document.addEventListener("click",e=>{const a=e.target.closest('a[target="_blank"]');if(a&&/^https?:/.test(a.href)){e.preventDefault();window.open(a.href,"_system")}},true);
 })();
+/* ================= Firebase sync ================= */
+async function fbSyncUser(uid){if(!fbReady)return;try{
+ /* Pull user profile from Firestore (role, banned, etc) */
+ const prof=await FB.getDoc("users",uid);if(prof){const u=st.users.find(x=>x.id===uid);if(u){if(prof.role)u.role=prof.role;if(prof.banned!==undefined)u.banned=prof.banned;if(prof.area)u.area=prof.area;if(prof.np)u.np=prof.np;S.set("users",st.users)}}
+ /* Pull notifications */
+ const nd=await FB.getDoc("notifications",uid);if(nd&&nd.items){st.notifs[uid]=nd.items;S.set("notifs",st.notifs);renderHeader()}
+}catch(e){console.warn("fbSyncUser:",e)}}
+/* Load shared engagement from Firestore (comments/votes from other users) */
+async function fbSyncEng(){if(!fbReady)return;try{const docs=await FB.getCol("engagement");for(const d of docs){const local=st.eng[d.id];const rC=(d.comments||[]).length;const lC=local?(local.comments||[]).length:0;const rV=(d.likes||0)+(d.dislikes||0);const lV=local?(local.likes||0)+(local.dislikes||0):0;if(!local||rC>lC||rV>lV){st.eng[d.id]={likes:d.likes||0,dislikes:d.dislikes||0,shares:d.shares||0,comments:d.comments||[],voters:d.voters||{}}}}S.set("eng",st.eng)}catch(e){console.warn("fbSyncEng:",e)}}
+/* Firebase Auth state listener */
+if(fbReady)fbAuth.onAuthStateChanged(fbu=>{if(fbu){/* user signed in via Firebase — ensure local state matches */
+ if(st.session!==fbu.uid){let u=st.users.find(x=>x.id===fbu.uid);if(!u){u={id:fbu.uid,name:fbu.displayName||fbu.email.split("@")[0],email:fbu.email,role:"user",created:Date.now(),banned:false};st.users.push(u);S.set("users",st.users)}st.session=fbu.uid;S.set("session",fbu.uid);renderAll();fbSyncUser(fbu.uid)}}});
 /* ================= Boot ================= */
 function sid0(){try{return new URL(location.href).searchParams.get("story")}catch(e){return null}}
 (function boot(){const lv=S.get("lastView","home");st.view=["home","local","patro","saved","me"].includes(lv)?lv:"home";
  const u=me();if(st.session&&(!u||u.banned)){st.session=null;S.set("session",null)}
- renderAll();setInterval(tick,1000);if(!sid0())fetchNews(false);
+ renderAll();setInterval(tick,1000);if(!sid0())fetchNews(false);fbSyncEng();
  let sid=null;try{sid=new URL(location.href).searchParams.get("story")}catch(e){}const hm2=location.hash.match(/^#story-(\d+)$/);if(!sid&&hm2)sid=hm2[1];
  const openOr=ok=>{if(ok)openStory(sid);else{if(sid)toast(L("That story is no longer available","त्यो समाचार अब उपलब्ध छैन"));if(!S.get("onboarded",false))onboarding(0)}};
  if(sid&&!findStory(sid))fetchNews(false).then(()=>openOr(!!findStory(sid)));else openOr(!!(sid&&findStory(sid)))})();
