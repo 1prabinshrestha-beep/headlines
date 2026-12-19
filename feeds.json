@@ -1,0 +1,13 @@
+[
+  {"id":"kpost","name":"The Kathmandu Post","lang":"en","region":"Nepal","url":"https://kathmandupost.com/rss","on":true},
+  {"id":"okenglish","name":"Onlinekhabar English","lang":"en","region":"Nepal","url":"https://english.onlinekhabar.com/feed","on":true},
+  {"id":"nepalitimes","name":"Nepali Times","lang":"en","region":"Nepal","url":"https://nepalitimes.com/feed/","on":true},
+  {"id":"himalayan","name":"The Himalayan Times","lang":"en","region":"Nepal","url":"https://thehimalayantimes.com/rssFeed/14","on":true},
+  {"id":"onlinekhabar","name":"अनलाइनखबर","lang":"ne","region":"Nepal","url":"https://www.onlinekhabar.com/feed","on":true},
+  {"id":"setopati","name":"सेतोपाटी","lang":"ne","region":"Nepal","url":"https://www.setopati.com/feed","on":true},
+  {"id":"ratopati","name":"रातोपाटी","lang":"ne","region":"Nepal","url":"https://ratopati.com/feed","on":true},
+  {"id":"bbcnepali","name":"बीबीसी नेपाली","lang":"ne","region":"Nepal","url":"https://feeds.bbci.co.uk/nepali/rss.xml","on":true},
+  {"id":"bbcworld","name":"BBC News","lang":"en","region":"World","url":"https://feeds.bbci.co.uk/news/world/rss.xml","on":true,"cat":"World"},
+  {"id":"aljazeera","name":"Al Jazeera","lang":"en","region":"World","url":"https://www.aljazeera.com/xml/rss/all.xml","on":true,"cat":"World"},
+  {"id":"voasca","name":"Voice of America (South & Central Asia)","lang":"en","region":"World","url":"https://www.voanews.com/api/z_-mqyl-vomx-tpevyvqv","on":true,"cat":"World"}
+]

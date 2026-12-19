@@ -1,0 +1,29 @@
+name: Fetch news
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # every 15 minutes (GitHub may run it a little late)
+  workflow_dispatch: {}        # "Run workflow" button for a manual fetch
+permissions:
+  contents: write
+concurrency:
+  group: fetch-news
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch trusted feeds
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: node scripts/fetch-news.js
+      - name: Publish
+        run: |
+          git config user.name "headlines-bot"
+          git config user.email "headlines-bot@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet && echo "No new stories" || (git commit -q -m "News update $(date -u +%H:%M)" && git push)

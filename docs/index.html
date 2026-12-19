@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c8102e">
+<title>Headlines — 1-Line News & Nepali Patro</title>
+<meta name="description" content="1-line news from Nepal & the world, in English and Nepali, with Nepali Patro.">
+<!-- Site-wide link preview. Replace og-default.png with its full https:// address once hosted. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Headlines">
+<meta property="og:title" content="Headlines — 1-Line News & Nepali Patro">
+<meta property="og:description" content="1-line news from Nepal & the world, in English and Nepali.">
+<meta property="og:image" content="og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f5f4f0;--card:#fff;--ink:#18181b;--mute:#6b6b74;--line:#e7e4dd;--acc:#c8102e;--acc2:#003893;--chip:#eeebe4;--ok:#1f9d55;--shadow:0 1px 3px rgba(0,0,0,.05),0 6px 18px rgba(0,0,0,.06);--r:18px;--fs:15px}
+[data-theme=dark]{--bg:#101012;--card:#1b1b1f;--ink:#f2f2f4;--mute:#a1a1aa;--line:#2c2c33;--chip:#26262c;--shadow:0 2px 14px rgba(0,0,0,.45)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:var(--fs)}
+body{margin:0;font:1rem/1.5 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 14px;min-height:40px}
+button:hover{border-color:var(--mute)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--acc2) 55%,transparent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn-p{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+.btn-b{background:var(--acc2);color:#fff;border-color:var(--acc2);font-weight:600}
+.btn-d{background:none;color:var(--acc);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.btn-g{background:none;border-color:transparent}
+.w100{width:100%}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-height:42px}
+label{font-size:.85rem;color:var(--mute);display:block;margin:12px 0 4px;font-weight:500}
+a{color:var(--acc2)}
+h1,h2,h3{line-height:1.25}
+.note{font-size:.82rem;color:var(--mute)}
+.hidden{display:none!important}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+.sec-t{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 10px}
+.sec-t h2{margin:0;font-size:1.15rem}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:8px;padding:10px 16px;max-width:1100px;margin:auto}
+.brand{font-weight:800;font-size:1.3rem;letter-spacing:-.5px;display:flex;align-items:center;gap:7px;margin-right:auto;background:none;border:0;padding:0}
+.brand b{background:var(--acc);color:#fff;border-radius:9px;width:30px;height:30px;display:grid;place-items:center}
+.datebox{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;background:none;border:0;padding:2px 6px;min-height:0;text-align:right}
+.datebox .c{font-variant-numeric:tabular-nums;font-weight:700;font-size:.95rem}
+.datebox .d{font-size:.75rem;color:var(--mute)}
+.ibtn{width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:1rem}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acc2);color:#fff;display:grid;place-items:center;font-weight:700;flex:0 0 auto;border:0;padding:0;min-height:0}
+.av.lg{width:64px;height:64px;font-size:1.6rem}
+.av.super{background:linear-gradient(135deg,#d4a017,var(--acc))}
+.syncline{max-width:1100px;margin:auto;padding:0 16px 8px;font-size:.78rem;color:var(--mute);display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.8s infinite}.dot.off{background:#999;animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,157,85,.5)}70%{box-shadow:0 0 0 7px rgba(31,157,85,0)}100%{box-shadow:0 0 0 0 rgba(31,157,85,0)}}
+.syncline button{min-height:0;padding:2px 8px;font-size:.78rem;border-radius:999px}
+/* bottom nav */
+nav.bn{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav.bn .in{display:flex;max-width:560px;width:100%}
+nav.bn button{flex:1;border:0;background:none;border-radius:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 9px;font-size:.72rem;color:var(--mute);min-height:58px}
+nav.bn button span{font-size:1.25rem;line-height:1}
+nav.bn button.on{color:var(--acc);font-weight:700}
+nav.bn button.on span{transform:translateY(-1px)}
+nav.bn button.sodn{color:var(--ink);font-weight:700}
+nav.bn button.sodn span{width:58px;height:58px;margin-top:-26px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;box-shadow:0 6px 16px rgba(200,16,46,.35);border:4px solid var(--card);transition:transform .15s}
+nav.bn button.sodn:active span{transform:scale(.92)}
+main{max-width:1100px;margin:auto;padding:6px 16px 30px}
+/* pills */
+.pills{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.pills::-webkit-scrollbar{display:none}
+.pill{white-space:nowrap;border-radius:999px;padding:7px 14px;min-height:36px;font-size:.88rem}
+.pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* hero banner */
+.sod{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;border-radius:22px;padding:18px 20px;margin:8px 0 14px}
+.sod h2{margin:0 0 2px;font-size:1.25rem}
+.sod button{background:#fff;color:var(--acc2);border:0;font-weight:700;padding:12px 20px;border-radius:999px;white-space:nowrap}
+.recap{border-left:4px solid var(--acc)}
+.recap ol{margin:6px 0 0;padding-left:20px}.recap li{margin:6px 0}
+.recap li a{color:var(--ink);text-decoration:none}.recap li a:hover{text-decoration:underline}
+/* board */
+.board{column-count:3;column-gap:14px}
+@media(max-width:820px){.board{column-count:2}}
+@media(max-width:420px){.board{column-count:1}}
+.board.editorial{column-count:1;max-width:720px}
+.board.ticker{column-count:4}@media(max-width:820px){.board.ticker{column-count:2}}
+.pin{break-inside:avoid;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);margin:0 0 14px;padding:14px 15px;border-top:5px solid var(--c,#888);cursor:pointer;transition:transform .15s}
+.pin:hover{transform:translateY(-2px)}
+.pin h3{margin:6px 0 8px;font-size:1.02rem;line-height:1.38}
+.board.editorial .pin h3{font-size:1.3rem}
+.board.ticker .pin{padding:10px;border-radius:12px;margin-bottom:9px}.board.ticker .pin h3{font-size:.9rem}
+.pin .meta{font-size:.76rem;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.tag{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--c)}
+.brk{background:var(--acc);color:#fff;font-size:.63rem;font-weight:700;border-radius:6px;padding:2px 6px;margin-left:5px;vertical-align:1px}
+.save{border:0;background:var(--chip);border-radius:999px;padding:4px 10px;min-height:30px;font-size:.78rem}
+.save.on{background:var(--acc2);color:#fff}
+.photo{width:100%;border-radius:12px;display:block;margin-bottom:6px;aspect-ratio:16/10;object-fit:cover}
+.nophoto{font-size:.72rem;color:var(--mute);border:1px dashed var(--line);border-radius:10px;padding:6px;text-align:center;margin-bottom:6px}
+.ad{break-inside:avoid;border-radius:var(--r);margin:0 0 14px;padding:14px;border:1.5px dashed #d4a017;background:color-mix(in srgb,#ffd65a 13%,var(--card))}
+.ad.net{border-color:#7b4bd6;background:color-mix(in srgb,#7b4bd6 9%,var(--card))}
+.ad small{font-weight:800;letter-spacing:.6px;font-size:.63rem;color:var(--mute)}
+.ad p{margin:6px 0}
+.adimg{width:100%;aspect-ratio:1200/628;object-fit:cover;border-radius:10px;display:block;margin:6px 0}
+.adframe{width:100%;border:0;display:block;border-radius:10px;background:#fff;margin-top:6px}
+.adcta{font-weight:700}
+.scard.adc .adbody{width:100%}.scard.adc .adimg{max-height:38vh;width:auto;max-width:100%;margin:10px auto}.scard.adc .adtx{font-size:1.4rem}.scard.adc .note{color:inherit;opacity:.8}
+.empty{text-align:center;padding:40px 16px;color:var(--mute)}
+.empty .big{font-size:2.6rem}
+/* list rows (settings) */
+.list{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px}
+.li{display:flex;align-items:center;gap:12px;padding:14px 16px;border:0;border-bottom:1px solid var(--line);background:none;width:100%;text-align:left;border-radius:0;min-height:56px}
+.li:last-child{border-bottom:0}
+.li .ic{width:34px;height:34px;border-radius:10px;background:var(--chip);display:grid;place-items:center;flex:0 0 auto}
+.li .tx{flex:1;min-width:0}.li .tx small{display:block;color:var(--mute);font-size:.78rem}
+.li .chev{color:var(--mute)}
+.li.danger{color:var(--acc)}
+.switch{position:relative;width:46px;height:28px;flex:0 0 auto}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch i{position:absolute;inset:0;background:var(--line);border-radius:999px;transition:.2s}
+.switch i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.switch input:checked+i{background:var(--ok)}.switch input:checked+i::after{transform:translateX(18px)}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;min-height:36px;padding:6px}
+.seg button.on{background:var(--card);box-shadow:var(--shadow);font-weight:700}
+/* profile */
+.prof{display:flex;align-items:center;gap:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;text-align:center}
+.stats div{background:var(--chip);border-radius:12px;padding:10px 4px}.stats b{display:block;font-size:1.2rem}
+/* modal */
+.mback{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:95;display:none}.mback.show{display:block}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(480px,94vw);max-height:88vh;overflow:auto;background:var(--card);border-radius:22px;padding:22px;z-index:100;display:none;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal.show{display:block;animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-46%)}}
+@media(max-width:560px){.modal{top:auto;bottom:0;left:0;right:0;transform:none;width:100%;border-radius:22px 22px 0 0;max-height:92vh;padding-bottom:calc(22px + env(safe-area-inset-bottom))}.modal.show{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40%)}}}
+.modal h2{margin:0 0 6px;font-size:1.3rem}
+.mx{position:absolute;top:12px;right:12px;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;border:0;background:var(--chip)}
+.err{color:var(--acc);font-size:.84rem;min-height:1.2em;margin-top:6px}
+.steps{display:flex;gap:5px;margin-bottom:14px}.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}.steps i.on{background:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border-radius:999px;padding:8px 14px;min-height:38px}
+.chip.on{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+/* reader */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:85;display:none}.scrim.show{display:block}
+.reader{position:fixed;top:0;bottom:0;left:0;right:0;max-width:820px;margin:auto;background:var(--card);z-index:90;overflow:auto;transform:translateY(100%);transition:transform .28s ease}
+.reader.show{transform:none}
+.rd-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.rd-hero{position:relative;aspect-ratio:16/10;background:#111;overflow:hidden}.rd-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.credit{position:absolute;bottom:10px;right:10px;font-size:.7rem;background:rgba(0,0,0,.6);color:#fff;padding:3px 9px;border-radius:999px}
+.rd-nohero{height:110px;background:linear-gradient(160deg,var(--c),#111)}
+.rd-body{padding:18px 20px 50px}
+.rd-body h1{font-size:clamp(1.5rem,5vw,2.1rem);margin:10px 0}
+.rd-body .lead{font-size:1.15rem;line-height:1.65}
+.rd-body ul{font-size:1.02rem;line-height:1.7}
+.rd-src{display:block;text-align:center;padding:13px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;margin-top:20px}
+.rd-adlabel{font-size:.68rem;letter-spacing:1.2px;color:var(--mute);text-align:center;margin:30px 0 8px;border-top:1px solid var(--line);padding-top:16px}
+.eng{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:20px 0 6px}
+.eng button{padding:9px 4px;font-weight:600;font-size:.84rem;display:flex;flex-direction:column;align-items:center;gap:1px}
+.eng button b{font-size:1.1rem}
+.eng button.on{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+.eng button.on.dis{background:#555;border-color:#555}
+@media(max-width:380px){.eng button{font-size:.72rem}}
+.shr{display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.shr.show{display:grid}
+.shrwrap{display:none;margin:8px 0}.shrwrap.show{display:block}
+.lp{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--chip);margin-bottom:10px}
+.lp img{width:100%;aspect-ratio:1200/630;object-fit:cover;display:block;background:#222}
+.lp .lpb{width:100%;aspect-ratio:1200/630;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.4rem;background:linear-gradient(120deg,var(--acc2),var(--acc))}
+.lp .lpt{padding:10px 12px}.lp .lpt small{color:var(--mute);text-transform:uppercase;font-size:.68rem;letter-spacing:.5px}.lp .lpt b{display:block;margin-top:2px}
+.warn{background:color-mix(in srgb,#f59f00 16%,var(--card));border:1px solid #f59f00;border-radius:12px;padding:10px 12px;font-size:.84rem;margin-bottom:10px}
+.shr a,.shr button{display:block;text-align:center;padding:11px 6px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);text-decoration:none;font-size:.88rem}
+.cmt{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cmt .bd{flex:1;min-width:0}.cmt p{margin:3px 0;overflow-wrap:anywhere}
+.cmt .ac{display:flex;gap:14px;font-size:.78rem}
+.cmt .ac button{border:0;background:none;padding:0;min-height:0;color:var(--mute);font-size:.78rem}
+.cform{display:flex;gap:8px;margin-top:12px;align-items:flex-end}
+.cmt.reply{margin-left:34px;border-left:2px solid var(--line);padding-left:10px}
+.cmt.flash{animation:flash 2s ease-out}@keyframes flash{0%,40%{background:color-mix(in srgb,#ffd65a 45%,transparent)}100%{background:transparent}}
+.cmt .ac button.on{color:var(--acc2);font-weight:700}
+.replying{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;background:var(--chip);border-radius:10px;padding:6px 10px;margin-top:10px}
+.replying button{min-height:0;padding:0 6px;border:0;background:none}
+.bell{position:relative}
+.bell .bdg{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;border-radius:999px;background:var(--acc);color:#fff;font-size:.66rem;font-weight:800;display:grid;place-items:center;padding:0 4px;border:2px solid var(--bg)}
+.nt{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--line);background:none;border-left:0;border-right:0;border-top:0;border-radius:0;width:100%;text-align:left}
+.nt.unread{background:color-mix(in srgb,var(--acc2) 7%,var(--card))}
+.nt .ico{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;font-size:1.1rem;background:var(--chip)}
+.nt .bd{flex:1;min-width:0}.nt .bd p{margin:2px 0;color:var(--mute);font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nt .dot2{width:9px;height:9px;border-radius:50%;background:var(--acc2);margin-top:6px;flex:0 0 auto}
+/* deck */
+.deck{position:fixed;inset:0;z-index:70;background:var(--bg);display:none;flex-direction:column;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.deck.show{display:flex}
+.dtop{display:flex;align-items:center;gap:10px}
+.prog{flex:1;display:flex;gap:3px}.prog i{flex:1;height:4px;border-radius:4px;background:var(--line)}.prog i.done{background:var(--acc)}
+.stage{flex:1;position:relative;margin:12px 0;user-select:none;touch-action:pan-y}
+.scard{position:absolute;inset:0;border-radius:26px;box-shadow:0 12px 34px rgba(0,0,0,.22);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;transition:transform .3s,opacity .3s;cursor:grab;color:#fff;background:linear-gradient(160deg,var(--c,#555),#111)}
+.scard.next{transform:scale(.95) translateY(14px);opacity:.55}
+.scard img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.scard .ov{position:relative;padding:22px 22px 24px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.6) 22%,rgba(0,0,0,.92));max-height:100%;overflow:auto}
+.scard h2{font-size:clamp(1.4rem,5vw,2rem);margin:10px 0}
+.scard .note{color:#ddd}
+.scard .tag{color:#fff;background:var(--c);padding:3px 8px;border-radius:6px}
+.scard .credit{top:14px;bottom:auto}
+.scard.adc{justify-content:center;text-align:center;padding:26px;background:linear-gradient(160deg,#ffd65a,#f08c00);color:#2b1a00}
+.scard.adc.net{background:linear-gradient(160deg,#7b4bd6,#2d1660);color:#fff}
+.scard.adc a{display:inline-block;background:#fff;color:#111;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700}
+.scard.done{justify-content:center;text-align:center;padding:26px;background:linear-gradient(160deg,var(--acc2),#111)}
+.dbtm{display:flex;justify-content:center;align-items:center;gap:12px}
+.dbtm button{border-radius:50%;width:52px;height:52px;padding:0;font-size:1.3rem;display:grid;place-items:center}
+.dbtm button.big{width:64px;height:64px;font-size:1.6rem}
+.dbtm #dlike.on{background:var(--acc2);border-color:var(--acc2)}.dbtm #ddis.on{background:#555;border-color:#555}
+.stamp{position:absolute;z-index:5;font-size:1.6rem;font-weight:900;padding:8px 16px;border:4px solid;border-radius:14px;opacity:0;pointer-events:none;letter-spacing:1px;background:rgba(0,0,0,.25)}
+.stamp.lk{top:30px;left:24px;color:#4ade80;transform:rotate(-14deg)}
+.stamp.dl{top:30px;right:24px;color:#f87171;transform:rotate(14deg)}
+.stamp.cm{bottom:40%;left:50%;transform:translateX(-50%);color:#fff}
+.voted{position:absolute;top:14px;left:14px;z-index:3;font-size:.75rem;background:rgba(0,0,0,.55);padding:3px 10px;border-radius:999px}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal div{background:var(--chip);border-radius:10px;min-height:58px;padding:5px;font-size:.85rem;cursor:pointer;position:relative;overflow:hidden}
+.cal .hd{background:none;min-height:auto;font-weight:700;text-align:center;cursor:default;color:var(--mute);font-size:.75rem}
+.cal .sat{color:var(--acc)}
+.cal .today{outline:2.5px solid var(--acc2);background:color-mix(in srgb,var(--acc2) 12%,var(--chip))}
+.cal .fest{background:color-mix(in srgb,var(--acc) 15%,var(--chip))}
+.cal small{display:block;font-size:.62rem;color:var(--mute);line-height:1.2}
+.cal .rem::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--acc2)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.wd{border-radius:22px;padding:16px;color:#fff;background:linear-gradient(135deg,var(--acc2),#4e2a84);box-shadow:var(--shadow)}
+.wd.m{aspect-ratio:2/1}.wd.l{aspect-ratio:1/1}.wd.r{background:linear-gradient(135deg,var(--acc),#e8590c)}
+.wd ul{padding-left:16px;margin:6px 0;font-size:.85rem}
+/* admin */
+.adm{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;overflow:hidden}
+.adm.show{display:flex}
+.adm aside{width:230px;background:var(--card);border-right:1px solid var(--line);padding:14px 10px;overflow:auto;flex:0 0 auto}
+.adm aside .ttl{font-weight:800;padding:6px 10px 14px;display:flex;align-items:center;gap:8px}
+.adm aside button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;border-radius:10px;padding:10px 12px;text-align:left;margin-bottom:2px}
+.adm aside button.on{background:var(--chip);font-weight:700;color:var(--acc)}
+.adm .pane{flex:1;overflow:auto;padding:18px 22px 60px}
+.adm .pane h1{margin:0 0 14px;font-size:1.5rem}
+@media(max-width:760px){.adm{flex-direction:column}.adm aside{width:100%;display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}.adm aside .ttl{display:none}.adm aside button{white-space:nowrap;width:auto;margin:0 2px}.adm .pane{padding:14px 14px 60px}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px}
+.kpi small{color:var(--mute);font-size:.78rem}.kpi b{display:block;font-size:1.7rem;letter-spacing:-.5px}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:.85rem}
+.bar span:first-child{width:90px;flex:0 0 auto}
+.bar .tr{flex:1;height:10px;background:var(--chip);border-radius:999px;overflow:hidden}.bar .tr i{display:block;height:100%;border-radius:999px}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.tbl th{font-size:.74rem;text-transform:uppercase;letter-spacing:.5px;color:var(--mute);background:var(--chip)}
+.tbl td.act{text-align:right;min-width:170px}
+.tbl td.act button{min-height:32px;padding:4px 10px;font-size:.8rem;margin:2px 0 2px 4px;white-space:nowrap}
+.tblwrap{overflow-x:auto}
+.badge{font-size:.68rem;padding:2px 8px;border-radius:999px;background:var(--chip);font-weight:700;white-space:nowrap}
+.badge.r{background:var(--acc);color:#fff}.badge.b{background:var(--acc2);color:#fff}.badge.g{background:var(--ok);color:#fff}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.toolbar input,.toolbar select{flex:1;min-width:150px}
+.native body{padding-top:env(safe-area-inset-top)}
+.hasbanner body{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+.hasbanner .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+.toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:120;opacity:0;transition:.25s;pointer-events:none;font-size:.9rem;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <button class="brand" id="brand" aria-label="Headlines home"><b>H</b>Headlines</button>
+    <button class="datebox" id="dateBox" aria-label="Open Nepali calendar"><span class="c" id="clock">--:--:--</span><span class="d" id="bsDate">—</span></button>
+    <button class="ibtn" id="langBtn" aria-label="Switch language">ने</button>
+    <button class="ibtn bell hidden" id="bellBtn" aria-label="Notifications">🔔<span class="bdg hidden" id="bellBdg">0</span></button>
+    <button class="av" id="avBtn" aria-label="Account">?</button>
+  </div>
+  <div class="syncline"><span class="dot" id="syncDot"></span><span id="syncTxt"></span><button id="syncNow" aria-label="Refresh now">⟳</button></div>
+</header>
+
+<main id="main"></main>
+
+<nav class="bn" aria-label="Main"><div class="in" id="bnav"></div></nav>
+
+<section class="deck" id="deck" role="dialog" aria-modal="true" aria-label="Start the Day">
+  <div class="dtop"><button class="ibtn" id="dclose" aria-label="Close">✕</button><div class="prog" id="prog"></div><span id="dcount" class="note"></span></div>
+  <div class="stage" id="stage"></div>
+  <div class="dbtm"><button id="dprev" aria-label="Previous card">↩</button><button class="big" id="ddis" aria-label="Dislike">👎</button><button id="dcm" aria-label="Comment">💬</button><button class="big" id="dlike" aria-label="Like">👍</button><button id="dnext" aria-label="Skip">→</button></div>
+  <p class="note" style="text-align:center;margin:8px 0 0" id="dhint"></p>
+</section>
+
+<div class="scrim" id="scrim"></div>
+<article class="reader" id="reader" role="dialog" aria-modal="true"></article>
+
+<section class="adm" id="adm" role="dialog" aria-modal="true" aria-label="Admin Panel"><aside id="admNav"></aside><div class="pane" id="admPane"></div></section>
+
+<div class="mback" id="mback"></div>
+<section class="modal" id="modal" role="dialog" aria-modal="true"></section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ================= Storage (safe) ================= */
+const MEM={};
+const S={get(k,d){try{const v=localStorage.getItem("hl_"+k);if(v!==null)return JSON.parse(v)}catch(e){}return k in MEM?MEM[k]:d},
+ set(k,v){MEM[k]=v;try{localStorage.setItem("hl_"+k,JSON.stringify(v))}catch(e){}},
+ del(k){delete MEM[k];try{localStorage.removeItem("hl_"+k)}catch(e){}}};
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+/* ================= State ================= */
+const DEF_ADS={mode:"direct",sponsor:"Hetauda Organic Tea — fresh from Makwanpur hills",sponsorUrl:"https://example.com",client:"",feedSlot:"",articleSlot:"",netName:"",netTag:"",every:5,deckEvery:3,enabled:true,sponsors:null,netCode:"",netHeight:250,adtest:false,admobOn:true,admobBanner:"",admobInter:"",admobTest:true};
+const st={lang:S.get("lang","en"),theme:S.get("theme","light"),fs:S.get("fs",15),view:"home",cat:"All",
+ users:S.get("users",[]),session:S.get("session",null),saved:S.get("saved",[]),interests:S.get("interests",["Nepal","Economy","Local"]),
+ custom:S.get("custom",[]),hidden:S.get("hidden",[]),brkOverride:S.get("brkOverride",{}),reminders:S.get("reminders",{}),cache:S.get("cache",{}),
+ ads:Object.assign({},DEF_ADS,S.get("ads",{})),sync:S.get("sync",{on:true,int:60}),alertsOn:S.get("alertsOn",true),eng:S.get("eng",{}),
+ loc:Object.assign({mode:"all",country:"Nepal",district:"Makwanpur",city:"Hetauda"},S.get("locDef",{})),cal:null,admTab:"dash",log:S.get("log",[])};
+const L=(en,ne)=>st.lang==="ne"?ne:en;
+const me=()=>st.users.find(u=>u.id===st.session)||null;
+/* Roles & permissions. tabs = Admin Panel sections the role may open. */
+const ROLES={
+ user:{en:"Reader",ne:"पाठक",ic:"👤",cls:"",desc:"Reads, comments, reacts",tabs:[]},
+ editor:{en:"Editor",ne:"सम्पादक",ic:"✍️",cls:"g",desc:"Publishes & manages stories, breaking alerts, photos",tabs:["dash","publish","stories","alerts","sources","media","log"]},
+ moderator:{en:"Moderator",ne:"मध्यस्थ",ic:"🛡️",cls:"b",desc:"Moderates comments, suspends readers",tabs:["dash","comments","users","log"]},
+ super:{en:"Super User",ne:"सुपर युजर",ic:"★",cls:"r",desc:"Full control: users, roles, ads, settings",tabs:["dash","publish","stories","comments","users","ads","media","alerts","sources","settings","log"]}};
+const roleOf=u=>ROLES[u&&u.role]||ROLES.user;
+const roleName=r=>{const x=ROLES[r]||ROLES.user;return L(x.en,x.ne)};
+const isStaff=()=>{const u=me();return!!(u&&!u.banned&&roleOf(u).tabs.length)};
+const isAdmin=()=>{const u=me();return!!(u&&u.role==="super")};
+const can=tab=>{const u=me();return!!(u&&roleOf(u).tabs.includes(tab))};
+function logA(msg){st.log.unshift({msg,ts:Date.now(),by:(me()||{}).name||"system"});st.log=st.log.slice(0,80);S.set("log",st.log)}
+
+/* ================= Content ================= */
+const CATS={Nepal:["#c8102e","नेपाल"],Economy:["#0f8a5f","अर्थ"],Sports:["#e8590c","खेलकुद"],World:["#1c64d1","विश्व"],Tech:["#7b4bd6","प्रविधि"],Health:["#d6336c","स्वास्थ्य"],Culture:["#b8860b","संस्कृति"],Education:["#0b8ea3","शिक्षा"],Local:["#5c7c2e","स्थानीय"]};
+const catName=c=>st.lang==="ne"?(CATS[c]||[,c])[1]:c;
+const catCol=c=>(CATS[c]||["#888"])[0];
+const LAYOUT={Nepal:"pinboard",Economy:"ticker",Sports:"ticker",World:"editorial",Tech:"ticker",Health:"pinboard",Culture:"editorial",Education:"pinboard",Local:"pinboard"};
+const LAYOUT_NAME={pinboard:["Pinboard Cards","पिनबोर्ड कार्ड"],ticker:["Dense Ticker Grid","घना टिकर ग्रिड"],editorial:["Editorial Stream","सम्पादकीय धारा"]};
+const mk=(id,cat,en,ne,src,url,city,district,sum,sumNe,tk,tkNe,brk)=>({id,cat,en,ne,source:src,url,city,district,country:"Nepal",summary:sum,summaryNe:sumNe,takeaways:tk,takeawaysNe:tkNe,breaking:!!brk,verifiedSourcePhotoUrl:null,ts:Date.now()-id*600000,seed:true});
+const SEED=[
+mk(1,"Local","Hetauda sub-metro launches weekend clean-up drive along Karra river","हेटौंडा उपमहानगरले करा नदी किनारमा सप्ताहान्त सरसफाइ अभियान सुरु गर्‍यो","Sample Local Desk","https://example.com/hetauda-cleanup","Hetauda","Makwanpur","Ward offices will coordinate volunteers every Saturday morning.","वडा कार्यालयहरूले हरेक शनिबार बिहान स्वयंसेवक समन्वय गर्नेछन्।",["Every Saturday, 7 AM","Ward-level teams","Plastic sorting points added"],["हरेक शनिबार बिहान ७ बजे","वडास्तरीय टोली","प्लास्टिक छुट्याउने स्थान थपिए"],true),
+mk(2,"Economy","Remittance inflow rises for the fifth straight month","रेमिट्यान्स आप्रवाह लगातार पाँचौं महिना बढ्यो","Sample Business Wire","https://example.com/remittance","Kathmandu","Kathmandu","Officials credit stable overseas employment demand.","अधिकारीहरूले वैदेशिक रोजगारीको स्थिर मागलाई श्रेय दिए।",["Fifth monthly rise","Forex reserves steady"],["पाँचौं मासिक वृद्धि","विदेशी मुद्रा सञ्चिति स्थिर"]),
+mk(3,"Sports","National cricket squad named for winter tri-series","शीतकालीन त्रिकोणात्मक शृङ्खलाका लागि राष्ट्रिय क्रिकेट टोली घोषणा","Sample Sports Desk","https://example.com/cricket","Kathmandu","Kathmandu","Two uncapped bowlers earn first call-ups.","दुई नयाँ बलरले पहिलो पटक अवसर पाए।",["Two debutants","Camp starts next week"],["दुई नयाँ खेलाडी","अर्को हप्ता क्याम्प सुरु"]),
+mk(4,"Tech","Digital payment adoption climbs in rural municipalities","ग्रामीण नगरपालिकामा डिजिटल भुक्तानी प्रयोग बढ्दै","Sample Tech Today","https://example.com/payments","Hetauda","Makwanpur","QR payments now common at local haat bazaars.","स्थानीय हाटबजारमा QR भुक्तानी सामान्य बन्दै।",["QR at weekly markets","Lower cash handling"],["साप्ताहिक बजारमा QR","नगद कारोबार घट्दो"]),
+mk(5,"Health","Winter health camps announced for Makwanpur hill villages","मकवानपुरका पहाडी गाउँमा जाडो स्वास्थ्य शिविर घोषणा","Sample Health Desk","https://example.com/health-camp","Hetauda","Makwanpur","Free check-ups planned across several rural wards.","विभिन्न ग्रामीण वडामा निःशुल्क जाँच गरिने।",["Free check-ups","Mobile teams"],["निःशुल्क जाँच","मोबाइल टोली"]),
+mk(6,"World","Global leaders meet to discuss climate finance for mountain nations","हिमाली राष्ट्रका लागि जलवायु वित्तबारे विश्व नेताहरूको छलफल","Sample World Desk","https://example.com/climate","Kathmandu","Kathmandu","Mountain economies seek dedicated adaptation funding.","हिमाली अर्थतन्त्रले छुट्टै अनुकूलन कोष माग गरे।",["Adaptation funding focus","Glacier monitoring"],["अनुकूलन कोषमा जोड","हिमनदी अनुगमन"]),
+mk(7,"Culture","Devotees gather at Gorakhkali for Ashtami observance","अष्टमी व्रतका लागि गोरखकालीमा भक्तजनको भीड","Sample Culture Desk","https://example.com/gorakhkali","Gorkha","Gorkha","Temple committee arranges queues and drinking water.","मन्दिर समितिले लाइन र खानेपानी व्यवस्था गर्‍यो।",["Ashtami Brat today","Special puja"],["आज अष्टमी व्रत","विशेष पूजा"]),
+mk(8,"Education","SEE exam schedule draft published for public feedback","एसईई परीक्षा तालिकाको मस्यौदा सुझावका लागि सार्वजनिक","Sample Education Desk","https://example.com/see","Bhaktapur","Bhaktapur","Schools have two weeks to submit comments.","विद्यालयले दुई हप्ताभित्र सुझाव दिन सक्नेछन्।",["Draft open","Two-week window"],["मस्यौदा खुला","दुई हप्ताको समय"]),
+mk(9,"Nepal","New east–west highway section opens to traffic","पूर्व–पश्चिम राजमार्गको नयाँ खण्ड सञ्चालनमा","Sample National Desk","https://example.com/highway","Chitwan","Chitwan","The upgraded stretch cuts travel time noticeably.","स्तरोन्नत खण्डले यात्रा समय उल्लेख्य घटाउँछ।",["Four-lane section","Faster freight"],["चार लेन खण्ड","छिटो ढुवानी"]),
+mk(10,"Local","Makwanpur farmers report strong winter vegetable harvest","मकवानपुरका किसानले जाडो तरकारीको राम्रो उत्पादन","Sample Local Desk","https://example.com/harvest","Hetauda","Makwanpur","Cauliflower and peas lead local market supply.","काउली र केराउले स्थानीय बजार आपूर्ति अग्रणी।",["Good yields","Prices stable"],["राम्रो उत्पादन","मूल्य स्थिर"]),
+mk(11,"Economy","Tourism arrivals up ahead of the winter trekking season","जाडो पदयात्रा सिजनअघि पर्यटक आगमन बढ्यो","Sample Business Wire","https://example.com/tourism","Pokhara","Kaski","Hotels in Pokhara report higher bookings.","पोखराका होटलमा बुकिङ बढेको।",["Bookings up","Trekking permits rise"],["बुकिङ वृद्धि","पदयात्रा अनुमति बढ्दो"]),
+mk(12,"Sports","Hetauda youth football league kicks off this weekend","हेटौंडा युवा फुटबल लिग यही सप्ताहान्त सुरु","Sample Sports Desk","https://example.com/hetauda-football","Hetauda","Makwanpur","Twelve local clubs will compete.","बाह्र स्थानीय क्लब प्रतिस्पर्धा गर्नेछन्।",["12 clubs","Final in Magh"],["१२ क्लब","माघमा फाइनल"])];
+st.live=S.get("liveNews",[]);st.newsLang=S.get("newsLang","both");
+const newsServer=()=>((S.get("shareServer","")||"").trim().replace(/\/$/,""));
+/* Where live news comes from, in order: the News feed URL setting (GitHub Pages news.json),
+   the Headlines server, or news.json next to the page when the app is opened from its website. */
+const DEFAULT_NEWS_URL="";
+function newsJsonUrl(){const n=(S.get("newsUrl",DEFAULT_NEWS_URL)||"").trim();if(/^https?:\/\//i.test(n))return n;const srv=newsServer();if(/^https?:\/\//i.test(srv))return srv+"/api/news";
+ if(/^https?:$/.test(location.protocol)&&!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()))return new URL("news.json",location.href).href;return""}
+function pagesBase(){const n=newsJsonUrl();return /news\.json(\?.*)?$/.test(n)?n.replace(/news\.json(\?.*)?$/,""):""}
+async function fetchNews(manual){const url=newsJsonUrl();if(!url)return false;
+ try{const r=await fetch(url+(url.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();if(!j||!Array.isArray(j.stories))throw 0;
+  const before=new Set(st.live.map(s=>s.id));st.live=j.stories.slice(0,300);S.set("liveNews",st.live);st.liveAt=Date.now();
+  const fresh=st.live.filter(s=>!before.has(s.id)).length;if(!$("#adm").classList.contains("show"))renderMain();
+  if(manual)toast(fresh?L(`${fresh} new stories`,`${dev(fresh)} नयाँ समाचार`):L("You're up to date","सबै समाचार अपडेट छन्"));return true}
+ catch(e){if(manual)toast(L("Couldn't reach the news server","समाचार सर्भरमा जोडिन सकिएन"));return false}}
+const usingLive=()=>st.live.length>0;
+function everyStory(){return [...st.custom,...(usingLive()?st.live:SEED)].map(s=>{if(s.id in st.brkOverride)s.breaking=st.brkOverride[s.id];return s})}
+function allStories(){const nl=st.newsLang;const l=everyStory().filter(s=>!st.hidden.includes(s.id)&&(s.custom||nl==="both"||(nl==="en"?!!s.en:!!s.ne))).sort((a,b)=>b.ts-a.ts);applyCachedPhotos(l);return l}
+const H=s=>(st.lang==="ne"&&s.ne)?s.ne:(s.en||s.ne);
+const SUM=s=>(st.lang==="ne"&&s.summaryNe)?s.summaryNe:(s.summary||"");
+const TK=s=>((st.lang==="ne"&&s.takeawaysNe&&s.takeawaysNe.length)?s.takeawaysNe:s.takeaways)||[];
+
+/* ================= BS calendar ================= */
+const BS={2080:[31,32,31,32,31,30,30,30,29,29,30,30],2081:[31,32,31,32,31,30,30,30,29,30,29,31],2082:[31,31,32,32,31,30,30,30,29,30,30,29],
+2083:[31,31,32,31,31,31,30,29,30,29,30,30],2084:[31,31,32,31,31,31,30,29,30,29,30,30],2085:[31,32,31,32,31,30,30,30,29,30,29,31]};
+const BS_EPOCH=Math.floor(Date.UTC(2023,3,14)/864e5);
+const MON_EN=["Baisakh","Jestha","Asar","Shrawan","Bhadra","Asoj","Kartik","Mangsir","Poush","Magh","Falgun","Chaitra"];
+const MON_NE=["बैशाख","जेठ","असार","साउन","भदौ","असोज","कात्तिक","मंसिर","पुस","माघ","फागुन","चैत"];
+const WD_EN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const WD_NE=["आइतबार","सोमबार","मंगलबार","बुधबार","बिहीबार","शुक्रबार","शनिबार"];
+const WS_EN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],WS_NE=["आइत","सोम","मंगल","बुध","बिही","शुक्र","शनि"];
+const dev=n=>String(n).replace(/\d/g,d=>"०१२३४५६७८९"[d]);
+const num=n=>st.lang==="ne"?dev(n):String(n);
+const MN=()=>st.lang==="ne"?MON_NE:MON_EN;
+const FEST={"2083-9-2":["Ashtami Brat • Gorakhkali Puja","अष्टमी व्रत • गोरखकाली पूजा"],"2083-1-1":["Nepali New Year","नयाँ वर्ष"],"2083-9-15":["Tamu Lhosar","तमु ल्होसार"],"2083-10-1":["Maghe Sankranti","माघे संक्रान्ति"]};
+function bsFromEpoch(e){let off=e-BS_EPOCH;if(off<0)return null;for(let y=2080;y<=2085;y++)for(let m=0;m<12;m++){const d=BS[y][m];if(off<d)return{y,m:m+1,d:off+1};off-=d}return null}
+function epochFromBs(y,m,d){if(!BS[y]||m<1||m>12||d<1||d>BS[y][m-1])return null;let e=BS_EPOCH;for(let yy=2080;yy<y;yy++)e+=BS[yy].reduce((a,b)=>a+b,0);for(let mm=0;mm<m-1;mm++)e+=BS[y][mm];return e+d-1}
+const wdOf=e=>((e+4)%7+7)%7;
+function npt(ts){const n=new Date((ts||Date.now())+345*60000);return{y:n.getUTCFullYear(),mo:n.getUTCMonth(),d:n.getUTCDate(),h:n.getUTCHours(),mi:n.getUTCMinutes(),s:n.getUTCSeconds()}}
+function todayEpoch(){const p=npt();return Math.floor(Date.UTC(p.y,p.mo,p.d)/864e5)}
+const z2=n=>String(n).padStart(2,"0");
+function hm(ts){const p=npt(ts);return `${num(z2(p.h))}:${num(z2(p.mi))}`}
+function bsLabel(b,e){return st.lang==="ne"?`${dev(b.d)} ${MON_NE[b.m-1]} ${dev(b.y)} · ${WD_NE[wdOf(e)]}`:`${b.d} ${MON_EN[b.m-1]} ${b.y} BS · ${WD_NE[wdOf(e)]}`}
+function ago(ts){const m=Math.floor((Date.now()-ts)/60000);if(m<1)return L("just now","भर्खरै");if(m<60)return L(`${m}m ago`,`${dev(m)} मिनेट अघि`);const h=Math.floor(m/60);if(h<24)return L(`${h}h ago`,`${dev(h)} घण्टा अघि`);const d=Math.floor(h/24);return L(`${d}d ago`,`${dev(d)} दिन अघि`)}
+
+/* ================= UI helpers ================= */
+function toast(m){const el=$("#toast");el.textContent=m;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2200)}
+let modalClose=null;
+function openModal(html,onClose){const m=$("#modal");m.innerHTML=`<button class="mx" data-mclose aria-label="${L("Close","बन्द")}">✕</button>`+html;m.classList.add("show");$("#mback").classList.add("show");modalClose=onClose||null;m.scrollTop=0;const f=m.querySelector("input,textarea,select");if(f&&window.innerWidth>560)setTimeout(()=>f.focus(),60);return m}
+function closeModal(){$("#modal").classList.remove("show");$("#mback").classList.remove("show");const c=modalClose;modalClose=null;if(c)c()}
+$("#mback").onclick=closeModal;
+document.addEventListener("click",e=>{if(e.target.closest("[data-mclose]"))closeModal();if(e.target.closest("[data-rclose]"))closeReader()});
+function confirmBox(o){openModal(`<h2>${esc(o.title)}</h2><p>${esc(o.msg)}</p>${o.typed?`<label>${L("Type","टाइप गर्नुहोस्")} <b>${esc(o.typed)}</b> ${L("to confirm","पुष्टि गर्न")}</label><input id="cfIn" autocomplete="off">`:""}
+ <div class="row" style="margin-top:18px"><button data-mclose>${L("Cancel","रद्द")}</button><button class="${o.danger===false?"btn-b":"btn-p"}" id="cfOk" ${o.typed?"disabled":""}>${esc(o.ok||L("Confirm","पुष्टि"))}</button></div>`);
+ if(o.typed)$("#cfIn").oninput=e=>{$("#cfOk").disabled=e.target.value.trim()!==o.typed};
+ $("#cfOk").onclick=()=>{closeModal();o.onOk()}}
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;
+ if($("#modal").classList.contains("show"))return closeModal();
+ if($("#reader").classList.contains("show"))return closeReader();
+ if($("#deck").classList.contains("show"))return endDay();
+ if($("#adm").classList.contains("show"))return closeAdmin()});
+
+/* ================= Header & theme ================= */
+function applyTheme(){document.documentElement.dataset.theme=st.theme;document.documentElement.style.setProperty("--fs",st.fs+"px");document.documentElement.lang=st.lang==="ne"?"ne":"en"}
+function tick(){const p=npt();$("#clock").textContent=`${num(z2(p.h))}:${num(z2(p.mi))}:${num(z2(p.s))} NPT`;
+ const e=todayEpoch(),b=bsFromEpoch(e);$("#bsDate").textContent=b?bsLabel(b,e):"BS —";syncTick()}
+function renderHeader(){const u=me();$("#langBtn").textContent=st.lang==="en"?"ने":"EN";$("#langBtn").title=L("Switch to Nepali","Switch to English");
+ const n=u?unreadCount():0;$("#bellBtn").classList.toggle("hidden",!u);$("#bellBdg").classList.toggle("hidden",!n);$("#bellBdg").textContent=n>99?"99+":num(n);
+ $("#bellBtn").setAttribute("aria-label",L("Notifications","सूचनाहरू")+(n?` (${n} ${L("unread","नपढिएका")})`:""));
+ const a=$("#avBtn");a.textContent=u?(u.name.trim()[0]||"?").toUpperCase():"👤";a.classList.toggle("super",!!(u&&u.role!=="user"));a.title=u?u.name:L("Sign in","साइन इन")}
+$("#langBtn").onclick=()=>{st.lang=st.lang==="en"?"ne":"en";S.set("lang",st.lang);renderAll()};
+$("#avBtn").onclick=()=>me()?go("me"):openAuth("signin");
+$("#bellBtn").onclick=()=>go("notifs");
+$("#brand").onclick=()=>{st.cat="All";go("home");window.scrollTo({top:0,behavior:"smooth"})};
+$("#dateBox").onclick=()=>{st.cal=null;go("patro")};
+
+/* ================= Auto-sync ================= */
+let nextAt=Date.now()+st.sync.int*1000,lastSync=Date.now();
+$("#syncNow").onclick=()=>doSync(true);
+function doSync(manual){if(newsJsonUrl()){lastSync=Date.now();nextAt=lastSync+st.sync.int*1000;fetchNews(manual);syncTick();return}lastSync=Date.now();nextAt=lastSync+st.sync.int*1000;const before=st.custom.length;st.custom=S.get("custom",st.custom);
+ if(!$("#adm").classList.contains("show"))renderMain();if(manual)toast(L("Feed updated","फिड ताजा भयो"));else if(st.custom.length>before&&st.alertsOn&&st.custom[0].breaking)toast("🔴 "+H(st.custom[0]));syncTick()}
+function syncTick(){const on=st.sync.on;$("#syncDot").classList.toggle("off",!on);if(on&&Date.now()>=nextAt)doSync(false);
+ const left=Math.max(0,Math.ceil((nextAt-Date.now())/1000));
+ $("#syncTxt").textContent=`${L("Updated","अपडेट")} ${hm(lastSync)}`+(on?` · ${L("next in","अर्को")} ${num(left)}s`:` · ${L("auto-sync off","स्वतः सिंक बन्द")}`)}
+
+/* ================= Navigation ================= */
+const NAV=[["home","🏠","Home","गृह"],["local","📍","Local","स्थानीय"],["sod","☀️","Start the Day","दिन सुरु"],["saved","📌","Saved","सेभ"],["me","👤","Me","म"]];
+function renderNav(){const sub={interests:"me",widgets:"me",recap:"home",patro:"me",notifs:"me",privacy:"me"}[st.view]||st.view;
+ $("#bnav").innerHTML=NAV.map(([k,i,en,ne])=>k==="sod"?`<button class="sodn" id="navSod" aria-label="${L("Start the Day","दिन सुरु गर्नुहोस्")}"><span>${i}</span>${L(en,ne)}</button>`
+  :`<button data-go="${k}" class="${sub===k?"on":""}" aria-current="${sub===k?"page":"false"}"><span>${i}</span>${L(en,ne)}</button>`).join("");
+ $$("#bnav [data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));$("#navSod").onclick=startDay}
+function go(v){st.view=v;S.set("lastView",v);renderNav();renderMain();window.scrollTo(0,0)}
+function renderAll(){applyTheme();renderHeader();renderNav();tick();renderMain();if($("#adm").classList.contains("show"))renderAdmin()}
+function renderMain(){const m=$("#main");({privacy:vPrivacy,notifs:vNotifs,home:vHome,local:vLocal,patro:vPatro,saved:vSaved,me:vMe,interests:vInterests,widgets:vWidgets,recap:vRecap}[st.view]||vHome)(m);activateAds(m)}
+function back(to,title){return `<div class="sec-t"><button class="btn-g" data-go2="${to}">← ${L("Back","फर्कनुहोस्")}</button><h2 style="flex:1;text-align:center">${title}</h2><span style="width:70px"></span></div>`}
+function wireBack(m){$$("[data-go2]",m).forEach(b=>b.onclick=()=>go(b.dataset.go2))}
+
+/* ================= Cards ================= */
+function engCounts(id){const e=st.eng[id]||{};return `👍 ${num(e.likes||0)} · 💬 ${num((e.comments||[]).length)}`}
+function photoHtml(s){return s.verifiedSourcePhotoUrl?`<img class="photo" src="${esc(s.verifiedSourcePhotoUrl)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=&quot;nophoto&quot;>${esc(L("Photo unavailable","फोटो उपलब्ध छैन"))}</div>'">`:""}
+function pinHtml(s,compact){const on=st.saved.includes(s.id);
+ return `<article class="pin" style="--c:${catCol(s.cat)}" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(H(s))}"><div class="meta"><span class="tag">${esc(catName(s.cat))}${s.breaking?`<span class="brk">${L("BREAKING","ताजा")}</span>`:""}</span><button class="save ${on?"on":""}" data-save="${s.id}" aria-pressed="${on}" aria-label="${L("Save story","सेभ गर्नुहोस्")}">${on?"📌 "+L("Saved","सेभ"):"📌"}</button></div>${compact?"":photoHtml(s)}<h3>${esc(H(s))}</h3><div class="meta"><span>${esc(s.source)} · ${ago(s.ts)}</span><span>${engCounts(s.id)}</span></div></article>`}
+/* ================= Ads engine =================
+   Sources: direct sponsors (rotated, date-scheduled), Google AdSense, custom network code (sandboxed iframe).
+   Placements: feed, deck (Start the Day), article (end of story). Views = ad ≥50% on screen (once per slot per page load);
+   clicks = taps on sponsor links, or focus moving into an AdSense/custom ad frame. */
+function migrateAds(){const a=st.ads;if(!Array.isArray(a.sponsors))a.sponsors=a.sponsor?[{id:uid(),name:a.sponsor.split(" — ")[0].slice(0,40),text:a.sponsor,url:a.sponsorUrl||"",img:"",start:"",end:"",active:true}]:[];
+ if(a.netCode==null)a.netCode="";if(a.netHeight==null)a.netHeight=250;if(a.adtest==null)a.adtest=false;if(a.admobOn==null){a.admobOn=true;a.admobBanner="";a.admobInter="";a.admobTest=true}}
+migrateAds();
+const todayStr=()=>{const p=npt();return `${p.y}-${z2(p.mo+1)}-${z2(p.d)}`};
+function spStatus(s){const d=todayStr();if(!s.active)return"paused";if(s.start&&s.start>d)return"scheduled";if(s.end&&s.end<d)return"ended";return"live"}
+const liveSponsors=()=>st.ads.sponsors.filter(s=>spStatus(s)==="live");
+let spTurn=0;
+function nextSponsor(){const l=liveSponsors();return l.length?l[(spTurn++)%l.length]:null}
+const validClient=c=>/^ca-pub-\d{10,}$/.test(c||"");
+const liveHost=()=>/^https?:$/.test(location.protocol);
+function netReady(){const a=st.ads;return a.mode==="adsense"?validClient(a.client):a.mode==="custom"?!!(a.netCode||"").trim():false}
+/* pick what fills slot n of a placement */
+function adSlot(placement,n){const a=st.ads;if(!a.enabled)return null;const net=a.mode!=="direct"&&netReady();
+ const wantNet=placement==="article"?net:(net&&n%2===1);
+ if(wantNet)return mkAd(a.mode,null,placement);const sp=nextSponsor();if(sp)return mkAd("sponsor",sp,placement);return net?mkAd(a.mode,null,placement):null}
+function mkAd(kind,sp,placement){const a=st.ads,src=kind==="sponsor"?"sp:"+sp.id:"net:"+kind;let html;
+ if(kind==="sponsor")html=`${sp.img?`<img class="adimg" src="${esc(sp.img)}" alt="" loading="lazy" onerror="this.remove()">`:""}<p class="adtx"><b>${esc(sp.text||sp.name)}</b></p>${sp.url?`<a class="adcta" href="${esc(sp.url)}" target="_blank" rel="noopener sponsored">${L("Learn more","थप हेर्नुहोस्")} →</a>`:""}`;
+ else if(kind==="adsense"){const slot=placement==="article"?a.articleSlot:a.feedSlot;
+  html=liveHost()?`<ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="${esc(a.client)}"${slot?` data-ad-slot="${esc(slot)}"`:""} data-ad-format="auto" data-full-width-responsive="true"${a.adtest?' data-adtest="on"':""}></ins>`
+   :`<p class="note">Google AdSense · ${esc(a.client)}<br>${L("Real ads load only when the app is opened from your website, not as a file.","एप वेबसाइटबाट खोल्दा मात्र वास्तविक विज्ञापन देखिन्छ।")}</p>`}
+ else{const doc=`<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width"><base target="_blank"><style>html,body{margin:0;min-height:100%;display:flex;align-items:center;justify-content:center;font-family:system-ui}</style></head><body>${a.netCode}</body></html>`;
+  html=`<iframe class="adframe" title="Advertisement" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" style="height:${Math.min(800,Math.max(50,+a.netHeight||250))}px" srcdoc="${esc(doc)}"></iframe>`}
+ return{kind,key:`${src}|${placement}`,html,label:kind==="sponsor"?L("SPONSORED","प्रायोजित"):L("ADVERTISEMENT","विज्ञापन")}}
+function wrapAd(o,n){return `<aside class="ad ${o.kind==="sponsor"?"":"net"}" data-adk="${esc(o.key)}" data-adn="${esc(n)}"><small>${o.label}</small>${o.html}</aside>`}
+function articleAd(sid){const o=adSlot("article",0);return o?`<div class="rd-adlabel">${L("ADVERTISEMENT","विज्ञापन")}</div>${wrapAd(o,"art-"+sid)}`:""}
+/* ---- stats ---- */
+st.adStats=S.get("adStats",{});const seenAds=new Set();
+function bump(key,f){const s=st.adStats[key]||(st.adStats[key]={v:0,c:0});s[f]++;clearTimeout(bump.t);bump.t=setTimeout(()=>S.set("adStats",st.adStats),300)}
+let adIO=null;
+try{adIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;if(el.classList.contains("next"))return;
+ const id=el.dataset.adk+"#"+el.dataset.adn;adIO.unobserve(el);if(seenAds.has(id))return;seenAds.add(id);bump(el.dataset.adk,"v")}),{threshold:.5})}catch(e){}
+function ensureAdsense(){if(document.getElementById("adsjs")||!validClient(st.ads.client))return;const s=document.createElement("script");s.id="adsjs";s.async=true;s.crossOrigin="anonymous";
+ s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+encodeURIComponent(st.ads.client);document.head.appendChild(s)}
+function activateAds(root){root=root||document;
+ $$("[data-adk]",root).forEach(el=>{if(el.dataset.obs)return;el.dataset.obs="1";if(adIO)adIO.observe(el);else{const id=el.dataset.adk+"#"+el.dataset.adn;if(!seenAds.has(id)){seenAds.add(id);bump(el.dataset.adk,"v")}}});
+ const ins=$$("ins.adsbygoogle",root).filter(x=>!x.dataset.pushed);if(ins.length){ensureAdsense();ins.forEach(x=>{x.dataset.pushed="1";try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}})}}
+document.addEventListener("click",e=>{const a=e.target.closest("a");const box=e.target.closest("[data-adk]");if(a&&box)bump(box.dataset.adk,"c")},true);
+window.addEventListener("blur",()=>{setTimeout(()=>{const f=document.activeElement;if(f&&f.tagName==="IFRAME"){const box=f.closest("[data-adk]");if(box)bump(box.dataset.adk,"c")}},0)});
+function boardHtml(list,layout,noAds){if(!list.length)return"";let h="",i=0;const ev=Math.max(2,+st.ads.every||5);
+ let n=0;list.forEach(s=>{h+=pinHtml(s,layout==="ticker");i++;if(!noAds&&i%ev===0&&i<list.length){const o=adSlot("feed",n);if(o)h+=wrapAd(o,"f"+n);n++}});return `<div class="board ${layout}">${h}</div>`}
+function wireBoard(root){$$(".pin",root).forEach(p=>{p.onclick=e=>{const sv=e.target.closest("[data-save]");if(sv){e.stopPropagation();toggleSave(+sv.dataset.save||sv.dataset.save);return}openStory(p.dataset.id)};p.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openStory(p.dataset.id)}}})}
+function findStory(id){return everyStory().find(x=>String(x.id)===String(id))}
+function toggleSave(id){const s=findStory(id);if(!s)return;const k=s.id,was=st.saved.includes(k);st.saved=was?st.saved.filter(x=>x!==k):[...st.saved,k];S.set("saved",st.saved);toast(was?L("Removed from Saved","सेभबाट हटाइयो"):L("Saved for later","पछि पढ्न सेभ गरियो"));
+ if($("#deck").classList.contains("show"))drawDeck();else renderMain()}
+function activeLayout(){const cnt={};st.interests.forEach(i=>{const l=LAYOUT[i];cnt[l]=(cnt[l]||0)+1});let best="pinboard",n=0;for(const k in cnt)if(cnt[k]>n){n=cnt[k];best=k}return best}
+const emptyHtml=(icon,title,sub,btn)=>`<div class="empty"><div class="big">${icon}</div><h3>${title}</h3><p>${sub}</p>${btn||""}</div>`;
+
+/* ================= Views ================= */
+function vHome(m){const all=allStories(),cats=["All",...Object.keys(CATS)];let list=all;
+ if(st.cat!=="All")list=list.filter(s=>s.cat===st.cat);else list=[...list].sort((a,b)=>(b.breaking-a.breaking)||(st.interests.includes(b.cat)-st.interests.includes(a.cat))||(b.ts-a.ts));
+ const top=[...all].sort((a,b)=>(b.breaking-a.breaking)||(b.ts-a.ts)).slice(0,5),u=me(),hr=npt().h;
+ const greet=hr<12?L("Good morning","शुभ प्रभात"):hr<17?L("Good afternoon","शुभ दिन"):L("Good evening","शुभ सन्ध्या");
+ m.innerHTML=`<div class="sod"><div><h2>☀️ ${greet}${u?", "+esc(u.name.split(" ")[0]):""}</h2><div style="font-size:.88rem;opacity:.92">${L("Start the day with today's top stories, one card at a time.","आजका मुख्य समाचार, एक-एक कार्डमा।")}</div></div><button id="sodBtn">${L("Start the Day","दिन सुरु गर्नुहोस्")} →</button></div>
+ <section class="card recap"><div style="display:flex;justify-content:space-between;align-items:center"><b>📰 ${L("5-Line Recap","५-लाइन सारांश")}</b><button class="btn-g" id="rcopy" style="min-height:0;padding:4px 8px">${L("Copy","कपी")}</button></div><ol>${top.map(s=>`<li><a href="#" data-open="${s.id}">${esc(H(s))}</a></li>`).join("")}</ol></section>
+ <div class="pills" role="tablist">${cats.map(c=>`<button role="tab" class="pill ${st.cat===c?"on":""}" data-cat="${c}" aria-selected="${st.cat===c}">${c==="All"?L("For You","तपाईंका लागि"):esc(catName(c))}</button>`).join("")}</div>
+ ${list.length?boardHtml(list,st.cat==="All"?activeLayout():"pinboard"):emptyHtml("🗞️",L("No stories here yet","अहिले कुनै समाचार छैन"),L("Try another category.","अर्को श्रेणी हेर्नुहोस्।"))}
+ <p class="note" style="text-align:center">${usingLive()?L("Live from trusted news sources · tap a story to read it at the source","विश्वसनीय समाचार स्रोतबाट प्रत्यक्ष"):L("Sample headlines — connect the news server in Admin → Settings to get live news.","नमुना शीर्षक — प्रत्यक्ष समाचारका लागि Admin → Settings मा सर्भर जोड्नुहोस्।")}</p>`;
+ $("#sodBtn").onclick=startDay;$$("[data-cat]",m).forEach(b=>b.onclick=()=>{st.cat=b.dataset.cat;renderMain()});
+ $$("[data-open]",m).forEach(a=>a.onclick=e=>{e.preventDefault();openStory(a.dataset.open)});
+ $("#rcopy").onclick=()=>copyText(top.map((s,i)=>`${i+1}. ${H(s)}`).join("\n"));wireBoard(m)}
+
+function vLocal(m){const all=allStories(),Lc=st.loc,uniq=k=>[...new Set(all.map(s=>s[k]))].sort();let list=all;
+ if(Lc.mode==="city")list=list.filter(s=>s.city===Lc.city);else if(Lc.mode==="district")list=list.filter(s=>s.district===Lc.district);else if(Lc.mode==="country")list=list.filter(s=>s.country===Lc.country);
+ const opt=(a,v)=>a.map(x=>`<option ${x===v?"selected":""}>${esc(x)}</option>`).join("");
+ const lbl={all:L("All Region","सबै क्षेत्र"),city:L("City","शहर"),district:L("District","जिल्ला"),country:L("Country","देश")};
+ m.innerHTML=`<div class="sec-t"><h2>📍 ${L("Local news","स्थानीय समाचार")}</h2></div>
+ <div class="seg" style="margin-bottom:12px">${["all","city","district","country"].map(k=>`<button data-lm="${k}" class="${Lc.mode===k?"on":""}">${lbl[k]}</button>`).join("")}</div>
+ <div class="card ${Lc.mode==="all"?"hidden":""}"><div class="row">
+ <div class="${Lc.mode==="country"?"":"hidden"}"><label>${lbl.country}</label><select id="lc">${opt(uniq("country"),Lc.country)}</select></div>
+ <div class="${Lc.mode==="district"?"":"hidden"}"><label>${lbl.district}</label><select id="ld">${opt(uniq("district"),Lc.district)}</select></div>
+ <div class="${Lc.mode==="city"?"":"hidden"}"><label>${lbl.city}</label><select id="lci">${opt(uniq("city"),Lc.city)}</select></div></div></div>
+ ${list.length?boardHtml(list,"pinboard"):emptyHtml("📭",L("No local stories","कुनै स्थानीय समाचार छैन"),L("Try a different place.","अर्को स्थान छान्नुहोस्।"))}`;
+ $$("[data-lm]",m).forEach(b=>b.onclick=()=>{Lc.mode=b.dataset.lm;renderMain()});
+ $("#lc").onchange=e=>{Lc.country=e.target.value;renderMain()};$("#ld").onchange=e=>{Lc.district=e.target.value;renderMain()};$("#lci").onchange=e=>{Lc.city=e.target.value;renderMain()};wireBoard(m)}
+
+function vSaved(m){const list=allStories().filter(s=>st.saved.includes(s.id));
+ m.innerHTML=`<div class="sec-t"><h2>📌 ${L("Saved stories","सेभ गरिएका समाचार")}</h2>${list.length?`<button class="btn-g" id="clrSaved">${L("Clear all","सबै हटाउनुहोस्")}</button>`:""}</div>
+ ${list.length?boardHtml(list,"pinboard",true):emptyHtml("📌",L("Nothing saved yet","अहिलेसम्म केही सेभ गरिएको छैन"),L("Tap 📌 on any story to read it later.","पछि पढ्न कुनै पनि समाचारमा 📌 थिच्नुहोस्।"),`<button class="btn-p" data-go2="home">${L("Browse news","समाचार हेर्नुहोस्")}</button>`)}`;
+ if($("#clrSaved"))$("#clrSaved").onclick=()=>confirmBox({title:L("Clear saved stories?","सेभ गरिएका समाचार हटाउने?"),msg:L("This removes all your saved stories.","यसले सबै सेभ गरिएका समाचार हटाउँछ।"),ok:L("Clear","हटाउनुहोस्"),onOk:()=>{st.saved=[];S.set("saved",[]);renderMain();toast(L("Cleared","हटाइयो"))}});
+ wireBack(m);wireBoard(m)}
+
+function vPatro(m){const te=todayEpoch(),tb=bsFromEpoch(te)||{y:2083,m:9,d:2};if(!st.cal)st.cal={y:tb.y,m:tb.m};const{y,m:mo}=st.cal;
+ const first=epochFromBs(y,mo,1),wd0=wdOf(first),days=BS[y][mo-1],WS=st.lang==="ne"?WS_NE:WS_EN,fi=st.lang==="ne"?1:0;
+ let g=WS.map((w,i)=>`<div class="hd ${i===6?"sat":""}">${w}</div>`).join("")+`<div class="hd"></div>`.repeat(wd0);
+ for(let d=1;d<=days;d++){const e=first+d-1,ad=new Date(e*864e5),key=`${y}-${mo}-${d}`,f=FEST[key],r=st.reminders[key],wd=(wd0+d-1)%7;
+  g+=`<div data-k="${key}" tabindex="0" class="${wd===6?"sat ":""}${e===te?"today ":""}${f?"fest ":""}${r?"rem":""}" aria-label="${d} ${MON_EN[mo-1]}${f?", "+esc(f[0]):""}"><b>${num(d)}</b><small>${num(ad.getUTCDate())}/${num(ad.getUTCMonth()+1)}</small>${f?`<small>${esc(f[fi])}</small>`:""}</div>`}
+ const remKeys=Object.keys(st.reminders).sort((a,b)=>{const p=k=>k.split("-").map(Number);const[x1,x2,x3]=p(a),[y1,y2,y3]=p(b);return x1-y1||x2-y2||x3-y3});
+ const remList=remKeys.map(k=>{const[a,b,c]=k.split("-");return `<div class="li"><div class="ic">🔔</div><div class="tx">${esc(st.reminders[k])}<small>${num(c)} ${MN()[b-1]} ${num(a)}</small></div><button class="btn-g" data-delrem="${k}" aria-label="Delete">🗑</button></div>`}).join("");
+ const fToday=FEST[`${tb.y}-${tb.m}-${tb.d}`];
+ m.innerHTML=`<div class="sec-t"><h2>📅 ${L("Nepali Patro","नेपाली पात्रो")}</h2></div>
+ <div class="card" style="background:linear-gradient(135deg,var(--acc2),#4e2a84);color:#fff"><div style="font-size:.85rem;opacity:.85">${L("Today","आज")}</div><div style="font-size:1.6rem;font-weight:800">${bsLabel(tb,te)}</div>${fToday?`<div>🪔 ${esc(fToday[fi])}</div>`:""}</div>
+ <div class="card"><div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><button class="ibtn" id="cp" aria-label="Previous month">‹</button><h3 style="flex:1;text-align:center;margin:0">${MN()[mo-1]} ${num(y)}</h3><button class="ibtn" id="cn" aria-label="Next month">›</button></div>
+ <div class="row" style="margin-bottom:10px"><select id="cy" aria-label="Year">${Object.keys(BS).map(v=>`<option value="${v}" ${+v===y?"selected":""}>${num(v)}</option>`).join("")}</select><select id="cm" aria-label="Month">${MN().map((n,i)=>`<option value="${i+1}" ${i+1===mo?"selected":""}>${n}</option>`).join("")}</select><button id="ct">${L("Today","आज")}</button></div>
+ <div class="cal">${g}</div><p class="note">${L("Tap any date to add a reminder.","सम्झना थप्न कुनै मिति थिच्नुहोस्।")}</p></div>
+ <div class="grid2"><div class="card"><h3 style="margin-top:0">🔄 ${L("AD ↔ BS Converter","ई.सं. ↔ वि.सं.")}</h3><label>AD ${L("date","मिति")}</label><input type="date" id="adIn" value="2026-12-17"><p id="adOut" style="font-weight:700"></p>
+ <label>BS (${L("Year / Month / Day","वर्ष / महिना / गते")})</label><div class="row"><input id="by" type="number" value="2083" aria-label="BS year"><select id="bm" aria-label="BS month">${MN().map((n,i)=>`<option value="${i+1}" ${i===8?"selected":""}>${n}</option>`).join("")}</select><input id="bd" type="number" value="2" min="1" max="32" aria-label="BS day"></div><p id="bsOut" style="font-weight:700"></p></div>
+ <div><div class="sec-t" style="margin-top:0"><h2>🔔 ${L("My reminders","मेरा सम्झना")}</h2></div>${remList?`<div class="list">${remList}</div>`:`<div class="card note">${L("No reminders yet.","अहिलेसम्म कुनै सम्झना छैन।")}</div>`}</div></div>`;
+ const gt=(yy,mm)=>{if(mm<1){yy--;mm=12}if(mm>12){yy++;mm=1}if(BS[yy]){st.cal={y:yy,m:mm};renderMain()}else toast(L("Calendar covers BS 2080–2085","पात्रो वि.सं. २०८०–२०८५ मात्र"))};
+ $("#cp").onclick=()=>gt(y,mo-1);$("#cn").onclick=()=>gt(y,mo+1);$("#ct").onclick=()=>{st.cal=null;renderMain()};$("#cy").onchange=e=>gt(+e.target.value,mo);$("#cm").onchange=e=>gt(y,+e.target.value);
+ $$(".cal [data-k]",m).forEach(c=>{const open=()=>{const k=c.dataset.k,[a,b,d]=k.split("-");
+  openModal(`<h2>🔔 ${num(d)} ${MN()[b-1]} ${num(a)}</h2>${FEST[k]?`<p>🪔 ${esc(FEST[k][fi])}</p>`:""}<label>${L("Reminder","सम्झना")}</label><textarea id="remTx" rows="3" maxlength="200" placeholder="${L("e.g. Call grandma","जस्तै: हजुरआमालाई फोन")}">${esc(st.reminders[k]||"")}</textarea>
+  <div class="row" style="margin-top:14px">${st.reminders[k]?`<button class="btn-d" id="remDel">${L("Delete","मेटाउनुहोस्")}</button>`:""}<button class="btn-p" id="remSave">${L("Save","सेभ")}</button></div>`);
+  $("#remSave").onclick=()=>{const v=$("#remTx").value.trim();if(v)st.reminders[k]=v;else delete st.reminders[k];S.set("reminders",st.reminders);closeModal();renderMain();toast(L("Reminder saved","सम्झना सेभ भयो"))};
+  if($("#remDel"))$("#remDel").onclick=()=>{delete st.reminders[k];S.set("reminders",st.reminders);closeModal();renderMain()}};c.onclick=open;c.onkeydown=e=>{if(e.key==="Enter")open()}});
+ $$("[data-delrem]",m).forEach(b=>b.onclick=()=>{delete st.reminders[b.dataset.delrem];S.set("reminders",st.reminders);renderMain();toast(L("Reminder deleted","सम्झना मेटाइयो"))});
+ const conv=()=>{const v=$("#adIn").value;if(v){const[a,b,c]=v.split("-").map(Number),e=Math.floor(Date.UTC(a,b-1,c)/864e5),r=bsFromEpoch(e);$("#adOut").textContent=r?"→ "+bsLabel(r,e):L("Outside BS 2080–2085","वि.सं. २०८०–२०८५ बाहिर")}
+  const e2=epochFromBs(+$("#by").value,+$("#bm").value,+$("#bd").value);if(e2===null)$("#bsOut").textContent=L("Invalid date / out of range","अमान्य मिति");else{const d=new Date(e2*864e5);$("#bsOut").textContent="→ "+d.toISOString().slice(0,10)+" · "+WD_EN[d.getUTCDay()]}};
+ ["adIn","by","bm","bd"].forEach(id=>{$("#"+id).oninput=conv;$("#"+id).onchange=conv});conv()}
+
+function vMe(m){const u=me();
+ const prof=u?(()=>{const e=Object.values(st.eng),cm=e.reduce((a,x)=>a+(x.comments||[]).filter(c=>c.uid===u.id).length,0);
+  return `<div class="card"><div class="prof"><div class="av lg ${u.role!=="user"?"super":""}">${esc(u.name.trim()[0].toUpperCase())}</div><div style="flex:1;min-width:0"><h2 style="margin:0">${esc(u.name)}</h2><div class="note">${esc(u.email||"")}</div><div class="note">${roleOf(u).ic} ${roleName(u.role)} · ${L("joined","सामेल")} ${ago(u.created)}</div></div><button id="editP">${L("Edit","सम्पादन")}</button></div>
+  <div class="stats"><div><b>${num(st.saved.length)}</b><span class="note">${L("Saved","सेभ")}</span></div><div><b>${num(cm)}</b><span class="note">${L("Comments","प्रतिक्रिया")}</span></div><div><b>${num(st.interests.length)}</b><span class="note">${L("Interests","रुचि")}</span></div></div></div>
+  ${isStaff()?`<button class="btn-b w100" id="openAdm" style="margin-bottom:14px;min-height:50px">${roleOf(u).ic} ${L("Open Admin Panel","एडमिन प्यानल खोल्नुहोस्")} · ${roleName(u.role)}</button>`:""}`})()
+ :`<div class="card" style="text-align:center"><div class="av lg" style="margin:auto">👤</div><h2>${L("Welcome to Headlines","हेडलाइन्समा स्वागत छ")}</h2><p class="note">${L("Create a free account to comment and keep your saved stories.","प्रतिक्रिया दिन र सेभ गरिएका समाचार राख्न निःशुल्क खाता बनाउनुहोस्।")}</p><div class="row"><button id="goIn">${L("Sign in","साइन इन")}</button><button class="btn-p" id="goUp">${L("Create account","खाता बनाउनुहोस्")}</button></div></div>`;
+ const sw=(id,on)=>`<label class="switch"><input type="checkbox" id="${id}" ${on?"checked":""}><i></i></label>`;
+ m.innerHTML=`<div class="sec-t"><h2>👤 ${L("Me","म")}</h2></div>${prof}
+ <div class="sec-t"><h2 style="font-size:1rem">${L("Explore","अन्वेषण")}</h2></div><div class="list">
+ ${u?`<button class="li" data-go2="notifs"><span class="ic">🔔</span><span class="tx">${L("Notifications","सूचनाहरू")}<small>${unreadCount()?L(`${unreadCount()} unread`,`${dev(unreadCount())} नपढिएका`):L("Replies, likes and dislikes on your comments","तपाईंका प्रतिक्रियामा जवाफ र प्रतिक्रिया")}</small></span><span class="chev">›</span></button>`:""}
+ <button class="li" data-go2="interests"><span class="ic">⭐</span><span class="tx">${L("My interests","मेरा रुचि")}<small>${st.interests.map(catName).join(", ")||"—"}</small></span><span class="chev">›</span></button>
+ <button class="li" data-go2="patro"><span class="ic">📅</span><span class="tx">${L("Nepali Patro","नेपाली पात्रो")}<small>${L("Calendar, festivals, reminders, AD ↔ BS","पात्रो, चाडपर्व, सम्झना, रूपान्तरण")}</small></span><span class="chev">›</span></button>
+ <button class="li" data-go2="widgets"><span class="ic">🧩</span><span class="tx">${L("Widgets","विजेट")}<small>${L("Patro, Regional Pulse, Medium, Large","पात्रो, क्षेत्रीय, मध्यम, ठूलो")}</small></span><span class="chev">›</span></button>
+ <button class="li" data-go2="recap"><span class="ic">📰</span><span class="tx">${L("Daily recap","दैनिक सारांश")}</span><span class="chev">›</span></button></div>
+ <div class="sec-t"><h2 style="font-size:1rem">${L("Settings","सेटिङ")}</h2></div><div class="list">
+ <div class="li"><span class="ic">🌐</span><span class="tx">${L("Language","भाषा")}</span><div class="seg" style="width:150px"><button data-lang="en" class="${st.lang==="en"?"on":""}">EN</button><button data-lang="ne" class="${st.lang==="ne"?"on":""}">नेपाली</button></div></div>
+ <div class="li"><span class="ic">📰</span><span class="tx">${L("News in","समाचार भाषा")}</span><div class="seg" style="width:190px"><button data-nl="both" class="${st.newsLang==="both"?"on":""}">${L("Both","दुवै")}</button><button data-nl="en" class="${st.newsLang==="en"?"on":""}">EN</button><button data-nl="ne" class="${st.newsLang==="ne"?"on":""}">ने</button></div></div>
+ <div class="li"><span class="ic">🌙</span><span class="tx">${L("Dark mode","डार्क मोड")}</span>${sw("swDark",st.theme==="dark")}</div>
+ <div class="li"><span class="ic">🔠</span><span class="tx">${L("Text size","अक्षर आकार")}</span><div class="seg" style="width:150px"><button data-fs="14" class="${st.fs==14?"on":""}">A-</button><button data-fs="15" class="${st.fs==15?"on":""}">A</button><button data-fs="17" class="${st.fs==17?"on":""}">A+</button></div></div>
+ <div class="li"><span class="ic">🔄</span><span class="tx">${L("Auto-refresh","स्वतः ताजा")}</span><select id="syncInt" style="width:auto;min-height:36px;padding:4px 8px"><option value="30">30s</option><option value="60">1m</option><option value="300">5m</option><option value="900">15m</option></select>${sw("swSync",st.sync.on)}</div>
+ <div class="li"><span class="ic">🔴</span><span class="tx">${L("Breaking alerts","ताजा सूचना")}</span>${sw("swAlert",st.alertsOn)}</div>
+ <button class="li" data-go2="privacy"><span class="ic">🔒</span><span class="tx">${L("Privacy policy","गोपनीयता नीति")}</span><span class="chev">›</span></button>
+ <button class="li" id="replayOn"><span class="ic">👋</span><span class="tx">${L("Show welcome guide again","स्वागत गाइड फेरि हेर्नुहोस्")}</span><span class="chev">›</span></button></div>
+ ${u?`<div class="sec-t"><h2 style="font-size:1rem">${L("Account","खाता")}</h2></div><div class="list">
+ <button class="li" id="chPw"><span class="ic">🔑</span><span class="tx">${L("Change password","पासवर्ड बदल्नुहोस्")}</span><span class="chev">›</span></button>
+ <button class="li" id="logout"><span class="ic">🚪</span><span class="tx">${L("Sign out","साइन आउट")}</span><span class="chev">›</span></button>
+ <button class="li danger" id="delAcc"><span class="ic">🗑</span><span class="tx">${L("Delete my account","मेरो खाता मेटाउनुहोस्")}<small>${L("Removes your profile, comments and saved stories","प्रोफाइल, प्रतिक्रिया र सेभ हटाउँछ")}</small></span><span class="chev">›</span></button></div>`
+ :`<div class="list"><button class="li" id="admLogin"><span class="ic">★</span><span class="tx">${L("Admin access","एडमिन पहुँच")}<small>${L("For Super Users","सुपर युजरका लागि")}</small></span><span class="chev">›</span></button></div>`}
+ <p class="note" style="text-align:center">Headlines · ${L("Accounts are stored in this browser only (demo). Connect a server for real login.","खाता यो ब्राउजरमा मात्र (डेमो)।")}</p>`;
+ wireBack(m);$("#syncInt").value=String(st.sync.int);
+ const on=(id,f)=>{const el=$("#"+id);if(el)el.onclick=f};
+ on("goIn",()=>openAuth("signin"));on("goUp",()=>openAuth("signup"));on("admLogin",()=>openAuth("admin"));on("editP",editProfile);on("openAdm",openAdmin);on("chPw",changePw);on("logout",logout);on("delAcc",deleteAccount);on("replayOn",()=>onboarding(0));
+ $$("[data-lang]",m).forEach(b=>b.onclick=()=>{st.lang=b.dataset.lang;S.set("lang",st.lang);renderAll()});
+ $$("[data-nl]",m).forEach(b=>b.onclick=()=>{st.newsLang=b.dataset.nl;S.set("newsLang",st.newsLang);renderMain()});
+ $$("[data-fs]",m).forEach(b=>b.onclick=()=>{st.fs=+b.dataset.fs;S.set("fs",st.fs);applyTheme();renderMain()});
+ $("#swDark").onchange=e=>{st.theme=e.target.checked?"dark":"light";S.set("theme",st.theme);applyTheme()};
+ $("#swSync").onchange=e=>{st.sync.on=e.target.checked;S.set("sync",st.sync);nextAt=Date.now()+st.sync.int*1000;syncTick()};
+ $("#syncInt").onchange=e=>{st.sync.int=+e.target.value;S.set("sync",st.sync);nextAt=Date.now()+st.sync.int*1000;syncTick()};
+ $("#swAlert").onchange=e=>{st.alertsOn=e.target.checked;S.set("alertsOn",st.alertsOn)}}
+
+function vInterests(m){m.innerHTML=back("me","⭐ "+L("Interests","रुचि"))+`<div class="card"><p class="note">${L("Pick topics you care about. Your feed puts them first and picks a layout to match.","मनपर्ने विषय छान्नुहोस्। फिडले तिनलाई पहिले देखाउँछ।")}</p>
+ <div class="chips">${Object.keys(CATS).map(c=>`<button class="chip ${st.interests.includes(c)?"on":""}" data-int="${c}" aria-pressed="${st.interests.includes(c)}">${st.interests.includes(c)?"✓ ":""}${esc(catName(c))}</button>`).join("")}</div>
+ <p>${L("Feed layout","फिड लेआउट")}: <b>${LAYOUT_NAME[activeLayout()][st.lang==="ne"?1:0]}</b></p></div>
+ <div class="list">${Object.keys(CATS).map(c=>`<div class="li"><span class="ic" style="background:${catCol(c)};color:#fff">●</span><span class="tx">${esc(catName(c))}<small>${LAYOUT_NAME[LAYOUT[c]][st.lang==="ne"?1:0]}</small></span></div>`).join("")}</div>`;
+ wireBack(m);$$("[data-int]",m).forEach(b=>b.onclick=()=>{const c=b.dataset.int;st.interests=st.interests.includes(c)?st.interests.filter(x=>x!==c):[...st.interests,c];S.set("interests",st.interests);renderMain()})}
+
+function vWidgets(m){const e=todayEpoch(),b=bsFromEpoch(e),f=b&&FEST[`${b.y}-${b.m}-${b.d}`],fi=st.lang==="ne"?1:0,all=allStories();
+ const loc=all.filter(s=>s.district==="Makwanpur").slice(0,3),top=all.slice(0,4),li=a=>a.map(s=>`<li>${esc(H(s))}</li>`).join("");
+ m.innerHTML=back("me","🧩 "+L("Widgets","विजेट"))+`<div class="grid2">
+ <div><p class="note">${L("Nepali Patro (BS)","नेपाली पात्रो")}</p><div class="wd"><div style="font-size:2.8rem;font-weight:800;line-height:1">${b?num(b.d):"—"}</div><div>${b?MN()[b.m-1]+" "+num(b.y):""}</div><div>${WD_NE[wdOf(e)]}</div>${f?`<div style="margin-top:8px">🪔 ${esc(f[fi])}</div>`:""}</div></div>
+ <div><p class="note">${L("Regional Pulse — Hetauda","क्षेत्रीय — हेटौंडा")}</p><div class="wd r"><b>📍 ${L("Hetauda · Makwanpur","हेटौंडा · मकवानपुर")}</b><ul>${li(loc)}</ul></div></div>
+ <div><p class="note">${L("Medium (4×2)","मध्यम (४×२)")}</p><div class="wd m"><b>Headlines</b><ul>${li(top.slice(0,2))}</ul></div></div>
+ <div><p class="note">${L("Large (4×4)","ठूलो (४×४)")}</p><div class="wd l"><b>Headlines · ${b?num(b.d)+" "+MN()[b.m-1]:""}</b><ul>${li(top)}</ul></div></div></div>`;wireBack(m)}
+
+function vRecap(m){const top=[...allStories()].sort((a,b)=>(b.breaking-a.breaking)||(b.ts-a.ts)).slice(0,5);
+ m.innerHTML=back("me","📰 "+L("Daily 5-Line Recap","दैनिक ५-लाइन सारांश"))+`<div class="card recap"><ol style="font-size:1.05rem">${top.map(s=>`<li><a href="#" data-open="${s.id}">${esc(H(s))}</a> <span class="note">— ${esc(s.source)}</span></li>`).join("")}</ol><button id="rc2">${L("Copy recap","सारांश कपी")}</button></div>`;
+ wireBack(m);$$("[data-open]",m).forEach(a=>a.onclick=e=>{e.preventDefault();openStory(a.dataset.open)});$("#rc2").onclick=()=>copyText(top.map((s,i)=>`${i+1}. ${H(s)}`).join("\n"))}
+
+function vPrivacy(m){m.innerHTML=back("me","🔒 "+L("Privacy policy","गोपनीयता नीति"))+`<div class="card" style="line-height:1.7">${PRIVACY_HTML}</div>`;wireBack(m)}
+const PRIVACY_HTML=`<p class="note">Last updated: 19 December 2026</p>
+<p>This policy explains what the Headlines app (“Headlines”, “we”) collects and how it is used. Replace the contact details below with your own before publishing.</p>
+<h3>What we collect</h3><ul><li><b>Account details</b> you give us: name, email and a password (stored only as a salted hash).</li><li><b>Things you post</b>: comments, replies, likes and dislikes.</li><li><b>App settings</b>: language, theme, interests, saved stories, reminders and notification choices.</li><li><b>Advertising data</b>: ads are served by Google AdMob (in the app) or Google AdSense (on the website). Google may collect device identifiers, approximate location and ad interactions. See <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">How Google uses information from sites or apps that use its services</a>.</li><li><b>Ad counts</b>: we count ad views and clicks to report to sponsors. These counts are not linked to your name.</li></ul>
+<h3>Where it is stored</h3><p>In the current version, your account, comments and settings are stored on your own device. If we add an online server, this policy will be updated and you will be told in the app.</p>
+<h3>How we use it</h3><ul><li>To run your account, show your comments and send you notifications about replies and reactions.</li><li>To personalise the feed using the interests you choose.</li><li>To show ads and report anonymous totals to advertisers.</li></ul>
+<p>We do not sell your personal information.</p>
+<h3>Sharing</h3><p>When you share a story, the link and its preview go to the app you choose (for example Facebook or WhatsApp). Their own privacy policies apply.</p>
+<h3>Your choices</h3><ul><li>Edit your name and email in <b>Me → Edit</b>.</li><li>Turn notification types on or off in <b>Me → Notifications</b>.</li><li><b>Delete your account</b> any time in <b>Me → Delete my account</b>. This removes your profile, comments, notifications and saved stories.</li></ul>
+<h3>Children</h3><p>Headlines is not directed at children under 13, and we do not knowingly collect their information.</p>
+<h3>Contact</h3><p>Questions or deletion requests: <b>[your email address]</b>, <b>[your organisation name and address]</b>.</p>`;
+/* ================= Onboarding ================= */
+function onboarding(step){const n=3,steps=`<div class="steps">${[0,1,2].map(i=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div>`;
+ const done=()=>{S.set("onboarded",true);closeModal()};
+ if(step===0){openModal(`${steps}<div style="font-size:2.6rem">👋</div><h2>Welcome · स्वागत छ</h2><p>${L("Short, 1-line news from Nepal and the world, plus the Nepali Patro.","नेपाल र विश्वका छोटा १-लाइन समाचार र नेपाली पात्रो।")}</p><label>Choose language · भाषा छान्नुहोस्</label>
+  <div class="row"><button class="${st.lang==="en"?"btn-b":""}" data-ol="en">English</button><button class="${st.lang==="ne"?"btn-b":""}" data-ol="ne">नेपाली</button></div><div class="row" style="margin-top:18px"><button class="btn-g" id="obSkip">${L("Skip","छोड्नुहोस्")}</button><button class="btn-p" id="obNext">${L("Next","अर्को")} →</button></div>`,()=>S.set("onboarded",true));
+  $$("[data-ol]").forEach(b=>b.onclick=()=>{st.lang=b.dataset.ol;S.set("lang",st.lang);renderAll();onboarding(0)})}
+ else if(step===1){openModal(`${steps}<div style="font-size:2.6rem">⭐</div><h2>${L("What interests you?","तपाईंलाई के मन पर्छ?")}</h2><p class="note">${L("Pick a few. You can change these any time in Me → Interests.","केही छान्नुहोस्। पछि म → रुचिमा बदल्न सकिन्छ।")}</p>
+  <div class="chips">${Object.keys(CATS).map(c=>`<button class="chip ${st.interests.includes(c)?"on":""}" data-oi="${c}">${st.interests.includes(c)?"✓ ":""}${esc(catName(c))}</button>`).join("")}</div><div class="row" style="margin-top:14px"><button id="obBack">← ${L("Back","पछाडि")}</button><button class="btn-p" id="obNext">${L("Next","अर्को")} →</button></div>`,()=>S.set("onboarded",true));
+  $$("[data-oi]").forEach(b=>b.onclick=()=>{const c=b.dataset.oi;st.interests=st.interests.includes(c)?st.interests.filter(x=>x!==c):[...st.interests,c];S.set("interests",st.interests);onboarding(1)})}
+ else{openModal(`${steps}<div style="font-size:2.6rem">🎉</div><h2>${L("You're all set!","सबै तयार!")}</h2>
+  <div class="list" style="box-shadow:none;border:1px solid var(--line)"><div class="li"><span class="ic">☀️</span><span class="tx">${L("Start the Day","दिन सुरु")}<small>${L("Swipe through top stories","मुख्य समाचार स्वाइप गर्नुहोस्")}</small></span></div><div class="li"><span class="ic">📌</span><span class="tx">${L("Save","सेभ")}<small>${L("Keep stories for later","पछि पढ्न राख्नुहोस्")}</small></span></div><div class="li"><span class="ic">📅</span><span class="tx">${L("Patro","पात्रो")}<small>${L("Tap the date at the top anytime","माथिको मिति जहिले पनि थिच्नुहोस्")}</small></span></div></div>
+  <div class="row" style="margin-top:14px"><button id="obAcc">${L("Create account","खाता बनाउनुहोस्")}</button><button class="btn-p" id="obGo">${L("Start reading","पढ्न सुरु")} →</button></div>`,()=>S.set("onboarded",true));
+  $("#obGo").onclick=()=>{done();go("home")};$("#obAcc").onclick=()=>{done();openAuth("signup")}}
+ if($("#obNext"))$("#obNext").onclick=()=>onboarding(step+1);if($("#obBack"))$("#obBack").onclick=()=>onboarding(step-1);if($("#obSkip"))$("#obSkip").onclick=done;
+ renderMain()}
+
+/* ================= Auth ================= */
+async function hashPw(pw,salt){const s=salt+":"+pw;try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return "f"+(h>>>0).toString(16)}}
+const saveUsers=()=>S.set("users",st.users);
+const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+function setSession(u){st.session=u?u.id:null;S.set("session",st.session);renderAll()}
+function openAuth(mode){const tabs=`<div class="seg" style="margin:6px 0 10px"><button data-am="signin" class="${mode==="signin"?"on":""}">${L("Sign in","साइन इन")}</button><button data-am="signup" class="${mode==="signup"?"on":""}">${L("Create account","खाता बनाउनुहोस्")}</button></div>`;
+ let body;
+ if(mode==="signup")body=`<h2>${L("Create your account","आफ्नो खाता बनाउनुहोस्")}</h2>${tabs}<form id="af" novalidate><label for="aN">${L("Full name","पूरा नाम")}</label><input id="aN" autocomplete="name" required>
+  <label for="aE">${L("Email","इमेल")}</label><input id="aE" type="email" autocomplete="email" required><label for="aP">${L("Password (min 6 characters)","पासवर्ड (कम्तीमा ६ अक्षर)")}</label><input id="aP" type="password" autocomplete="new-password" required>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="aT" style="width:auto;min-height:0"> ${L("I agree to keep comments respectful and accept the","म सम्मानजनक प्रतिक्रिया दिन र")} <a href="#" id="pvLink">${L("privacy policy","गोपनीयता नीति")}</a>${L("."," स्वीकार गर्छु।")}</label><div class="err" id="aErr"></div><button class="btn-p w100" type="submit">${L("Create account","खाता बनाउनुहोस्")}</button></form>`;
+ else if(mode==="admin")body=`<h2>★ ${L("Admin access","एडमिन पहुँच")}</h2><p class="note">${L("Enter the Super User passcode.","सुपर युजर पासकोड हाल्नुहोस्।")}</p><form id="af"><label for="aK">${L("Passcode","पासकोड")}</label><input id="aK" type="password" autocomplete="off"><div class="err" id="aErr"></div><button class="btn-b w100" type="submit">${L("Unlock Admin Panel","एडमिन प्यानल खोल्नुहोस्")}</button></form><p class="note">${L("Demo only: the passcode is checked in the browser. Default: admin2083 — change it in Admin → Settings.","डेमो मात्र। पूर्वनिर्धारित: admin2083")}</p>`;
+ else body=`<h2>${L("Welcome back","फेरि स्वागत छ")}</h2>${tabs}<form id="af" novalidate><label for="aE">${L("Email","इमेल")}</label><input id="aE" type="email" autocomplete="email"><label for="aP">${L("Password","पासवर्ड")}</label><input id="aP" type="password" autocomplete="current-password"><div class="err" id="aErr"></div><button class="btn-p w100" type="submit">${L("Sign in","साइन इन")}</button></form><p style="text-align:center"><button class="btn-g" id="toAdm">★ ${L("Admin access","एडमिन पहुँच")}</button></p>`;
+ openModal(body);
+ $$("[data-am]").forEach(b=>b.onclick=()=>openAuth(b.dataset.am));if($("#pvLink"))$("#pvLink").onclick=e=>{e.preventDefault();closeModal();go("privacy")};if($("#toAdm"))$("#toAdm").onclick=()=>openAuth("admin");
+ const err=t=>{$("#aErr").textContent=t};
+ $("#af").onsubmit=async ev=>{ev.preventDefault();
+  if(mode==="admin"){if($("#aK").value!==S.get("passcode","admin2083"))return err(L("Wrong passcode","गलत पासकोड"));
+   let a=st.users.find(u=>u.id==="admin");if(!a){a={id:"admin",name:"Admin",email:"admin@headlines.local",role:"super",created:Date.now(),pw:null,salt:""};st.users.push(a);saveUsers()}
+   if(a.banned)return err("Disabled");closeModal();setSession(a);logA("Admin signed in");toast(L("Admin unlocked ★","एडमिन खुल्यो ★"));openAdmin();return}
+  const email=($("#aE").value||"").trim().toLowerCase(),pw=$("#aP").value;
+  if(mode==="signup"){const name=$("#aN").value.trim();if(name.length<2)return err(L("Please enter your name.","नाम लेख्नुहोस्।"));if(!validEmail(email))return err(L("Please enter a valid email.","मान्य इमेल लेख्नुहोस्।"));
+   if(pw.length<6)return err(L("Password must be at least 6 characters.","पासवर्ड कम्तीमा ६ अक्षर।"));if(!$("#aT").checked)return err(L("Please accept the comment guideline.","नियम स्वीकार गर्नुहोस्।"));
+   if(st.users.some(u=>u.email===email))return err(L("An account with this email already exists. Try signing in.","यो इमेलको खाता छ। साइन इन गर्नुहोस्।"));
+   const salt=uid(),u={id:uid(),name,email,salt,pw:await hashPw(pw,salt),role:"user",created:Date.now(),banned:false};st.users.push(u);saveUsers();closeModal();setSession(u);logA("New signup: "+email);toast(L(`Welcome, ${name.split(" ")[0]}!`,`स्वागत छ, ${name.split(" ")[0]}!`));go("me");return}
+  const u=st.users.find(x=>x.email===email);if(!u||!u.pw||u.pw!==await hashPw(pw,u.salt))return err(L("Email or password is incorrect.","इमेल वा पासवर्ड मिलेन।"));
+  if(u.banned)return err(L("This account has been suspended.","यो खाता निलम्बित छ।"));closeModal();setSession(u);toast(L("Signed in","साइन इन भयो")+(u.role!=="user"?` · ${roleName(u.role)}`:""));
+  if(u.mustChange)setTimeout(()=>changePw(true),250)}}
+function editProfile(){const u=me();openModal(`<h2>${L("Edit profile","प्रोफाइल सम्पादन")}</h2><form id="pf"><label for="pN">${L("Name","नाम")}</label><input id="pN" value="${esc(u.name)}">${u.id==="admin"?"":`<label for="pE">${L("Email","इमेल")}</label><input id="pE" type="email" value="${esc(u.email)}">`}<div class="err" id="pErr"></div><button class="btn-p w100" type="submit">${L("Save changes","परिवर्तन सेभ")}</button></form>`);
+ $("#pf").onsubmit=e=>{e.preventDefault();const n=$("#pN").value.trim();if(n.length<2)return $("#pErr").textContent=L("Name is too short.","नाम छोटो भयो।");
+  if($("#pE")){const em=$("#pE").value.trim().toLowerCase();if(!validEmail(em))return $("#pErr").textContent=L("Invalid email.","अमान्य इमेल।");if(st.users.some(x=>x.email===em&&x.id!==u.id))return $("#pErr").textContent=L("Email already used.","इमेल पहिल्यै प्रयोग भएको।");u.email=em}
+  Object.values(st.eng).forEach(x=>(x.comments||[]).forEach(c=>{if(c.uid===u.id)c.name=n}));S.set("eng",st.eng);u.name=n;saveUsers();closeModal();renderAll();toast(L("Profile updated","प्रोफाइल अपडेट भयो"))}}
+function changePw(forced){const u=me();if(u.id==="admin")return toast(L("Change the admin passcode in Admin → Settings","एडमिन → सेटिङमा पासकोड बदल्नुहोस्"));
+ openModal(`<h2>🔑 ${forced?L("Set your own password","आफ्नै पासवर्ड राख्नुहोस्"):L("Change password","पासवर्ड बदल्नुहोस्")}</h2>${forced?`<p class="note">${L("You signed in with a temporary password from an admin. Please choose your own.","तपाईंले एडमिनबाट पाएको अस्थायी पासवर्डले साइन इन गर्नुभयो। आफ्नै पासवर्ड राख्नुहोस्।")}</p>`:""}<form id="cpf"><label>${forced?L("Temporary password","अस्थायी पासवर्ड"):L("Current password","हालको पासवर्ड")}</label><input id="c1" type="password" autocomplete="current-password"><label>${L("New password","नयाँ पासवर्ड")}</label><input id="c2" type="password" autocomplete="new-password"><div class="err" id="cErr"></div><button class="btn-p w100" type="submit">${L("Update password","पासवर्ड अपडेट")}</button></form>`);
+ $("#cpf").onsubmit=async e=>{e.preventDefault();if(await hashPw($("#c1").value,u.salt)!==u.pw)return $("#cErr").textContent=L("Current password is wrong.","हालको पासवर्ड मिलेन।");if($("#c2").value.length<6)return $("#cErr").textContent=L("New password must be 6+ characters.","नयाँ पासवर्ड ६+ अक्षर।");
+  u.salt=uid();u.pw=await hashPw($("#c2").value,u.salt);u.mustChange=false;saveUsers();closeModal();renderMain();toast(L("Password updated","पासवर्ड अपडेट भयो"))}}
+function logout(){confirmBox({title:L("Sign out?","साइन आउट गर्ने?"),msg:L("You can sign back in any time.","जहिले पनि फेरि साइन इन गर्न सकिन्छ।"),ok:L("Sign out","साइन आउट"),danger:false,onOk:()=>{closeAdmin(true);setSession(null);go("home");toast(L("Signed out","साइन आउट भयो"))}})}
+function purgeUser(id){Object.values(st.eng).forEach(x=>{x.comments=(x.comments||[]).filter(c=>c.uid!==id)});S.set("eng",st.eng);delete st.notifs[id];S.set("notifs",st.notifs);st.users=st.users.filter(u=>u.id!==id);saveUsers()}
+function deleteAccount(){const u=me();if(u.id==="admin")return toast(L("The built-in admin can't be deleted.","मुख्य एडमिन मेटाउन मिल्दैन।"));
+ confirmBox({title:L("Delete your account?","खाता मेटाउने?"),msg:L("This permanently removes your profile, comments and saved stories from this device. It can't be undone.","यसले तपाईंको प्रोफाइल, प्रतिक्रिया र सेभ स्थायी रूपमा हटाउँछ।"),typed:"DELETE",ok:L("Delete account","खाता मेटाउनुहोस्"),
+  onOk:()=>{purgeUser(u.id);st.saved=[];S.set("saved",[]);logA("Account deleted: "+u.email);setSession(null);go("home");toast(L("Your account was deleted","तपाईंको खाता मेटाइयो"))}})}
+
+/* ================= Reader ================= */
+function copyText(s){const ok=()=>toast(L("Copied","कपी भयो"));try{navigator.clipboard.writeText(s).then(ok,()=>fbCopy(s))}catch(e){fbCopy(s)}}
+function fbCopy(s){const ta=document.createElement("textarea");ta.value=s;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(L("Copied","कपी भयो"))}catch(e){}ta.remove()}
+function openStory(id){const s=findStory(id);if(!s)return toast(L("Story not found","समाचार भेटिएन"));applyCachedPhotos([s]);const c=catCol(s.cat),ph=s.verifiedSourcePhotoUrl,on=st.saved.includes(s.id),tk=TK(s);
+ const r=$("#reader");r.innerHTML=`<div class="rd-bar"><button data-rclose>← ${L("Back","फर्कनुहोस्")}</button><div style="display:flex;gap:6px"><button id="rdSave" aria-pressed="${on}">📌 ${on?L("Saved","सेभ"):L("Save","सेभ")}</button><button id="cp1">${L("Copy","कपी")}</button></div></div>
+ ${ph?`<div class="rd-hero"><img src="${esc(ph)}" alt="" onerror="this.parentNode.outerHTML='<div class=&quot;rd-nohero&quot; style=&quot;--c:${c}&quot;></div>'"><span class="credit">📷 ${esc(s.source)}</span></div>`:`<div class="rd-nohero" style="--c:${c}"></div>`}
+ <div class="rd-body"><span class="tag" style="--c:${c}">${esc(catName(s.cat))}</span>${s.breaking?`<span class="brk">${L("BREAKING","ताजा")}</span>`:""}
+ <h1>${esc(H(s))}</h1><p class="note">${esc(s.source)} · ${esc(s.city)}, ${esc(s.district)} · ${hm(s.ts)} NPT</p>${ph?"":`<div class="nophoto">${L("No verified article photo URL in feed","फिडमा प्रमाणित समाचार फोटो URL छैन")}</div>`}
+ ${SUM(s)?`<p class="lead">${esc(SUM(s))}</p>`:""}${tk.length?`<h3>${L("Key takeaways","मुख्य बुँदा")}</h3><ul>${tk.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+ ${s.url&&s.url!=="#"?`<a class="rd-src" href="${esc(s.url)}" target="_blank" rel="noopener">${L("Read Full Article on Source","स्रोतमा पूरा समाचार पढ्नुहोस्")} ↗</a>`:""}
+ <div id="engBox"></div>${articleAd(s.id)}</div>`;
+ r.scrollTop=0;r.classList.add("show");activateAds(r);$("#scrim").classList.add("show");document.body.style.overflow="hidden";renderEng(s);
+ try{const u=new URL(location.href);u.hash="";u.searchParams.set("story",s.id);history.replaceState(null,"",u.href)}catch(e){}
+ $("#cp1").onclick=()=>copyText(H(s)+" — "+s.source);
+ $("#rdSave").onclick=()=>{toggleSave(s.id);const o=st.saved.includes(s.id);$("#rdSave").textContent="📌 "+(o?L("Saved","सेभ"):L("Save","सेभ"))};setTimeout(()=>{const b=r.querySelector("[data-rclose]");if(b)b.focus()},50)}
+function closeReader(){$("#reader").classList.remove("show");$("#scrim").classList.remove("show");if(!$("#deck").classList.contains("show")&&!$("#adm").classList.contains("show"))document.body.style.overflow="";try{const u=new URL(location.href);u.hash="";u.searchParams.delete("story");history.replaceState(null,"",u.href)}catch(e){}}
+$("#scrim").onclick=closeReader;
+
+/* ================= Engagement ================= */
+const E=id=>{const e=st.eng[id]||(st.eng[id]={likes:0,dislikes:0,shares:0,comments:[],voters:{}});e.voters=e.voters||{};e.dislikes=e.dislikes||0;e.comments=e.comments||[];return e};
+const saveEng=()=>S.set("eng",st.eng);
+const voterId=()=>st.session||"guest";
+/* ---- Share links ----
+   appBase(): where the app is publicly hosted (Admin → Settings → Sharing, or the current http(s) page).
+   With a share server configured, links go to <server>/s/<id>?d=<payload> so Facebook/WhatsApp/Viber
+   show this story's own title + thumbnail; people are then redirected to <app>?story=<id>. */
+function appBase(){const p=(S.get("publicUrl","")||"").trim();if(/^https?:\/\//i.test(p))return p;const pb=pagesBase();if(pb)return pb;return /^https?:$/.test(location.protocol)?location.origin+location.pathname:""}
+function b64url(o){const bytes=new TextEncoder().encode(JSON.stringify(o));let bin="";bytes.forEach(x=>bin+=String.fromCharCode(x));return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function storyLink(s){const pb=pagesBase();if(pb&&s.live)return pb+"s/"+encodeURIComponent(s.id)+".html";const srv=(S.get("shareServer","")||"").trim().replace(/\/$/,"");
+ if(/^https?:\/\//i.test(srv))return `${srv}/s/${s.id}?d=${b64url({t:H(s),d:SUM(s).slice(0,200),i:s.verifiedSourcePhotoUrl||"",s:s.source})}`;
+ const base=appBase();if(!base)return "";const u=new URL(base);u.searchParams.set("story",s.id);return u.href}
+function sharePreview(s){const link=storyLink(s),srv=!!(S.get("shareServer","")||"").trim()||!!(pagesBase()&&s.live),ph=s.verifiedSourcePhotoUrl;let host="";try{host=new URL(link).host}catch(e){}
+ return `${!link?`<div class="warn">⚠️ ${L("This copy of the app isn't online yet, so there's no public link to share. Host it and set the address in Admin → Settings → Sharing.","एप अनलाइन छैन, त्यसैले सेयर गर्ने सार्वजनिक लिङ्क छैन। Admin → Settings → Sharing मा ठेगाना राख्नुहोस्।")}</div>`
+  :!srv?`<div class="warn">ℹ️ ${L("Link works, but social apps will show the general Headlines preview. Add a share server for per-story thumbnails.","लिङ्क चल्छ, तर हरेक समाचारको थम्बनेलका लागि सेयर सर्भर चाहिन्छ।")}</div>`:""}
+ <div class="lp" aria-label="${L("Link preview","लिङ्क प्रिभ्यु")}">${srv&&ph?`<img src="${esc(ph)}" alt="" onerror="this.outerHTML='<div class=&quot;lpb&quot;>Headlines</div>'">`:`<div class="lpb">H · Headlines</div>`}<div class="lpt"><small>${esc(host||"headlines")}</small><b>${esc(srv?H(s):"Headlines — 1-Line News & Nepali Patro")}</b><span class="note">${esc(srv?(SUM(s)||s.source):L("1-line news from Nepal & the world","नेपाल र विश्वका १-लाइन समाचार"))}</span></div></div>`}
+function renderEng(s){const box=$("#engBox");if(!box)return;const e=E(s.id),u=me(),v=e.voters[voterId()]||0,link=storyLink(s),txt=H(s)+" — "+s.source,enc=encodeURIComponent;
+ e.comments.forEach(c=>{if(!c.id)c.id=uid();c.likers=c.likers||[];c.dislikers=c.dislikers||[]});
+ const one=(c,isReply)=>{const mine=u&&(u.role==="super"||u.role==="moderator"||c.uid===u.id),k=voterId(),lk=c.likers.includes(k),dl=c.dislikers.includes(k),parent=c.replyTo&&e.comments.find(x=>x.id===c.replyTo);
+  return `<div class="cmt ${isReply?"reply":""}" id="c-${esc(c.id)}"><div class="av ${c.admin?"super":""}">${esc((c.name||"?").trim()[0].toUpperCase())}</div><div class="bd"><b>${esc(c.name)}</b>${c.admin?" ★":""} <span class="note">· ${ago(c.ts)}</span>${parent?`<div class="note">↩ ${L("replying to","जवाफ:")} ${esc(parent.name)}</div>`:""}<p>${esc(c.text)}</p>
+  <div class="ac"><button data-cl="${esc(c.id)}" class="${lk?"on":""}" aria-pressed="${lk}" aria-label="Like comment">👍 ${num(c.likers.length)}</button><button data-cdl="${esc(c.id)}" class="${dl?"on":""}" aria-pressed="${dl}" aria-label="Dislike comment">👎 ${num(c.dislikers.length)}</button>${u&&!u.banned?`<button data-cr="${esc(c.id)}">↩ ${L("Reply","जवाफ")}</button>`:""}${mine?`<button data-cd="${esc(c.id)}">🗑 ${L("Delete","मेटाउनुहोस्")}</button>`:""}</div></div></div>`};
+ const rootOf=c=>{let x=c,g=0;while(x&&x.replyTo&&g++<20){const p=e.comments.find(y=>y.id===x.replyTo);if(!p)break;x=p}return x};
+ const cm=e.comments.filter(c=>!c.replyTo||!e.comments.some(p=>p.id===c.replyTo)).map(r=>one(r,false)+e.comments.filter(c=>c!==r&&c.replyTo&&rootOf(c)===r).map(c=>one(c,true)).join("")).join("");
+ const rt=st._replyTo&&st._replyTo.sid===s.id?e.comments.find(c=>c.id===st._replyTo.cid):null;
+ box.innerHTML=`<div class="eng"><button id="eLike" class="${v===1?"on":""}" aria-pressed="${v===1}"><b>👍</b>${num(e.likes)}</button><button id="eDis" class="dis ${v===-1?"on":""}" aria-pressed="${v===-1}"><b>👎</b>${num(e.dislikes)}</button><button id="eCm"><b>💬</b>${num(e.comments.length)}</button><button id="eSh"><b>↗</b>${L("Share","सेयर")}</button></div>
+ <div class="shrwrap" id="shrw">${sharePreview(s)}${link?`<div class="shr show" id="shr">${navigator.share?`<button id="shNative">📲 ${L("Share…","सेयर…")}</button>`:""}<a target="_blank" rel="noopener" data-sh href="https://www.facebook.com/sharer/sharer.php?u=${enc(link)}">Facebook</a><a target="_blank" rel="noopener" data-sh href="https://wa.me/?text=${enc(txt+"\n"+link)}">WhatsApp</a><a data-sh href="viber://forward?text=${enc(txt+"\n"+link)}">Viber</a><a target="_blank" rel="noopener" data-sh href="https://x.com/intent/post?text=${enc(txt)}&url=${enc(link)}">X</a><a target="_blank" rel="noopener" data-sh href="https://t.me/share/url?url=${enc(link)}&text=${enc(txt)}">Telegram</a><a data-sh href="mailto:?subject=${enc(H(s))}&body=${enc(txt+"\n\n"+link)}">Email</a><button id="shCopy">🔗 ${L("Copy link","लिङ्क कपी")}</button></div>`:""}</div>
+ <section id="cmts" style="margin-top:20px"><h3>💬 ${L("Comments","प्रतिक्रिया")} (${num(e.comments.length)})</h3>${cm||`<p class="note">${L("No comments yet — start the conversation.","अहिलेसम्म कुनै प्रतिक्रिया छैन।")}</p>`}
+ ${u?(u.banned?`<p class="note">${L("Your account can't comment right now.","तपाईंको खाताले अहिले प्रतिक्रिया दिन सक्दैन।")}</p>`:`${rt?`<div class="replying"><span>↩ ${L("Replying to","जवाफ दिँदै:")} <b>${esc(rt.name)}</b></span><button id="cRx" aria-label="Cancel reply">✕</button></div>`:""}<form class="cform" id="cf"><textarea id="cTx" rows="2" maxlength="500" placeholder="${L("Write a comment…","प्रतिक्रिया लेख्नुहोस्…")}" aria-label="Comment"></textarea><button class="btn-p" type="submit">${L("Post","पठाउनुहोस्")}</button></form>`)
+  :`<div class="card" style="text-align:center;margin-top:10px"><p>${L("Sign in to join the conversation.","प्रतिक्रिया दिन साइन इन गर्नुहोस्।")}</p><div class="row"><button id="cIn">${L("Sign in","साइन इन")}</button><button class="btn-p" id="cUp">${L("Create account","खाता बनाउनुहोस्")}</button></div></div>`}</section>`;
+ const vote=val=>{setVote(s.id,val,true);renderEng(s);refreshBehind()};
+ $("#eLike").onclick=()=>vote(1);$("#eDis").onclick=()=>vote(-1);
+ $("#eCm").onclick=()=>{$("#cmts").scrollIntoView({behavior:"smooth"});const t=$("#cTx");if(t)setTimeout(()=>t.focus(),350)};
+ const shared=()=>{e.shares=(e.shares||0)+1;saveEng()};
+ $("#eSh").onclick=()=>{const w=$("#shrw");w.classList.toggle("show");if(w.classList.contains("show"))w.scrollIntoView({behavior:"smooth",block:"nearest"})};
+ if($("#shNative"))$("#shNative").onclick=async()=>{try{await navigator.share({title:H(s),text:txt,url:link});shared()}catch(er){}};
+ $$("[data-sh]",box).forEach(a=>a.addEventListener("click",shared));if($("#shCopy"))$("#shCopy").onclick=()=>{copyText(link);shared()};
+ if($("#cRx"))$("#cRx").onclick=()=>{st._replyTo=null;renderEng(s)};
+ if($("#cf"))$("#cf").onsubmit=ev=>{ev.preventDefault();const t=$("#cTx").value.trim();if(!t)return;
+  const c={id:uid(),uid:u.id,name:u.name,admin:u.role!=="user",text:t.slice(0,500),ts:Date.now(),likers:[],dislikers:[],replyTo:rt?rt.id:null};e.comments.push(c);saveEng();
+  if(rt)notify(rt.uid,{type:"reply",sid:s.id,cid:c.id,text:c.text});
+  e.comments.filter(x=>x.uid&&x.uid!==u.id&&x.uid!==(rt&&rt.uid)&&new RegExp("@"+x.name.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i").test(t)).forEach(x=>notify(x.uid,{type:"mention",sid:s.id,cid:c.id,text:c.text}));
+  st._replyTo=null;renderEng(s);refreshBehind();toast(rt?L("Reply posted","जवाफ पठाइयो"):L("Comment posted","प्रतिक्रिया पठाइयो"))};
+ if($("#cIn"))$("#cIn").onclick=()=>openAuth("signin");if($("#cUp"))$("#cUp").onclick=()=>openAuth("signup");
+ const C=id=>e.comments.find(c=>c.id===id);
+ const react=(id,kind)=>{const c=C(id);if(!c)return;const k=voterId(),A=kind===1?c.likers:c.dislikers,B=kind===1?c.dislikers:c.likers,i=A.indexOf(k);
+  const t1=kind===1?"like":"dislike",t2=kind===1?"dislike":"like";
+  if(i>=0){A.splice(i,1);unnotify(c.uid,t1,c.id)}else{A.push(k);const j=B.indexOf(k);if(j>=0){B.splice(j,1);unnotify(c.uid,t2,c.id)}notify(c.uid,{type:t1,sid:s.id,cid:c.id,text:c.text})}saveEng();renderEng(s)};
+ $$("[data-cl]",box).forEach(b=>b.onclick=()=>react(b.dataset.cl,1));$$("[data-cdl]",box).forEach(b=>b.onclick=()=>react(b.dataset.cdl,-1));
+ $$("[data-cr]",box).forEach(b=>b.onclick=()=>{st._replyTo={sid:s.id,cid:b.dataset.cr};renderEng(s);const t=$("#cTx");if(t){t.focus();t.scrollIntoView({behavior:"smooth",block:"center"})}});
+ $$("[data-cd]",box).forEach(b=>b.onclick=()=>confirmBox({title:L("Delete comment?","प्रतिक्रिया मेटाउने?"),msg:L("Replies to it will stay, shown on their own.","यसका जवाफहरू रहनेछन्।"),ok:L("Delete","मेटाउनुहोस्"),onOk:()=>{e.comments=e.comments.filter(c=>c.id!==b.dataset.cd);saveEng();renderEng(s);refreshBehind();toast(L("Comment deleted","प्रतिक्रिया मेटाइयो"))}}))}
+
+/* ================= Notifications =================
+   Stored per user id. Created when another person replies to, mentions, likes or dislikes your comment.
+   Reactions on the same comment are grouped so the bell doesn't fill up. */
+st.notifs=S.get("notifs",{});
+const saveNotifs=()=>S.set("notifs",st.notifs);
+function notifPrefs(id){const u=st.users.find(x=>x.id===id);return Object.assign({reply:true,mention:true,like:true,dislike:true},u&&u.np)}
+function notify(toUid,o){if(!toUid)return;const actor=me(),actorId=actor?actor.id:"guest";if(toUid===actorId)return;
+ const to=st.users.find(x=>x.id===toUid);if(!to||!notifPrefs(toUid)[o.type])return;
+ const list=st.notifs[toUid]=st.notifs[toUid]||[],from=actor?actor.name:L("A reader","एक पाठक");
+ if(o.type==="like"||o.type==="dislike"){const g=list.find(n=>n.type===o.type&&n.cid===o.cid&&!n.read);if(g){if(!g.from.includes(from))g.from.unshift(from);g.ts=Date.now();saveNotifs();renderHeader();return}}
+ list.unshift({id:uid(),type:o.type,from:[from],sid:o.sid,cid:o.cid,text:(o.text||"").slice(0,120),ts:Date.now(),read:false});st.notifs[toUid]=list.slice(0,100);saveNotifs();renderHeader()}
+/* withdraw a reaction notification when the person undoes or switches their reaction (unread ones only) */
+function unnotify(toUid,type,cid){const list=st.notifs[toUid];if(!list)return;const a=me(),from=a?a.name:L("A reader","एक पाठक");
+ const n=list.find(x=>x.type===type&&x.cid===cid&&!x.read);if(!n)return;n.from=n.from.filter(f=>f!==from);if(!n.from.length)list.splice(list.indexOf(n),1);saveNotifs();renderHeader()}
+function myNotifs(){const u=me();return u?(st.notifs[u.id]||[]):[]}
+function unreadCount(){return myNotifs().filter(n=>!n.read).length}
+function notifLine(n){const who=n.from.length>1?L(`${n.from[0]} and ${n.from.length-1} other${n.from.length>2?"s":""}`,`${n.from[0]} र अरू ${dev(n.from.length-1)} जना`):n.from[0];
+ return {reply:["💬",L(`${who} replied to your comment`,`${who} ले तपाईंको प्रतिक्रियामा जवाफ दिनुभयो`)],mention:["@",L(`${who} mentioned you`,`${who} ले तपाईंलाई उल्लेख गर्नुभयो`)],
+  like:["👍",L(`${who} liked your comment`,`${who} लाई तपाईंको प्रतिक्रिया मन पर्‍यो`)],dislike:["👎",L(`${who} disliked your comment`,`${who} लाई तपाईंको प्रतिक्रिया मन परेन`)]}[n.type]||["🔔",who]}
+function openNotif(n){n.read=true;saveNotifs();renderHeader();const s=findStory(n.sid);if(!s){toast(L("That story is no longer available","त्यो समाचार अब उपलब्ध छैन"));return renderMain()}
+ renderMain();openStory(s.id);setTimeout(()=>{const el=document.getElementById("c-"+n.cid);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash")}else toast(L("That comment was deleted","त्यो प्रतिक्रिया मेटाइएको छ"))},380)}
+function vNotifs(m){const u=me();if(!u){go("home");return openAuth("signin")}const list=myNotifs(),np=notifPrefs(u.id);
+ m.innerHTML=back("me","🔔 "+L("Notifications","सूचनाहरू"))+(list.length?`<div class="row" style="margin-bottom:10px"><button id="nRead">✓ ${L("Mark all read","सबै पढिएको")}</button><button class="btn-d" id="nClr">${L("Clear all","सबै हटाउनुहोस्")}</button></div>
+ <div class="list">${list.map((n,i)=>{const[ic,tx]=notifLine(n),s=findStory(n.sid);return `<button class="nt ${n.read?"":"unread"}" data-n="${i}"><span class="ico">${ic}</span><span class="bd"><b>${esc(tx)}</b><p>“${esc(n.text)}”</p><span class="note">${s?esc(H(s).slice(0,60))+" · ":""}${ago(n.ts)}</span></span>${n.read?"":`<span class="dot2" aria-label="unread"></span>`}</button>`}).join("")}</div>`
+  :emptyHtml("🔔",L("No notifications yet","अहिलेसम्म कुनै सूचना छैन"),L("When someone replies to, likes or dislikes your comment, you'll see it here.","कसैले तपाईंको प्रतिक्रियामा जवाफ दिँदा वा मन पराउँदा यहाँ देखिन्छ।")))+
+ `<div class="sec-t"><h2 style="font-size:1rem">${L("Notify me about","यसबारे सूचना दिनुहोस्")}</h2></div><div class="list">${[["reply","💬",L("Replies to my comments","मेरा प्रतिक्रियाको जवाफ")],["mention","@",L("Mentions","उल्लेख")],["like","👍",L("Likes on my comments","मेरा प्रतिक्रियामा लाइक")],["dislike","👎",L("Dislikes on my comments","मेरा प्रतिक्रियामा डिसलाइक")]].map(([k,ic,t])=>`<div class="li"><span class="ic">${ic}</span><span class="tx">${t}</span><label class="switch"><input type="checkbox" data-np="${k}" ${np[k]?"checked":""}><i></i></label></div>`).join("")}</div>`;
+ wireBack(m);$$("[data-n]",m).forEach(b=>b.onclick=()=>openNotif(list[+b.dataset.n]));
+ if($("#nRead"))$("#nRead").onclick=()=>{list.forEach(n=>n.read=true);saveNotifs();renderHeader();renderMain()};
+ if($("#nClr"))$("#nClr").onclick=()=>confirmBox({title:L("Clear all notifications?","सबै सूचना हटाउने?"),msg:L("This can't be undone.","यो फिर्ता गर्न सकिँदैन।"),ok:L("Clear","हटाउनुहोस्"),onOk:()=>{st.notifs[u.id]=[];saveNotifs();renderHeader();renderMain()}});
+ $$("[data-np]",m).forEach(c=>c.onchange=()=>{u.np=Object.assign(notifPrefs(u.id),{[c.dataset.np]:c.checked});saveUsers()})}
+/* val: 1 like, -1 dislike. toggle=true un-votes when repeated; false always sets. */
+function setVote(id,val,toggle){const e=E(id),k=voterId(),cur=e.voters[k]||0;if(cur===1)e.likes--;if(cur===-1)e.dislikes--;
+ const nv=(toggle&&cur===val)?0:val;if(nv===1)e.likes++;if(nv===-1)e.dislikes++;e.likes=Math.max(0,e.likes);e.dislikes=Math.max(0,e.dislikes);
+ if(nv)e.voters[k]=nv;else delete e.voters[k];saveEng();return nv}
+function refreshBehind(){if($("#deck").classList.contains("show"))drawDeck();else if(!$("#adm").classList.contains("show"))renderMain()}
+
+/* ================= Start the Day deck ================= */
+const dk={list:[],i:0};
+function startDay(){const top=[...allStories()].sort((a,b)=>(b.breaking-a.breaking)||(st.interests.includes(b.cat)-st.interests.includes(a.cat))||(b.ts-a.ts)).slice(0,10),ev=Math.max(2,+st.ads.deckEvery||3);
+ dk.list=[];top.forEach((s,j)=>{dk.list.push(s);if(st.ads.enabled&&(j+1)%ev===0&&j<top.length-1)(()=>{const n=dk.list.filter(x=>x.ad).length,o=adSlot("deck",n);if(o)dk.list.push({ad:true,o,n:"d"+n})})()});dk.i=0;
+ $("#deck").classList.add("show");document.body.style.overflow="hidden";drawDeck();extractPhotos(top).then(n=>{if(n&&$("#deck").classList.contains("show"))drawDeck()})}
+function endDay(){$("#deck").classList.remove("show");document.body.style.overflow="";renderMain()}
+function adCard(it,cls){const o=it.o,net=o.kind!=="sponsor";
+ return `<article class="scard adc ${net?"net":""} ${cls}" data-adk="${esc(o.key)}" data-adn="${esc(it.n)}"><small style="letter-spacing:1.5px">${o.label}</small><div class="adbody">${o.html}</div><p style="opacity:.7;font-size:.85rem">${L("Swipe to continue","अघि बढ्न स्वाइप गर्नुहोस्")}</p></article>`}
+function sCard(s,cls){if(s.ad)return adCard(s,cls);const c=catCol(s.cat),ph=s.verifiedSourcePhotoUrl,v=(st.eng[s.id]&&st.eng[s.id].voters||{})[voterId()]||0;
+ return `<article class="scard ${cls}" style="--c:${c}"><div class="stamp lk">👍 ${L("LIKE","मन पर्‍यो")}</div><div class="stamp dl">👎 ${L("DISLIKE","मन परेन")}</div><div class="stamp cm">💬 ${L("COMMENT","प्रतिक्रिया")}</div>${v?`<span class="voted">${v===1?"👍 "+L("Liked","मन पर्‍यो"):"👎 "+L("Disliked","मन परेन")}</span>`:""}${ph?`<img class="bg" src="${esc(ph)}" alt="" onerror="this.remove()"><span class="credit">📷 ${esc(s.source)}</span>`:""}<div class="ov"><div><span class="tag">${esc(catName(s.cat))}</span>${s.breaking?`<span class="brk">${L("BREAKING","ताजा")}</span>`:""}</div><h2>${esc(H(s))}</h2>${SUM(s)?`<p>${esc(SUM(s))}</p>`:""}<p class="note">${esc(s.source)} · ${esc(s.city)} · ${engCounts(s.id)}</p></div></article>`}
+function drawDeck(){const n=dk.list.length,stg=$("#stage");$("#prog").innerHTML=dk.list.map((_,j)=>`<i class="${j<=dk.i?"done":""}"></i>`).join("");
+ $("#dhint").textContent=L("→ Like · ← Dislike · ↑ Comment · Tap to read","→ मन पर्‍यो · ← मन परेन · ↑ प्रतिक्रिया · पढ्न थिच्नुहोस्");
+ const tot=dk.list.filter(x=>!x.ad).length;
+ if(dk.i>=n){$("#dcount").textContent="";stg.innerHTML=`<article class="scard done cur"><div style="font-size:3.4rem">✅</div><h2>${L("You're all caught up!","आजको लागि यति नै!")}</h2><p>${L(`${tot} stories read`,`${dev(tot)} समाचार पढियो`)}</p><div class="row" style="justify-content:center;margin-top:10px"><button id="dagain" style="flex:0">${L("Start over","फेरि सुरु")}</button><button class="btn-p" id="ddone" style="flex:0">${L("Back to feed","फिडमा फर्कनुहोस्")}</button></div></article>`;
+  $("#dagain").onclick=()=>{dk.i=0;drawDeck()};$("#ddone").onclick=endDay;["ddis","dcm","dlike","dnext"].forEach(id=>$("#"+id).classList.add("hidden"));$("#dprev").disabled=false;return}
+ const s=dk.list[dk.i];if(s.ad&&window.nativeAds&&nativeAds.ready&&!s.shown){s.shown=true;nativeAds.interstitial()}["ddis","dcm","dlike"].forEach(id=>$("#"+id).classList.toggle("hidden",!!s.ad));$("#dnext").classList.remove("hidden");
+ const v=s.ad?0:((st.eng[s.id]&&st.eng[s.id].voters||{})[voterId()]||0);$("#dlike").classList.toggle("on",v===1);$("#ddis").classList.toggle("on",v===-1);
+ $("#dcount").textContent=s.ad?L("Ad","विज्ञापन"):`${num(dk.list.slice(0,dk.i+1).filter(x=>!x.ad).length)}/${num(tot)}`;
+ stg.innerHTML=(dk.list[dk.i+1]?sCard(dk.list[dk.i+1],"next"):"")+sCard(s,"cur");
+ $("#dprev").disabled=dk.i===0;wireSwipe(stg.querySelector(".scard.cur"));activateAds(stg)}
+/* fly: "right" | "left" | "up" | "back" */
+function deckGo(d,fly){const cur=$("#stage .scard.cur");if(d<0&&dk.i===0){if(cur)cur.style.transform="";return}if(d>0&&dk.i>=dk.list.length)return;
+ if(cur){const f=fly||(d>0?"left":"right");cur.style.transform=f==="right"?"translateX(130%) rotate(14deg)":f==="up"?"translateY(-120%)":"translateX(-130%) rotate(-14deg)";cur.style.opacity="0"}
+ setTimeout(()=>{dk.i+=d;drawDeck()},220)}
+function deckVote(val){const s=dk.list[dk.i];if(!s)return;if(s.ad)return deckGo(1,val===1?"right":"left");setVote(s.id,val,false);
+ toast(val===1?"👍 "+L("Liked","मन पर्‍यो"):"👎 "+L("Disliked","मन परेन"));deckGo(1,val===1?"right":"left")}
+function deckComment(){const s=dk.list[dk.i];if(!s||s.ad)return;const cur=$("#stage .scard.cur");if(cur)cur.style.transform="";openStory(s.id);
+ setTimeout(()=>{const c=$("#cmts");if(c)c.scrollIntoView({behavior:"smooth"});const t=$("#cTx");if(t)setTimeout(()=>t.focus(),350)},320)}
+function wireSwipe(el){if(!el)return;let x0=null,y0=0,dx=0,dy=0;const st1=el.querySelector(".stamp.lk"),st2=el.querySelector(".stamp.dl"),st3=el.querySelector(".stamp.cm");
+ const stamps=()=>{const up=-dy>Math.abs(dx);if(st1)st1.style.opacity=!up&&dx>0?Math.min(1,dx/90):0;if(st2)st2.style.opacity=!up&&dx<0?Math.min(1,-dx/90):0;if(st3)st3.style.opacity=up?Math.min(1,-dy/90):0};
+ el.onpointerdown=e=>{if(e.target.closest("a,button"))return;x0=e.clientX;y0=e.clientY;dx=dy=0;el.style.transition="none";try{el.setPointerCapture(e.pointerId)}catch(_){}};
+ el.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;dy=e.clientY-y0;const up=-dy>Math.abs(dx);el.style.transform=up?`translateY(${Math.max(dy,-160)}px)`:`translateX(${dx}px) rotate(${dx/20}deg)`;stamps()};
+ const end=()=>{if(x0===null)return;x0=null;el.style.transition="";const up=-dy>Math.abs(dx);
+  [st1,st2,st3].forEach(s=>s&&(s.style.opacity=0));
+  if(up&&-dy>90){el.style.transform="";deckComment()}
+  else if(!up&&dx>90)deckVote(1);
+  else if(!up&&dx<-90)deckVote(-1);
+  else{el.style.transform="";const it=dk.list[dk.i];if(Math.abs(dx)<8&&Math.abs(dy)<8&&it&&!it.ad)openStory(it.id)}};
+ el.onpointerup=end;el.onpointercancel=end}
+$("#dclose").onclick=endDay;$("#dprev").onclick=()=>deckGo(-1,"back");$("#dnext").onclick=()=>deckGo(1,"up");
+$("#dlike").onclick=()=>deckVote(1);$("#ddis").onclick=()=>deckVote(-1);$("#dcm").onclick=deckComment;
+document.addEventListener("keydown",e=>{if(!$("#deck").classList.contains("show")||$("#reader").classList.contains("show")||$("#modal").classList.contains("show"))return;
+ if(e.key==="ArrowRight")deckVote(1);else if(e.key==="ArrowLeft")deckVote(-1);else if(e.key==="ArrowUp"){e.preventDefault();deckComment()}else if(e.key==="ArrowDown"||e.key===" "){e.preventDefault();deckGo(1,"up")}});
+
+/* ================= Photos (exact source only) ================= */
+const slug=s=>String(s.id)+"-"+String(s.en||s.ne||"story").toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,40).replace(/-$/,"");
+function applyCachedPhotos(list){list.forEach(s=>{const c=st.cache[slug(s)];if(!s.verifiedSourcePhotoUrl&&c&&c.from===s.url)s.verifiedSourcePhotoUrl=c.src})}
+async function extractPhotos(list){applyCachedPhotos(list);const ep=S.get("extractor","");if(!ep)return 0;let n=0;
+ await Promise.all(list.filter(s=>!s.verifiedSourcePhotoUrl&&/^https?:\/\//.test(s.url||"")).map(async s=>{try{const r=await fetch(ep+encodeURIComponent(s.url));if(!r.ok)return;const j=await r.json();
+  if(j&&typeof j.image==="string"&&/^https:\/\//i.test(j.image)){s.verifiedSourcePhotoUrl=j.image;st.cache[slug(s)]={src:j.image,from:s.url,at:Date.now()};n++}}catch(e){}}));if(n)S.set("cache",st.cache);return n}
+
+/* ================= Admin Panel ================= */
+const ADM=[["dash","📊","Dashboard"],["publish","✍️","Publish"],["stories","🗞️","Stories"],["comments","💬","Comments"],["users","👥","Users"],["ads","📣","Ads"],["media","🖼️","Media"],["alerts","🔴","Alerts"],["sources","📡","Sources"],["settings","⚙️","Settings"],["log","🧾","Activity"]];
+function openAdmin(){if(!isStaff())return openAuth("admin");if(!can(st.admTab))st.admTab="dash";$("#adm").classList.add("show");document.body.style.overflow="hidden";renderAdmin()}
+function closeAdmin(silent){$("#adm").classList.remove("show");document.body.style.overflow="";if(!silent)renderAll()}
+function renderAdmin(){if(!isStaff())return closeAdmin(true);if(!can(st.admTab))st.admTab="dash";const r=roleOf(me());
+ $("#admNav").innerHTML=`<div class="ttl"><b style="background:var(--acc);color:#fff;border-radius:8px;padding:2px 8px">H</b> ${r.ic} ${r.en}</div>`+ADM.filter(([k])=>can(k)).map(([k,i,t])=>`<button data-at="${k}" class="${st.admTab===k?"on":""}">${i} ${t}</button>`).join("")+`<button id="admExit" style="margin-top:12px;color:var(--acc)">← Exit to app</button>`;
+ $$("#admNav [data-at]").forEach(b=>b.onclick=()=>{st.admTab=b.dataset.at;renderAdmin();$("#admPane").scrollTop=0});$("#admExit").onclick=()=>closeAdmin();
+ const p=$("#admPane");({dash:aDash,publish:aPublish,stories:aStories,comments:aComments,users:aUsers,ads:aAds,media:aMedia,alerts:aAlerts,sources:aSources,settings:aSettings,log:aLog}[st.admTab]||aDash)(p)}
+function allComments(){const out=[];everyStory().forEach(s=>{const e=st.eng[s.id];(e&&e.comments||[]).forEach((c,i)=>out.push({s,c,i}))});return out.sort((a,b)=>b.c.ts-a.c.ts)}
+function aDash(p){const all=everyStory(),vis=allStories(),eng=Object.values(st.eng),sum=k=>eng.reduce((a,x)=>a+(x[k]||0),0),cms=allComments();
+ const score=s=>{const e=st.eng[s.id]||{};return (e.likes||0)*2+(e.comments||[]).length*3+(e.shares||0)*2-(e.dislikes||0)};
+ const top=[...vis].sort((a,b)=>score(b)-score(a)).slice(0,5),byCat={};vis.forEach(s=>byCat[s.cat]=(byCat[s.cat]||0)+1);const mx=Math.max(1,...Object.values(byCat));
+ const k=(l,v,sub)=>`<div class="kpi"><small>${l}</small><b>${v}</b>${sub?`<small>${sub}</small>`:""}</div>`;
+ p.innerHTML=`<h1>📊 Dashboard</h1><p class="note">Welcome back, ${esc(me().name)}. Figures are from this browser (demo data store).</p>
+ <div class="kpis">${k("Live stories",vis.length,`${all.length-vis.length} hidden`)}${k("Published by you",st.custom.length)}${k("Breaking now",vis.filter(s=>s.breaking).length)}${k("Registered users",st.users.filter(u=>u.id!=="admin").length,`${st.users.filter(u=>u.banned).length} suspended`)}
+ ${k("Comments",cms.length)}${k("Likes",sum("likes"))}${k("Dislikes",sum("dislikes"))}${k("Shares",sum("shares"))}${(()=>{const t=adReport().tot;return can("ads")?k("Ad views",t.v)+k("Ad clicks",t.c,"CTR "+ctr(t.c,t.v)):""})()}</div>
+ <div class="grid2"><div class="card"><h3 style="margin-top:0">🔥 Top stories by engagement</h3>${top.map((s,i)=>`<div class="bar" style="cursor:pointer" data-open="${s.id}"><span style="width:20px">${i+1}.</span><span style="flex:1">${esc(s.en||s.ne)}</span><span class="note">${engCounts(s.id)}</span></div>`).join("")}</div>
+ <div class="card"><h3 style="margin-top:0">🗂️ Stories by category</h3>${Object.keys(CATS).map(c=>`<div class="bar"><span>${c}</span><span class="tr"><i style="width:${(byCat[c]||0)/mx*100}%;background:${catCol(c)}"></i></span><span style="width:24px;text-align:right">${byCat[c]||0}</span></div>`).join("")}</div></div>
+ <div class="grid2"><div class="card"><h3 style="margin-top:0">💬 Latest comments</h3>${cms.slice(0,5).map(x=>`<p style="margin:8px 0"><b>${esc(x.c.name)}</b>: ${esc(x.c.text.slice(0,90))}<br><span class="note">on “${esc((x.s.en||x.s.ne).slice(0,50))}” · ${ago(x.c.ts)}</span></p>`).join("")||"<p class='note'>No comments yet.</p>"}</div>
+ <div class="card"><h3 style="margin-top:0">⚡ Quick actions</h3><div class="row">${[["publish","✍️ Publish story"],["comments","💬 Comments"],["ads","📣 Ads"],["users","👥 Users"],["media","🖼️ Media"]].filter(([k])=>can(k)).map(([k,t],i)=>`<button class="${i?"":"btn-p"}" data-q="${k}">${t}</button>`).join("")}</div></div></div>`;
+ $$("[data-q]",p).forEach(b=>b.onclick=()=>{st.admTab=b.dataset.q;renderAdmin()});$$("[data-open]",p).forEach(b=>b.onclick=()=>openStory(b.dataset.open))}
+function aPublish(p,editId){const s=editId?st.custom.find(x=>x.id===editId):null,v=k=>esc(s?(s[k]||""):"");
+ p.innerHTML=`<h1>${s?"✏️ Edit story":"✍️ Publish a 1-line story"}</h1><form id="pubF" class="card" novalidate>
+ <div class="row"><div><label>Headline (English)</label><input id="pe" maxlength="160" value="${v("en")}"></div><div><label>शीर्षक (नेपाली)</label><input id="pn" maxlength="160" value="${v("ne")}"></div></div>
+ <div class="row"><div><label>Summary (English)</label><textarea id="psu" rows="2">${v("summary")}</textarea></div><div><label>सारांश (नेपाली)</label><textarea id="psn" rows="2">${v("summaryNe")}</textarea></div></div>
+ <label>Key takeaways (one per line)</label><textarea id="ptk" rows="3">${esc(s?(s.takeaways||[]).join("\n"):"")}</textarea>
+ <div class="row"><div><label>Category</label><select id="pc">${Object.keys(CATS).map(c=>`<option ${s&&s.cat===c?"selected":""}>${c}</option>`).join("")}</select></div><div><label>Source name</label><input id="ps" value="${v("source")}" placeholder="e.g. Kantipur"></div></div>
+ <div class="row"><div><label>City</label><input id="pci" value="${s?v("city"):"Hetauda"}"></div><div><label>District</label><input id="pd" value="${s?v("district"):"Makwanpur"}"></div><div><label>Country</label><input id="pco" value="${s?v("country"):"Nepal"}"></div></div>
+ <label>Source article URL</label><input id="pu" type="url" placeholder="https://" value="${s&&s.url!=="#"?v("url"):""}">
+ <label>Exact-source photo URL (optional — must come from this article)</label><input id="pp" type="url" placeholder="https://" value="${v("verifiedSourcePhotoUrl")}">
+ <label style="display:flex;gap:10px;align-items:center;color:var(--ink);margin-top:14px"><span class="switch"><input type="checkbox" id="pb" ${s&&s.breaking?"checked":""}><i></i></span> Publish as 🔴 BREAKING alert</label>
+ <div class="err" id="pErr"></div><div class="row" style="margin-top:8px">${s?`<button type="button" id="pCancel">Cancel</button>`:""}<button class="btn-p" type="submit">${s?"Save changes":"Publish now"}</button></div></form>`;
+ if($("#pCancel"))$("#pCancel").onclick=()=>{st.admTab="stories";renderAdmin()};
+ $("#pubF").onsubmit=e=>{e.preventDefault();const en=$("#pe").value.trim(),ne=$("#pn").value.trim(),url=$("#pu").value.trim(),ph=$("#pp").value.trim(),err=t=>$("#pErr").textContent=t;
+  if(!en&&!ne)return err("Add a headline in English or Nepali.");if(url&&!/^https?:\/\//i.test(url))return err("Source URL must start with http:// or https://");if(ph&&!/^https:\/\//i.test(ph))return err("Photo URL must start with https://");if(ph&&!url)return err("A photo needs its source article URL.");
+  const data={cat:$("#pc").value,en,ne,source:$("#ps").value.trim()||"Headlines Desk",url:url||"#",city:$("#pci").value.trim()||"Hetauda",district:$("#pd").value.trim()||"Makwanpur",country:$("#pco").value.trim()||"Nepal",summary:$("#psu").value.trim(),summaryNe:$("#psn").value.trim(),takeaways:$("#ptk").value.split("\n").map(x=>x.trim()).filter(Boolean),takeawaysNe:[],breaking:$("#pb").checked,verifiedSourcePhotoUrl:ph||null};
+  if(s){Object.assign(s,data);delete st.brkOverride[s.id];S.set("brkOverride",st.brkOverride);logA("Edited story: "+(en||ne));toast("Story updated");st.admTab="stories"}
+  else{const n=Object.assign({id:Date.now(),ts:Date.now(),custom:true},data);st.custom=[n,...st.custom];logA((n.breaking?"Published BREAKING: ":"Published: ")+(en||ne));toast(n.breaking&&st.alertsOn?"🔴 Breaking story published":"Story published");st.admTab="stories"}
+  S.set("custom",st.custom);renderAdmin()}}
+function aStories(p){const q=(st._sq||"").toLowerCase(),f=st._sf||"all";let list=everyStory().sort((a,b)=>b.ts-a.ts);
+ if(q)list=list.filter(s=>((s.en||"")+(s.ne||"")+s.source).toLowerCase().includes(q));
+ if(f==="custom")list=list.filter(s=>s.custom);else if(f==="breaking")list=list.filter(s=>s.breaking);else if(f==="hidden")list=list.filter(s=>st.hidden.includes(s.id));else if(f!=="all")list=list.filter(s=>s.cat===f);
+ p.innerHTML=`<h1>🗞️ Stories</h1><div class="toolbar"><input id="sq" placeholder="Search headlines or source…" value="${esc(st._sq||"")}"><select id="sf"><option value="all">All stories</option><option value="custom">Published by admin</option><option value="breaking">Breaking</option><option value="hidden">Hidden</option>${Object.keys(CATS).map(c=>`<option value="${c}">${c}</option>`).join("")}</select><button class="btn-p" id="sNew" style="flex:0">+ New</button></div>
+ <div class="tblwrap"><table class="tbl"><thead><tr><th>Headline</th><th>Category</th><th>Status</th><th>Engagement</th><th></th></tr></thead><tbody>
+ ${list.map(s=>{const hid=st.hidden.includes(s.id);return `<tr><td><b>${esc(s.en||s.ne)}</b><br><span class="note">${esc(s.source)} · ${ago(s.ts)}</span></td><td><span class="badge" style="background:${catCol(s.cat)};color:#fff">${s.cat}</span></td>
+ <td>${s.breaking?`<span class="badge r">BREAKING</span> `:""}${hid?`<span class="badge">Hidden</span>`:`<span class="badge g">Live</span>`} ${s.custom?`<span class="badge b">Custom</span>`:""}</td><td class="note">${engCounts(s.id)}</td>
+ <td class="act"><button data-sv="${s.id}">View</button><button data-sb="${s.id}">${s.breaking?"Unmark":"Breaking"}</button>${s.custom?`<button data-se="${s.id}">Edit</button>`:""}<button data-sh2="${s.id}">${hid?"Show":"Hide"}</button>${s.custom?`<button class="btn-d" data-sd="${s.id}">Delete</button>`:""}</td></tr>`}).join("")||`<tr><td colspan="5" class="note">No stories match.</td></tr>`}</tbody></table></div>`;
+ $("#sf").value=f;$("#sq").oninput=e=>{st._sq=e.target.value;const pos=e.target.selectionStart;aStories(p);const n=$("#sq");n.focus();n.setSelectionRange(pos,pos)};$("#sf").onchange=e=>{st._sf=e.target.value;aStories(p)};
+ $("#sNew").onclick=()=>{st.admTab="publish";renderAdmin()};
+ const byId=id=>everyStory().find(x=>String(x.id)===String(id));
+ $$("[data-sv]",p).forEach(b=>b.onclick=()=>openStory(b.dataset.sv));
+ $$("[data-sb]",p).forEach(b=>b.onclick=()=>{const s=byId(b.dataset.sb);st.brkOverride[s.id]=!s.breaking;s.breaking=!s.breaking;S.set("brkOverride",st.brkOverride);if(s.custom)S.set("custom",st.custom);logA((s.breaking?"Marked breaking: ":"Unmarked breaking: ")+(s.en||s.ne));aStories(p)});
+ $$("[data-se]",p).forEach(b=>b.onclick=()=>{st.admTab="publish";$$("#admNav [data-at]").forEach(x=>x.classList.toggle("on",x.dataset.at==="publish"));aPublish(p,+b.dataset.se)});
+ $$("[data-sh2]",p).forEach(b=>b.onclick=()=>{const id=byId(b.dataset.sh2).id;st.hidden=st.hidden.includes(id)?st.hidden.filter(x=>x!==id):[...st.hidden,id];S.set("hidden",st.hidden);logA("Toggled visibility of story "+id);aStories(p)});
+ $$("[data-sd]",p).forEach(b=>b.onclick=()=>{const s=byId(b.dataset.sd);confirmBox({title:"Delete this story?",msg:`“${s.en||s.ne}” and its comments will be permanently removed.`,ok:"Delete story",onOk:()=>{st.custom=st.custom.filter(x=>x.id!==s.id);delete st.eng[s.id];S.set("custom",st.custom);saveEng();logA("Deleted story: "+(s.en||s.ne));toast("Story deleted");aStories(p)}})})}
+function aComments(p){const q=(st._cq||"").toLowerCase(),list=allComments().filter(x=>!q||(x.c.text+x.c.name).toLowerCase().includes(q));
+ p.innerHTML=`<h1>💬 Comments</h1><div class="toolbar"><input id="cq" placeholder="Search comments or names…" value="${esc(st._cq||"")}"></div>
+ <div class="tblwrap"><table class="tbl"><thead><tr><th>Comment</th><th>Author</th><th>Story</th><th></th></tr></thead><tbody>
+ ${list.map((x,j)=>`<tr><td>${esc(x.c.text)}<br><span class="note">${ago(x.c.ts)} · ❤️ ${(x.c.likers||[]).length}</span></td><td>${esc(x.c.name)}${x.c.admin?" ★":""}</td><td class="note">${esc((x.s.en||x.s.ne).slice(0,60))}</td><td class="act"><button data-cv="${x.s.id}">View</button>${(()=>{const au=st.users.find(z=>z.id===x.c.uid);return au&&au.id!=="admin"&&au.id!==me().id&&!au.banned&&(isAdmin()||au.role==="user")?`<button data-cb="${esc(au.id)}">Suspend user</button>`:""})()}<button class="btn-d" data-cx="${j}">Delete</button></td></tr>`).join("")||`<tr><td colspan="4" class="note">No comments yet.</td></tr>`}</tbody></table></div>`;
+ $("#cq").oninput=e=>{st._cq=e.target.value;const pos=e.target.selectionStart;aComments(p);const n=$("#cq");n.focus();n.setSelectionRange(pos,pos)};
+ $$("[data-cv]",p).forEach(b=>b.onclick=()=>openStory(b.dataset.cv));
+ $$("[data-cb]",p).forEach(b=>b.onclick=()=>{const u=st.users.find(x=>x.id===b.dataset.cb);if(!u)return toast("User no longer exists");u.banned=true;saveUsers();logA("Suspended "+u.email);toast(u.name+" suspended");aComments(p)});
+ $$("[data-cx]",p).forEach(b=>b.onclick=()=>{const x=list[+b.dataset.cx];confirmBox({title:"Delete comment?",msg:`“${x.c.text.slice(0,80)}” by ${x.c.name}`,ok:"Delete",onOk:()=>{const e=st.eng[x.s.id];e.comments=e.comments.filter(c=>c!==x.c);saveEng();logA("Deleted comment by "+x.c.name);toast("Comment deleted");aComments(p)}})})}
+function aUsers(p){const meU=me(),sup=meU.role==="super",cnt=id=>allComments().filter(x=>x.c.uid===id).length;
+ const q=(st._uq||"").toLowerCase(),rf=st._ur||"all";let list=st.users.filter(u=>(!q||(u.name+u.email).toLowerCase().includes(q))&&(rf==="all"||u.role===rf||(rf==="banned"&&u.banned)));
+ const canMod=u=>u.id!=="admin"&&u.id!==meU.id&&(sup||(meU.role==="moderator"&&u.role==="user"));
+ const counts=Object.keys(ROLES).map(r=>`<div class="kpi"><small>${ROLES[r].ic} ${ROLES[r].en}s</small><b>${st.users.filter(u=>u.role===r).length}</b></div>`).join("");
+ p.innerHTML=`<h1>👥 Users & roles</h1><div class="kpis">${counts}</div>
+ <div class="toolbar"><input id="uq" placeholder="Search name or email…" value="${esc(st._uq||"")}"><select id="ur"><option value="all">All roles</option>${Object.keys(ROLES).map(r=>`<option value="${r}">${ROLES[r].en}</option>`).join("")}<option value="banned">Suspended</option></select>${sup?`<button class="btn-p" id="uNew" style="flex:0;white-space:nowrap">+ New user</button>`:""}</div>
+ <div class="tblwrap"><table class="tbl"><thead><tr><th>User</th><th>Role</th><th>Status</th><th>Comments</th><th>Joined</th><th></th></tr></thead><tbody>
+ ${list.map(u=>`<tr><td><b>${esc(u.name)}</b>${u.id===meU.id?` <span class="badge">You</span>`:""}<br><span class="note">${esc(u.email)}</span>${u.createdBy?`<br><span class="note">Added by ${esc(u.createdBy)}</span>`:""}</td>
+ <td>${sup&&u.id!=="admin"&&u.id!==meU.id?`<select data-role="${u.id}" aria-label="Role for ${esc(u.name)}" style="min-height:34px;padding:4px 8px;width:auto">${Object.keys(ROLES).map(r=>`<option value="${r}" ${u.role===r?"selected":""}>${ROLES[r].ic} ${ROLES[r].en}</option>`).join("")}</select>`:`<span class="badge ${ROLES[u.role]?ROLES[u.role].cls:""}">${roleOf(u).ic} ${roleOf(u).en}</span>`}</td>
+ <td>${u.banned?`<span class="badge r">Suspended</span>`:`<span class="badge g">Active</span>`}${u.mustChange?` <span class="badge">Temp password</span>`:""}</td><td>${cnt(u.id)}</td><td class="note">${ago(u.created)}</td>
+ <td class="act">${u.id==="admin"?`<span class="note">Built-in</span>`:`${sup?`<button data-ue="${u.id}">Edit</button><button data-upw="${u.id}">Reset password</button>`:""}${canMod(u)?`<button data-ub="${u.id}">${u.banned?"Restore":"Suspend"}</button>`:""}${sup&&u.id!==meU.id?`<button class="btn-d" data-ud="${u.id}">Delete</button>`:""}`}</td></tr>`).join("")||`<tr><td colspan="6" class="note">No users match.</td></tr>`}</tbody></table></div>
+ <div class="card" style="margin-top:14px"><h3 style="margin-top:0">What each role can do</h3>${Object.keys(ROLES).map(r=>`<div class="bar"><span style="width:120px"><span class="badge ${ROLES[r].cls}">${ROLES[r].ic} ${ROLES[r].en}</span></span><span class="note">${ROLES[r].desc}</span></div>`).join("")}</div>`;
+ $("#ur").value=rf;$("#uq").oninput=e=>{st._uq=e.target.value;const pos=e.target.selectionStart;aUsers(p);const n=$("#uq");n.focus();n.setSelectionRange(pos,pos)};$("#ur").onchange=e=>{st._ur=e.target.value;aUsers(p)};
+ const U=id=>st.users.find(x=>x.id===id);
+ if($("#uNew"))$("#uNew").onclick=()=>userForm(null,p);
+ $$("[data-ue]",p).forEach(b=>b.onclick=()=>userForm(U(b.dataset.ue),p));
+ $$("[data-role]",p).forEach(s=>s.onchange=()=>{const u=U(s.dataset.role),old=u.role;u.role=s.value;saveUsers();logA(`Role of ${u.email}: ${ROLES[old].en} → ${ROLES[u.role].en}`);toast(`${u.name} is now ${ROLES[u.role].en}`);aUsers(p)});
+ $$("[data-upw]",p).forEach(b=>b.onclick=()=>{const u=U(b.dataset.upw);confirmBox({title:`Reset password for ${u.name}?`,msg:"A new temporary password will be created. They'll be asked to change it when they sign in.",ok:"Reset password",danger:false,onOk:async()=>{const pw=genPw();u.salt=uid();u.pw=await hashPw(pw,u.salt);u.mustChange=true;saveUsers();logA("Reset password for "+u.email);showCreds(u,pw,false);aUsers(p)}})});
+ $$("[data-ub]",p).forEach(b=>b.onclick=()=>{const u=U(b.dataset.ub);u.banned=!u.banned;saveUsers();logA((u.banned?"Suspended ":"Restored ")+u.email);toast(`${u.name} ${u.banned?"suspended":"restored"}`);aUsers(p)});
+ $$("[data-ud]",p).forEach(b=>b.onclick=()=>{const u=U(b.dataset.ud);confirmBox({title:`Delete ${u.name}?`,msg:"Their account, comments and notifications will be permanently removed.",typed:"DELETE",ok:"Delete user",onOk:()=>{purgeUser(u.id);logA("Deleted user "+u.email);toast("User deleted");aUsers(p)}})})}
+function genPw(){const c="abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";const r=new Uint32Array(10);try{crypto.getRandomValues(r)}catch(e){for(let i=0;i<10;i++)r[i]=Math.random()*1e9}for(let i=0;i<10;i++)s+=c[r[i]%c.length];return s}
+function showCreds(u,pw,isNew){openModal(`<h2>${isNew?"✅ User created":"🔑 Password reset"}</h2><p>Share these sign-in details with <b>${esc(u.name)}</b>. The password is shown only once.</p>
+ <label>Email</label><input readonly value="${esc(u.email)}"><label>Temporary password</label><input readonly id="tmpPw" value="${esc(pw)}" style="font-family:monospace;font-size:1.1rem">
+ <p class="note">${roleOf(u).ic} Role: <b>${roleOf(u).en}</b> — ${esc(roleOf(u).desc)}. They'll be asked to set their own password at first sign-in.</p>
+ <div class="row"><button id="cpCreds">📋 Copy details</button><button class="btn-p" data-mclose>Done</button></div>`);
+ $("#cpCreds").onclick=()=>copyText(`Headlines sign-in\nEmail: ${u.email}\nTemporary password: ${pw}\nRole: ${roleOf(u).en}`)}
+function userForm(u,p){const isNew=!u;
+ openModal(`<h2>${isNew?"➕ Create user":"✏️ Edit user"}</h2><form id="ufF" novalidate>
+ <label for="ufN">Full name</label><input id="ufN" value="${esc(u?u.name:"")}" autocomplete="off"><label for="ufE">Email</label><input id="ufE" type="email" value="${esc(u?u.email:"")}" autocomplete="off">
+ <label>Role</label><div class="list" style="box-shadow:none;border:1px solid var(--line);margin:0">${Object.keys(ROLES).map(r=>`<label class="li" style="cursor:pointer;margin:0;color:var(--ink)"><input type="radio" name="ufR" value="${r}" style="width:auto;min-height:0" ${(u?u.role:"user")===r?"checked":""}><span class="tx"><b>${ROLES[r].ic} ${ROLES[r].en}</b><small>${ROLES[r].desc}</small></span></label>`).join("")}</div>
+ ${isNew?`<label for="ufP">Password</label><div class="row"><input id="ufP" type="text" value="${genPw()}" autocomplete="off" style="font-family:monospace"><button type="button" id="ufG" style="flex:0">↻ Generate</button></div>
+ <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="ufM" checked style="width:auto;min-height:0"> Ask them to change it at first sign-in</label>`:""}
+ <div class="err" id="ufErr"></div><button class="btn-p w100" type="submit">${isNew?"Create user":"Save changes"}</button></form>`);
+ if($("#ufG"))$("#ufG").onclick=()=>{$("#ufP").value=genPw()};
+ $("#ufF").onsubmit=async e=>{e.preventDefault();const err=t=>$("#ufErr").textContent=t,name=$("#ufN").value.trim(),email=$("#ufE").value.trim().toLowerCase(),role=(document.querySelector("[name=ufR]:checked")||{}).value||"user";
+  if(name.length<2)return err("Enter a name.");if(!validEmail(email))return err("Enter a valid email.");if(st.users.some(x=>x.email===email&&(!u||x.id!==u.id)))return err("That email is already used.");
+  if(isNew){const pw=$("#ufP").value;if(pw.length<6)return err("Password must be at least 6 characters.");
+   const salt=uid(),n={id:uid(),name,email,salt,pw:await hashPw(pw,salt),role,created:Date.now(),banned:false,mustChange:$("#ufM").checked,createdBy:me().name};
+   st.users.push(n);saveUsers();logA(`Created ${ROLES[role].en}: ${email}`);showCreds(n,pw,true)}
+  else{const old=u.role;u.name=name;u.email=email;u.role=role;Object.values(st.eng).forEach(x=>(x.comments||[]).forEach(c=>{if(c.uid===u.id)c.name=name}));S.set("eng",st.eng);saveUsers();logA(`Edited ${email}${old!==role?` (${ROLES[old].en} → ${ROLES[role].en})`:""}`);closeModal();toast("User updated")}
+  aUsers(p)}}
+function adReport(){const r={},tot={v:0,c:0};Object.entries(st.adStats).forEach(([k,s])=>{const[src,pl]=k.split("|");r[src]=r[src]||{v:0,c:0,pl:{}};r[src].v+=s.v;r[src].c+=s.c;r[src].pl[pl]=s;tot.v+=s.v;tot.c+=s.c});return{r,tot}}
+const ctr=(c,v)=>v?(c/v*100).toFixed(1)+"%":"—";
+function srcName(src){if(src==="net:adsense")return"Google AdSense";if(src==="net:custom")return(st.ads.netName||"Custom network");const sp=st.ads.sponsors.find(s=>"sp:"+s.id===src);return sp?sp.name:"(deleted sponsor)"}
+function aAds(p){const a=st.ads,{r,tot}=adReport(),badge={live:"g",scheduled:"b",ended:"",paused:""};
+ const live=liveHost(),warn=a.mode==="adsense"&&!validClient(a.client)?"Enter a valid AdSense client ID (ca-pub-…) or ads will fall back to sponsors.":a.mode==="custom"&&!a.netCode.trim()?"Paste your network's ad code below or ads will fall back to sponsors.":"";
+ p.innerHTML=`<h1>📣 Ads</h1>
+ <div class="kpis"><div class="kpi"><small>Ad views</small><b>${tot.v}</b></div><div class="kpi"><small>Ad clicks</small><b>${tot.c}</b></div><div class="kpi"><small>Click rate (CTR)</small><b>${ctr(tot.c,tot.v)}</b></div><div class="kpi"><small>Live sponsors</small><b>${liveSponsors().length}/${a.sponsors.length}</b></div></div>
+ <div class="card"><label style="display:flex;gap:10px;align-items:center;color:var(--ink);margin-top:0"><span class="switch"><input type="checkbox" id="aon" ${a.enabled?"checked":""}><i></i></span> <b>Show ads in the app</b></label>
+ <label>Ad network</label><div class="seg">${[["direct","Sponsors only"],["adsense","Google AdSense"],["custom","Custom network"]].map(([k,t])=>`<button type="button" data-am2="${k}" class="${a.mode===k?"on":""}">${t}</button>`).join("")}</div>
+ <p class="note">${a.mode==="direct"?"Every ad slot shows your direct sponsors in rotation.":"Feed & Start-the-Day slots alternate sponsor ↔ network; the end-of-article slot uses the network."}</p>${warn?`<div class="warn">⚠️ ${warn}</div>`:""}</div>
+ <div class="sec-t"><h2>🤝 Direct sponsors</h2><button class="btn-p" id="spNew">+ Add sponsor</button></div>
+ <div class="tblwrap"><table class="tbl"><thead><tr><th>Sponsor</th><th>Dates</th><th>Status</th><th>Views</th><th>Clicks</th><th>CTR</th><th></th></tr></thead><tbody>
+ ${a.sponsors.map(s=>{const st2=spStatus(s),x=r["sp:"+s.id]||{v:0,c:0};return `<tr><td>${s.img?`<img src="${esc(s.img)}" alt="" style="width:56px;height:30px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:8px" onerror="this.remove()">`:""}<b>${esc(s.name)}</b><br><span class="note">${esc(s.text)}</span></td>
+ <td class="note">${s.start||"any"} → ${s.end||"no end"}</td><td><span class="badge ${badge[st2]}">${st2[0].toUpperCase()+st2.slice(1)}</span></td><td>${x.v}</td><td>${x.c}</td><td>${ctr(x.c,x.v)}</td>
+ <td class="act"><button data-spe="${s.id}">Edit</button><button data-spp="${s.id}">${s.active?"Pause":"Resume"}</button><button class="btn-d" data-spd="${s.id}">Delete</button></td></tr>`}).join("")||`<tr><td colspan="7" class="note">No sponsors yet. Add one to show direct ads.</td></tr>`}</tbody></table></div>
+ <form id="adF">
+ <div class="card ${a.mode==="adsense"?"":"hidden"}" data-m="adsense"><h3 style="margin-top:0">Google AdSense</h3>
+ <p class="note">${live?"✅ App is on a website — real AdSense ads will load (once Google approves your site).":"⚠️ App is opened as a file — AdSense only serves on your approved live website. Settings still save."}</p>
+ <label>Publisher ID (data-ad-client)</label><input id="ac" placeholder="ca-pub-0000000000000000" value="${esc(a.client)}">
+ <div class="row"><div><label>Feed / Start-the-Day slot ID</label><input id="af" inputmode="numeric" value="${esc(a.feedSlot)}"></div><div><label>End-of-article slot ID</label><input id="aa" inputmode="numeric" value="${esc(a.articleSlot)}"></div></div>
+ <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="atst" ${a.adtest?"checked":""} style="width:auto;min-height:0"> Test mode (data-adtest="on" — use while setting up so test clicks don't count)</label>
+ <p class="note">Also add an <code>ads.txt</code> file to your website root as AdSense asks.</p></div>
+ <div class="card ${a.mode==="custom"?"":"hidden"}" data-m="custom"><h3 style="margin-top:0">Custom ad network</h3>
+ <label>Network name</label><input id="an" value="${esc(a.netName)}" placeholder="e.g. Nepal Ad Network">
+ <label>Ad code (HTML / &lt;script&gt; from your network)</label><textarea id="acode" rows="6" style="font-family:monospace;font-size:.82rem" placeholder="&lt;script src=&quot;https://network.example/ad.js&quot; data-zone=&quot;123&quot;&gt;&lt;/script&gt;">${esc(a.netCode)}</textarea>
+ <div class="row"><div><label>Ad height (px)</label><input id="ah" type="number" min="50" max="800" value="${a.netHeight}"></div><div></div></div>
+ <p class="note">The code runs inside a sealed frame, so it can't read your users' data or change the app.</p></div>
+ <div class="card"><h3 style="margin-top:0">📱 Android app ads (Google AdMob)</h3><p class="note">AdSense isn't allowed inside apps, so the Android app uses AdMob: a banner above the bottom bar, and a full-screen ad in Start the Day where an ad card would be. Leave IDs empty while testing — Google's test ads are used. ${isNative()?"✅ Running in the Android app.":"These settings take effect in the Android app."}</p>
+ <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="amOn" ${a.admobOn?"checked":""} style="width:auto;min-height:0"> Show AdMob ads in the Android app</label>
+ <div class="row"><div><label>Banner ad unit ID</label><input id="amB" placeholder="ca-app-pub-…/…" value="${esc(a.admobBanner)}"></div><div><label>Interstitial ad unit ID</label><input id="amI" placeholder="ca-app-pub-…/…" value="${esc(a.admobInter)}"></div></div>
+ <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="amT" ${a.admobTest?"checked":""} style="width:auto;min-height:0"> Test mode (turn off only for the Play Store release)</label>
+ <p class="note">Your AdMob <b>App ID</b> goes in <code>android/app/src/main/AndroidManifest.xml</code> (see README).</p></div>
+ <div class="card"><h3 style="margin-top:0">Frequency</h3><div class="row"><div><label>Feed: one ad every N stories</label><input id="aev" type="number" min="2" max="20" value="${a.every}"></div><div><label>Start the Day: one ad every N cards</label><input id="adv" type="number" min="2" max="10" value="${a.deckEvery}"></div></div>
+ <div class="row" style="margin-top:14px"><button class="btn-p" type="submit">Save ad settings</button></div></div></form>
+ <div class="sec-t"><h2>📈 Ad report</h2>${tot.v||tot.c?`<button class="btn-d" id="stReset">Reset stats</button>`:""}</div>
+ <div class="tblwrap"><table class="tbl"><thead><tr><th>Source</th><th>Feed (views/clicks)</th><th>Start the Day</th><th>End of article</th><th>Total views</th><th>Clicks</th><th>CTR</th></tr></thead><tbody>
+ ${Object.entries(r).sort((x,y)=>y[1].v-x[1].v).map(([src,x])=>{const c=pl=>{const s=x.pl[pl];return s?`${s.v} / ${s.c}`:"—"};return `<tr><td><b>${esc(srcName(src))}</b></td><td>${c("feed")}</td><td>${c("deck")}</td><td>${c("article")}</td><td>${x.v}</td><td>${x.c}</td><td>${ctr(x.c,x.v)}</td></tr>`}).join("")||`<tr><td colspan="7" class="note">No ad views yet. Browse the app and numbers appear here.</td></tr>`}</tbody></table></div>
+ <p class="note">A view is counted when at least half an ad is on screen. Reports are stored in this browser; for site-wide numbers use your AdSense / network dashboard.</p>
+ <div class="card"><h3 style="margin-top:0">Preview</h3><div id="adPrev" style="max-width:380px"></div></div>`;
+ let mode=a.mode;
+ $$("[data-am2]",p).forEach(b=>b.onclick=()=>{mode=b.dataset.am2;$$("[data-am2]",p).forEach(x=>x.classList.toggle("on",x===b));$$("[data-m]",p).forEach(d=>d.classList.toggle("hidden",d.dataset.m!==mode))});
+ $("#aon").onchange=e=>{a.enabled=e.target.checked;S.set("ads",a);logA("Ads "+(a.enabled?"enabled":"disabled"));toast(a.enabled?"Ads on":"Ads off");aAds(p)};
+ $("#adF").onsubmit=e=>{e.preventDefault();const cl=$("#ac").value.trim();if(mode==="adsense"&&cl&&!validClient(cl))return toast("Publisher ID should look like ca-pub-1234567890123456");
+  const fs=$("#af").value.trim(),as=$("#aa").value.trim();if((fs&&!/^\d+$/.test(fs))||(as&&!/^\d+$/.test(as)))return toast("Slot IDs are numbers only");
+  Object.assign(a,{mode,client:cl,feedSlot:fs,articleSlot:as,adtest:$("#atst").checked,netName:$("#an").value.trim(),netCode:$("#acode").value,netHeight:Math.min(800,Math.max(50,+$("#ah").value||250)),admobOn:$("#amOn").checked,admobBanner:$("#amB").value.trim(),admobInter:$("#amI").value.trim(),admobTest:$("#amT").checked,every:Math.min(20,Math.max(2,+$("#aev").value||5)),deckEvery:Math.min(10,Math.max(2,+$("#adv").value||3))});
+  S.set("ads",a);if(window.nativeAds)nativeAds.refresh();logA("Updated ad settings ("+mode+")");toast("Ad settings saved");aAds(p)};
+ $("#spNew").onclick=()=>sponsorForm(null,p);
+ const SP=id=>a.sponsors.find(s=>s.id===id);
+ $$("[data-spe]",p).forEach(b=>b.onclick=()=>sponsorForm(SP(b.dataset.spe),p));
+ $$("[data-spp]",p).forEach(b=>b.onclick=()=>{const s=SP(b.dataset.spp);s.active=!s.active;S.set("ads",a);logA((s.active?"Resumed":"Paused")+" sponsor "+s.name);aAds(p)});
+ $$("[data-spd]",p).forEach(b=>b.onclick=()=>{const s=SP(b.dataset.spd);confirmBox({title:`Delete ${s.name}?`,msg:"This sponsor will stop showing. Its past stats stay in the report.",ok:"Delete sponsor",onOk:()=>{a.sponsors=a.sponsors.filter(x=>x!==s);S.set("ads",a);logA("Deleted sponsor "+s.name);aAds(p)}})});
+ if($("#stReset"))$("#stReset").onclick=()=>confirmBox({title:"Reset ad stats?",msg:"All view and click counts go back to zero.",ok:"Reset",onOk:()=>{st.adStats={};S.set("adStats",{});seenAds.clear();logA("Reset ad stats");aAds(p)}});
+ const pv=$("#adPrev"),o1=adSlot("feed",0),o2=adSlot("feed",1);pv.innerHTML=(o1?wrapAd(o1,"pv1"):"")+(o2?wrapAd(o2,"pv2"):"")||`<p class="note">Ads are off or nothing is set up yet.</p>`;
+ $$("[data-adk]",pv).forEach(x=>{x.dataset.obs="1"});activateAds(pv)}
+function sponsorForm(s,p){const isNew=!s,v=k=>esc(s?(s[k]||""):"");
+ openModal(`<h2>${isNew?"➕ Add sponsor":"✏️ Edit sponsor"}</h2><form id="spF" novalidate>
+ <label>Sponsor name</label><input id="spN" value="${v("name")}" placeholder="e.g. Makwanpur Dairy"><label>Ad text (one line)</label><input id="spT" maxlength="120" value="${v("text")}" placeholder="Fresh milk delivered daily in Hetauda">
+ <label>Link (where “Learn more” goes)</label><input id="spU" type="url" value="${v("url")}" placeholder="https://"><label>Image URL (optional, 1200×628 works best)</label><input id="spI" type="url" value="${v("img")}" placeholder="https://">
+ <div class="row"><div><label>Start date (optional)</label><input id="spS" type="date" value="${v("start")}"></div><div><label>End date (optional)</label><input id="spE" type="date" value="${v("end")}"></div></div>
+ <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="spA" ${!s||s.active?"checked":""} style="width:auto;min-height:0"> Active</label>
+ <div class="err" id="spErr"></div><button class="btn-p w100" type="submit">${isNew?"Add sponsor":"Save sponsor"}</button></form>`);
+ $("#spF").onsubmit=e=>{e.preventDefault();const err=t=>$("#spErr").textContent=t,d={name:$("#spN").value.trim(),text:$("#spT").value.trim(),url:$("#spU").value.trim(),img:$("#spI").value.trim(),start:$("#spS").value,end:$("#spE").value,active:$("#spA").checked};
+  if(d.name.length<2)return err("Enter the sponsor name.");if(!d.text)return err("Enter the ad text.");if(d.url&&!/^https?:\/\//i.test(d.url))return err("Link must start with https://");if(d.img&&!/^https:\/\//i.test(d.img))return err("Image URL must start with https://");if(d.start&&d.end&&d.end<d.start)return err("End date is before start date.");
+  if(isNew){st.ads.sponsors.push(Object.assign({id:uid()},d));logA("Added sponsor "+d.name)}else{Object.assign(s,d);logA("Edited sponsor "+d.name)}S.set("ads",st.ads);closeModal();toast(isNew?"Sponsor added":"Sponsor saved");aAds(p)}}
+function aMedia(p){const all=everyStory(),ver=all.filter(s=>s.verifiedSourcePhotoUrl),rows=Object.entries(st.cache);
+ p.innerHTML=`<h1>🖼️ Server Media Store & Cache</h1><div class="kpis"><div class="kpi"><small>Stories with verified photo</small><b>${ver.length}/${all.length}</b></div><div class="kpi"><small>Cached mirrors</small><b>${rows.length}</b></div></div>
+ <div class="card"><p class="note">Photo rule: only an image from the story's own article is shown — never stock or another outlet's photo.</p><label>Photo extractor endpoint (returns {"image":"https://…"} from the article's og:image)</label><div class="row"><input id="exEp" placeholder="https://your-server.com/api/og-image?url=" value="${esc(S.get("extractor",""))}"><button class="btn-b" id="exSave" style="flex:0">Save & run</button></div>
+ <div class="row" style="margin-top:12px"><button id="mir">Mirror verified photos</button><button class="btn-d" id="pall">Purge entire cache</button></div></div>
+ <div class="tblwrap"><table class="tbl"><thead><tr><th>Cache path</th><th>Source image</th><th></th></tr></thead><tbody>${rows.map(([k,v])=>`<tr><td><code>/server-media-cache/${esc(k)}.jpg</code></td><td class="note" style="word-break:break-all">${esc(v.src)}</td><td class="act"><button class="btn-d" data-pg="${esc(k)}">Purge</button></td></tr>`).join("")||`<tr><td colspan="3" class="note">Cache is empty.</td></tr>`}</tbody></table></div>`;
+ $("#mir").onclick=()=>{ver.forEach(s=>{st.cache[slug(s)]={src:s.verifiedSourcePhotoUrl,from:s.url,at:Date.now()}});S.set("cache",st.cache);toast(`Mirrored ${ver.length}`);aMedia(p)};
+ $("#pall").onclick=()=>confirmBox({title:"Purge media cache?",msg:"All cached mirrors will be removed.",ok:"Purge",onOk:()=>{st.cache={};S.set("cache",{});everyStory().forEach(s=>{if(!s.custom)s.verifiedSourcePhotoUrl=null});logA("Purged media cache");aMedia(p)}});
+ $("#exSave").onclick=()=>{const v=$("#exEp").value.trim();if(v&&!/^https?:\/\//i.test(v)&&!v.startsWith("/"))return toast("Use an http(s) URL or /path");S.set("extractor",v);toast("Extractor saved — running…");extractPhotos(everyStory()).then(n=>{toast(`Extracted ${n} photo(s)`);aMedia(p)})};
+ $$("[data-pg]",p).forEach(b=>b.onclick=()=>{delete st.cache[b.dataset.pg];S.set("cache",st.cache);aMedia(p)})}
+function aAlerts(p){const br=everyStory().filter(s=>s.breaking);p.innerHTML=`<h1>🔴 Breaking News Alerts</h1><div class="card"><label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><span class="switch"><input type="checkbox" id="alOn" ${st.alertsOn?"checked":""}><i></i></span> Show alert banner when a breaking story arrives</label><div class="row" style="margin-top:12px"><button class="btn-p" id="alNew">+ Publish breaking story</button></div></div>
+ <div class="list">${br.map(s=>`<div class="li"><span class="ic">🔴</span><span class="tx">${esc(s.en||s.ne)}<small>${esc(s.source)} · ${ago(s.ts)}</small></span><button data-un="${s.id}">Unmark</button></div>`).join("")||`<div class="li note">No breaking stories right now.</div>`}</div>`;
+ $("#alOn").onchange=e=>{st.alertsOn=e.target.checked;S.set("alertsOn",st.alertsOn)};$("#alNew").onclick=()=>{st.admTab="publish";renderAdmin();setTimeout(()=>{const b=$("#pb");if(b)b.checked=true},0)};
+ $$("[data-un]",p).forEach(b=>b.onclick=()=>{const s=everyStory().find(x=>String(x.id)===b.dataset.un);st.brkOverride[s.id]=false;s.breaking=false;S.set("brkOverride",st.brkOverride);logA("Unmarked breaking: "+(s.en||s.ne));aAlerts(p)})}
+async function aSources(p){const nu=newsJsonUrl(),srv=nu;
+ p.innerHTML=`<h1>📡 News sources</h1><div class="card"><p class="note">Stories are fetched automatically from these trusted outlets by your Headlines server (<code>headlines-server.js</code>), which checks every few minutes. Each story keeps the outlet's own headline, a short summary, a link back and that article's own photo.</p>
+ ${srv?`<p>News feed: <code>${esc(srv)}</code> · ${usingLive()?`<b>${st.live.length}</b> live stories loaded`:"no live stories loaded yet"}</p><button class="btn-p" id="srcNow">⟳ Fetch now</button>`:`<div class="warn">⚠️ No news feed connected. Set the News feed URL in Settings → Sharing. Until then the app shows sample stories.</div>`}</div><div id="srcList"><p class="note">Loading…</p></div>
+ <p class="note">To add or remove an outlet, edit <code>feeds.json</code> in the GitHub project (or next to the server).</p>`;
+ if($("#srcNow"))$("#srcNow").onclick=async()=>{await fetchNews(true);aSources(p)};
+ const box=$("#srcList");if(!srv){box.innerHTML="";return}
+ try{const su=/news\.json/.test(nu)?nu.replace(/news\.json.*/,"sources.json"):newsServer()+"/api/sources";const r=await fetch(su+"?t="+Date.now(),{cache:"no-store"});const list=await r.json();const cnt=id=>st.live.filter(s=>s.sourceId===id).length;
+  box.innerHTML=`<div class="tblwrap"><table class="tbl"><thead><tr><th>Source</th><th>Language</th><th>Region</th><th>Status</th><th>Stories</th></tr></thead><tbody>${list.map(f=>`<tr><td><b>${esc(f.name)}</b></td><td>${f.lang==="ne"?"नेपाली":"English"}</td><td>${esc(f.region)}</td>
+  <td>${!f.on?`<span class="badge">Off</span>`:!f.status?`<span class="badge">Waiting</span>`:f.status.ok?`<span class="badge g">OK</span> <span class="note">${ago(f.status.at)}</span>`:`<span class="badge r">Error</span> <span class="note">${esc(f.status.error)}</span>`}</td><td>${cnt(f.id)}</td></tr>`).join("")}</tbody></table></div>`}
+ catch(e){box.innerHTML=`<div class="warn">Couldn't reach the server at ${esc(srv)}.</div>`}}
+function aSettings(p){p.innerHTML=`<h1>⚙️ Settings</h1>
+ <form class="card" id="pcF"><h3 style="margin-top:0">🔐 Super User passcode</h3><div class="row"><div><label>Current passcode</label><input id="op" type="password" autocomplete="off"></div><div><label>New passcode (min 6)</label><input id="np" type="password" autocomplete="off"></div></div><button class="btn-p" type="submit" style="margin-top:12px">Change passcode</button></form>
+ <div class="card"><h3 style="margin-top:0">🔄 Auto-sync</h3><div class="row"><div><label>Interval</label><select id="si"><option value="30">30 seconds</option><option value="60">1 minute</option><option value="300">5 minutes</option><option value="900">15 minutes</option></select></div><div><label>Status</label><select id="so"><option value="1">ON</option><option value="0">OFF</option></select></div></div></div>
+ <form class="card" id="shF"><h3 style="margin-top:0">↗ Sharing & link previews</h3>
+ <p class="note">${appBase()?`Current app address: <code>${esc(appBase())}</code>`:`⚠️ The app is opened from a file, so shared links won't work until it's hosted online.`}</p>
+ <label>Public app URL (where index.html is hosted)</label><input id="puUrl" type="url" placeholder="https://yourdomain.com/" value="${esc(S.get("publicUrl",""))}">
+ <label>News feed URL (GitHub Pages — https://USERNAME.github.io/headlines/news.json)</label><input id="nuUrl" type="url" placeholder="https://username.github.io/headlines/news.json" value="${esc(S.get("newsUrl",DEFAULT_NEWS_URL))}">
+ <label>Headlines server URL (headlines-server.js — live news, photos and share thumbnails)</label><input id="ssUrl" type="url" placeholder="https://share.yourdomain.com" value="${esc(S.get("shareServer",""))}">
+ <div class="row" style="margin-top:12px"><button type="button" id="shTest">Preview a share</button><button class="btn-p" type="submit">Save sharing settings</button></div></form>
+ <div class="card"><h3 style="margin-top:0">📍 Default location for Local tab</h3><div class="row"><div><label>Country</label><input id="dc" value="${esc(st.loc.country)}"></div><div><label>District</label><input id="dd" value="${esc(st.loc.district)}"></div><div><label>City</label><input id="dci" value="${esc(st.loc.city)}"></div></div><button id="dSave" style="margin-top:12px">Save default location</button></div>
+ <div class="card" style="border:1.5px solid color-mix(in srgb,var(--acc) 40%,var(--line))"><h3 style="margin-top:0;color:var(--acc)">⚠️ Danger zone</h3><p class="note">Resets everything in this browser: users, stories, comments, ads, reminders and settings.</p><button class="btn-d" id="resetAll">Reset all app data</button></div>`;
+ $("#si").value=String(st.sync.int);$("#so").value=st.sync.on?"1":"0";
+ $("#si").onchange=e=>{st.sync.int=+e.target.value;S.set("sync",st.sync);nextAt=Date.now()+st.sync.int*1000;toast("Saved")};$("#so").onchange=e=>{st.sync.on=e.target.value==="1";S.set("sync",st.sync);toast("Saved")};
+ $("#pcF").onsubmit=e=>{e.preventDefault();if($("#op").value!==S.get("passcode","admin2083"))return toast("Current passcode is wrong");if($("#np").value.length<6)return toast("New passcode must be 6+ characters");S.set("passcode",$("#np").value);logA("Changed admin passcode");toast("Passcode changed");aSettings(p)};
+ $("#shF").onsubmit=e=>{e.preventDefault();const a=$("#puUrl").value.trim(),b=$("#ssUrl").value.trim();if(a&&!/^https?:\/\//i.test(a))return toast("App URL must start with https://");if(b&&!/^https?:\/\//i.test(b))return toast("Share server URL must start with https://");
+  const nu=$("#nuUrl").value.trim();if(nu&&!/^https:\/\/.+\.json$/i.test(nu))return toast("News feed URL must be https://…/news.json");S.set("newsUrl",nu);S.set("publicUrl",a);S.set("shareServer",b);fetchNews(true);logA("Updated sharing settings");toast("Sharing settings saved");aSettings(p)};
+ $("#shTest").onclick=()=>{const s=allStories()[0];if(!s)return;const link=storyLink(s);openModal(`<h2>Share preview</h2>${sharePreview(s)}<label>Link</label><input readonly value="${esc(link||"— not available —")}">`)};
+ $("#dSave").onclick=()=>{const d={country:$("#dc").value.trim()||"Nepal",district:$("#dd").value.trim()||"Makwanpur",city:$("#dci").value.trim()||"Hetauda"};S.set("locDef",d);Object.assign(st.loc,d);toast("Default location saved")};
+ $("#resetAll").onclick=()=>confirmBox({title:"Reset all app data?",msg:"Everything stored by Headlines in this browser will be erased. This can't be undone.",typed:"RESET",ok:"Erase everything",onOk:()=>{try{Object.keys(localStorage).filter(k=>k.startsWith("hl_")).forEach(k=>localStorage.removeItem(k))}catch(e){}Object.keys(MEM).forEach(k=>delete MEM[k]);location.hash="";location.reload()}})}
+function aLog(p){p.innerHTML=`<h1>🧾 Activity log</h1><div class="list">${st.log.map(l=>`<div class="li"><span class="ic">•</span><span class="tx">${esc(l.msg)}<small>${esc(l.by)} · ${ago(l.ts)}</small></span></div>`).join("")||`<div class="li note">No activity yet.</div>`}</div>${st.log.length?`<button id="clrLog">Clear log</button>`:""}`;
+ if($("#clrLog"))$("#clrLog").onclick=()=>{st.log=[];S.set("log",[]);aLog(p)}}
+
+
+function isNative(){const C=window.Capacitor;return!!(C&&C.isNativePlatform&&C.isNativePlatform())}
+/* ================= Android (Capacitor) bridge — does nothing in a normal browser ================= */
+(function(){const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;const P=C.Plugins||{};
+ document.documentElement.classList.add("native");
+ try{P.StatusBar&&P.StatusBar.setBackgroundColor({color:"#c8102e"})}catch(e){}
+ try{P.SplashScreen&&P.SplashScreen.hide()}catch(e){}
+ /* hardware back button: close the top layer, else go Home, else exit */
+ if(P.App)P.App.addListener("backButton",()=>{
+  if($("#modal").classList.contains("show"))return closeModal();
+  if($("#reader").classList.contains("show"))return closeReader();
+  if($("#deck").classList.contains("show"))return endDay();
+  if($("#adm").classList.contains("show"))return closeAdmin();
+  if(st.view!=="home")return go("home");
+  P.App.exitApp()});
+ /* links that open the app (https://yourdomain/?story=ID) */
+ if(P.App)P.App.addListener("appUrlOpen",ev=>{try{const id=new URL(ev.url).searchParams.get("story");if(id&&findStory(id))openStory(id)}catch(e){}});
+ /* native share sheet instead of the web share buttons */
+ /* AdMob (Google test IDs are used when no unit ID is set or test mode is on) */
+ const TEST_B="ca-app-pub-3940256099942544/6300978111",TEST_I="ca-app-pub-3940256099942544/1033173712";
+ window.nativeAds={ready:false,async init(){if(!P.AdMob)return;try{await P.AdMob.initialize({initializeForTesting:!!st.ads.admobTest});this.ready=true;this.refresh()}catch(e){}},
+  async refresh(){if(!this.ready)return;const a=st.ads,on=a.enabled&&a.admobOn;try{await P.AdMob.removeBanner()}catch(e){}document.documentElement.classList.toggle("hasbanner",on);if(!on)return;
+   try{await P.AdMob.showBanner({adId:(!a.admobTest&&a.admobBanner)||TEST_B,adSize:"ADAPTIVE_BANNER",position:"BOTTOM_CENTER",margin:64,isTesting:!!a.admobTest})}catch(e){document.documentElement.classList.remove("hasbanner")}},
+  async interstitial(){const a=st.ads;if(!this.ready||!a.enabled||!a.admobOn)return false;try{await P.AdMob.prepareInterstitial({adId:(!a.admobTest&&a.admobInter)||TEST_I,isTesting:!!a.admobTest});await P.AdMob.showInterstitial();return true}catch(e){return false}}};
+ nativeAds.init();
+ if(P.Share)navigator.share=o=>P.Share.share({title:o.title,text:o.text,url:o.url,dialogTitle:"Share story"});
+ /* external links open in the system browser */
+ document.addEventListener("click",e=>{const a=e.target.closest('a[target="_blank"]');if(a&&/^https?:/.test(a.href)){e.preventDefault();window.open(a.href,"_system")}},true);
+})();
+/* ================= Boot ================= */
+function sid0(){try{return new URL(location.href).searchParams.get("story")}catch(e){return null}}
+(function boot(){const lv=S.get("lastView","home");st.view=["home","local","patro","saved","me"].includes(lv)?lv:"home";
+ const u=me();if(st.session&&(!u||u.banned)){st.session=null;S.set("session",null)}
+ renderAll();setInterval(tick,1000);if(!sid0())fetchNews(false);
+ let sid=null;try{sid=new URL(location.href).searchParams.get("story")}catch(e){}const hm2=location.hash.match(/^#story-(\d+)$/);if(!sid&&hm2)sid=hm2[1];
+ const openOr=ok=>{if(ok)openStory(sid);else{if(sid)toast(L("That story is no longer available","त्यो समाचार अब उपलब्ध छैन"));if(!S.get("onboarded",false))onboarding(0)}};
+ if(sid&&!findStory(sid))fetchNews(false).then(()=>openOr(!!findStory(sid)));else openOr(!!(sid&&findStory(sid)))})();
+</script>
+</body>
+</html>
