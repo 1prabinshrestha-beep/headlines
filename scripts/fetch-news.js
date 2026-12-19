@@ -39,9 +39,13 @@ function parseFeed(xml) {
   }).filter(i => i.title && /^https?:\/\//.test(i.link));
 }
 const CAT_RULES = [
-  ["Sports", /sport|cricket|football|futsal|olympic|खेल|क्रिकेट|फुटबल/i], ["Economy", /econom|business|money|market|bank|share|remittance|budget|tax|अर्थ|बजार|बैंक|सेयर|व्यापार/i],
-  ["Tech", /tech|digital|internet|mobile|startup|AI\b|cyber|प्रविधि/i], ["Health", /health|hospital|disease|medic|dengue|स्वास्थ्य|अस्पताल/i],
-  ["Education", /educat|school|university|exam|SEE\b|student|शिक्षा|विद्यालय|परीक्षा/i], ["Culture", /culture|festival|art|entertain|film|music|book|चाड|संस्कृति|मनोरञ्जन|कला/i],
+  ["Sports", /sport|cricket|football|futsal|olympic|volleyball|athlet|खेल|क्रिकेट|फुटबल|भलिबल/i],
+  ["Economy", /econom|business|money|market|bank|share|nepse|remittance|budget|tax|inflation|trade|अर्थ|बजार|बैंक|सेयर|नेप्से|व्यापार|बजेट|कर\b|मूल्य/i],
+  ["Tech", /\btech|digital|internet|mobile|startup|\bAI\b|cyber|software|प्रविधि|इन्टरनेट/i],
+  ["Health", /health|hospital|disease|medic|dengue|vaccine|doctor|स्वास्थ्य|अस्पताल|रोग|डेंगु|खोप/i],
+  ["Education", /educat|school|university|exam|\bSEE\b|student|teacher|campus|शिक्षा|विद्यालय|परीक्षा|विश्वविद्यालय|विद्यार्थी|शिक्षक/i],
+  ["Culture", /culture|festival|\bart\b|arts|entertain|film|movie|music|book|lifestyle|चाड|संस्कृति|मनोरञ्जन|कला|फिल्म|संगीत|जीवनशैली/i],
+  ["Politics", /politic|parliament|minister|election|party|congress|\bUML\b|maoist|\bRSP\b|cabinet|government|\bPM\b|chief minister|राजनीति|संसद|मन्त्री|निर्वाचन|चुनाव|पार्टी|कांग्रेस|एमाले|माओवादी|रास्वपा|सरकार|प्रधानमन्त्री|मुख्यमन्त्री|सभापति|अधिवेशन/i],
   ["World", /world|international|global|विश्व|अन्तर्राष्ट्रिय/i]];
 // Places: city names are checked first (most specific), then district names, then province names.
 const DISTRICTS = require("./places.js");
@@ -51,7 +55,7 @@ DISTRICTS.forEach(([d, dn, prov, cities]) => { cities.forEach(c => { const [en, 
 const PROV_RX = [["Koshi", /\bkoshi\b|कोशी/i], ["Madhesh", /\bmadhesh\b|मधेश/i], ["Bagmati", /\bbagmati\b|बागमती/i], ["Gandaki", /\bgandaki\b|गण्डकी/i], ["Lumbini", /lumbini province|लुम्बिनी प्रदेश/i], ["Karnali", /\bkarnali\b|कर्णाली/i], ["Sudurpashchim", /sudurpa(?:s|sh)chim|सुदूरपश्चिम/i]];
 function classify(f, t) {
   const s = t.title + " " + t.cats + " " + t.desc, world = f.region === "World";
-  let cat = f.cat || (CAT_RULES.find(([, re]) => re.test(t.cats + " " + t.title)) || [])[0] || "Nepal";
+  let cat = f.cat || (CAT_RULES.find(([, re]) => re.test(t.cats)) || CAT_RULES.find(([, re]) => re.test(t.title)) || CAT_RULES.find(([, re]) => re.test(t.desc)) || [])[0] || "Nepal";
   let city = "", district = "", province = "";
   if (!world) {
     const c = CITY_RX.find(x => x[3].test(s) || x[4].test(s)); if (c) { city = c[0]; district = c[1]; province = c[2]; }
@@ -61,6 +65,7 @@ function classify(f, t) {
   }
   return { cat, city: city || (world ? "World" : ""), district: district || (world ? "World" : ""), province, country: world ? "World" : "Nepal" };
 }
+const titleKey = s => String(s || "").toLowerCase().replace(/[^a-z0-9\u0900-\u097f]/g, "").slice(0, 60);
 const idOf = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return "n" + (h >>> 0).toString(36); };
 async function get(url, ms) { const r = await fetch(url, { headers: { "User-Agent": "HeadlinesBot/1.0 (+news aggregator)" }, redirect: "follow", signal: AbortSignal.timeout(ms || 12000) }); if (!r.ok) throw new Error("HTTP " + r.status); return { text: (await r.text()).slice(0, 2000000), url: r.url }; }
 async function pullFeed(f) {
@@ -68,6 +73,7 @@ async function pullFeed(f) {
     const { text } = await get(f.url); const items = parseFeed(text).slice(0, 30); let added = 0;
     for (const t of items) {
       const id = idOf(t.link); if (news.has(id)) continue;
+      const tk = titleKey(t.title); if ([...news.values()].some(x => titleKey(x.en || x.ne) === tk)) continue;
       const ts = Date.parse(t.date) || Date.now(); if (Date.now() - ts > 3 * 864e5) continue;
       let photo = /^https:\/\//i.test(t.img) ? t.img : null;
       if (!photo) { try { const pg = await get(t.link, 8000); photo = pickOgImage(pg.text.slice(0, 300000), pg.url); } catch (e) {} }

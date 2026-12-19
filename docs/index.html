@@ -54,7 +54,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .syncline{max-width:1100px;margin:auto;padding:0 16px 8px;font-size:.78rem;color:var(--mute);display:flex;align-items:center;gap:8px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.8s infinite}.dot.off{background:#999;animation:none}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,157,85,.5)}70%{box-shadow:0 0 0 7px rgba(31,157,85,0)}100%{box-shadow:0 0 0 0 rgba(31,157,85,0)}}
-.syncline button{min-height:0;padding:2px 8px;font-size:.78rem;border-radius:999px}
+.syncline button{min-height:32px;min-width:44px;padding:2px 10px;font-size:.85rem;border-radius:999px}
 /* bottom nav */
 nav.bn{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
 nav.bn .in{display:flex;max-width:560px;width:100%}
@@ -91,7 +91,7 @@ main{max-width:1100px;margin:auto;padding:6px 16px 30px}
 .pin .meta{font-size:.76rem;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:6px}
 .tag{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--c)}
 .brk{background:var(--acc);color:#fff;font-size:.63rem;font-weight:700;border-radius:6px;padding:2px 6px;margin-left:5px;vertical-align:1px}
-.save{border:0;background:var(--chip);border-radius:999px;padding:4px 10px;min-height:30px;font-size:.78rem}
+.save{border:0;background:var(--chip);border-radius:999px;padding:6px 12px;min-height:38px;min-width:44px;font-size:.8rem}
 .save.on{background:var(--acc2);color:#fff}
 .photo{width:100%;border-radius:12px;display:block;margin-bottom:6px;aspect-ratio:16/10;object-fit:cover}
 .nophoto{font-size:.72rem;color:var(--mute);border:1px dashed var(--line);border-radius:10px;padding:6px;text-align:center;margin-bottom:6px}
@@ -119,7 +119,7 @@ main{max-width:1100px;margin:auto;padding:6px 16px 30px}
 .switch i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .switch input:checked+i{background:var(--ok)}.switch input:checked+i::after{transform:translateX(18px)}
 .seg{display:flex;background:var(--chip);border-radius:12px;padding:3px;gap:3px}
-.seg button{flex:1;border:0;background:none;border-radius:9px;min-height:36px;padding:6px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;min-height:38px;padding:6px}
 .seg button.on{background:var(--card);box-shadow:var(--shadow);font-weight:700}
 /* profile */
 .prof{display:flex;align-items:center;gap:14px}
@@ -306,7 +306,7 @@ const DEF_ADS={mode:"direct",sponsor:"Hetauda Organic Tea — fresh from Makwanp
 const st={lang:S.get("lang","en"),theme:S.get("theme","light"),fs:S.get("fs",15),view:"home",cat:"All",
  users:S.get("users",[]),session:S.get("session",null),saved:S.get("saved",[]),interests:S.get("interests",["Nepal","Economy","Local"]),
  custom:S.get("custom",[]),hidden:S.get("hidden",[]),brkOverride:S.get("brkOverride",{}),reminders:S.get("reminders",{}),cache:S.get("cache",{}),
- ads:Object.assign({},DEF_ADS,S.get("ads",{})),sync:S.get("sync",{on:true,int:60}),alertsOn:S.get("alertsOn",true),eng:S.get("eng",{}),
+ ads:Object.assign({},DEF_ADS,S.get("ads",{})),sync:S.get("sync",{on:true,int:300}),alertsOn:S.get("alertsOn",true),eng:S.get("eng",{}),
  loc:Object.assign({mode:"district",country:"Nepal",province:"Bagmati",district:"Makwanpur",city:"Hetauda"},S.get("locDef",{})),cal:null,admTab:"dash",log:S.get("log",[])};
 const L=(en,ne)=>st.lang==="ne"?ne:en;
 const me=()=>st.users.find(u=>u.id===st.session)||null;
@@ -324,10 +324,10 @@ const can=tab=>{const u=me();return!!(u&&roleOf(u).tabs.includes(tab))};
 function logA(msg){st.log.unshift({msg,ts:Date.now(),by:(me()||{}).name||"system"});st.log=st.log.slice(0,80);S.set("log",st.log)}
 
 /* ================= Content ================= */
-const CATS={Nepal:["#c8102e","नेपाल"],Economy:["#0f8a5f","अर्थ"],Sports:["#e8590c","खेलकुद"],World:["#1c64d1","विश्व"],Tech:["#7b4bd6","प्रविधि"],Health:["#d6336c","स्वास्थ्य"],Culture:["#b8860b","संस्कृति"],Education:["#0b8ea3","शिक्षा"],Local:["#5c7c2e","स्थानीय"]};
+const CATS={Nepal:["#c8102e","नेपाल"],Politics:["#8b1e3f","राजनीति"],Economy:["#0f8a5f","अर्थ"],Sports:["#e8590c","खेलकुद"],World:["#1c64d1","विश्व"],Tech:["#7b4bd6","प्रविधि"],Health:["#d6336c","स्वास्थ्य"],Culture:["#b8860b","संस्कृति"],Education:["#0b8ea3","शिक्षा"],Local:["#5c7c2e","स्थानीय"]};
 const catName=c=>st.lang==="ne"?(CATS[c]||[,c])[1]:c;
 const catCol=c=>(CATS[c]||["#888"])[0];
-const LAYOUT={Nepal:"pinboard",Economy:"ticker",Sports:"ticker",World:"editorial",Tech:"ticker",Health:"pinboard",Culture:"editorial",Education:"pinboard",Local:"pinboard"};
+const LAYOUT={Nepal:"pinboard",Politics:"pinboard",Economy:"ticker",Sports:"ticker",World:"editorial",Tech:"ticker",Health:"pinboard",Culture:"editorial",Education:"pinboard",Local:"pinboard"};
 const LAYOUT_NAME={pinboard:["Pinboard Cards","पिनबोर्ड कार्ड"],ticker:["Dense Ticker Grid","घना टिकर ग्रिड"],editorial:["Editorial Stream","सम्पादकीय धारा"]};
 const mk=(id,cat,en,ne,src,url,city,district,sum,sumNe,tk,tkNe,brk)=>({id,cat,en,ne,source:src,url,city,district,country:"Nepal",summary:sum,summaryNe:sumNe,takeaways:tk,takeawaysNe:tkNe,breaking:!!brk,verifiedSourcePhotoUrl:null,ts:Date.now()-id*600000,seed:true});
 const SEED=[
@@ -357,8 +357,8 @@ async function fetchNews(manual){const url=newsJsonUrl();if(!url)return false;
   const fresh=st.live.filter(s=>!before.has(s.id)).length;if(!$("#adm").classList.contains("show"))renderMain();
   if(manual)toast(fresh?L(`${fresh} new stories`,`${dev(fresh)} नयाँ समाचार`):L("You're up to date","सबै समाचार अपडेट छन्"));return true}
  catch(e){if(manual)toast(L("Couldn't reach the news server","समाचार सर्भरमा जोडिन सकिएन"));return false}}
-const usingLive=()=>st.live.length>0;
-function everyStory(){return [...st.custom,...(usingLive()?st.live:SEED)].map(s=>{if(s.id in st.brkOverride)s.breaking=st.brkOverride[s.id];return s})}
+const usingLive=()=>st.live.length>0;const feedConfigured=()=>!!newsJsonUrl();
+function everyStory(){return [...st.custom,...(usingLive()?st.live:(feedConfigured()?[]:SEED))].map(s=>{if(s.id in st.brkOverride)s.breaking=st.brkOverride[s.id];return s})}
 function allStories(){const nl=st.newsLang;const l=everyStory().filter(s=>!st.hidden.includes(s.id)&&(s.custom||nl==="both"||(nl==="en"?!!s.en:!!s.ne))).sort((a,b)=>b.ts-a.ts);applyCachedPhotos(l);return l}
 const H=s=>(st.lang==="ne"&&s.ne)?s.ne:(s.en||s.ne);
 const SUM=s=>(st.lang==="ne"&&s.summaryNe)?s.summaryNe:(s.summary||"");
@@ -433,7 +433,7 @@ function renderNav(){const sub={interests:"me",widgets:"me",recap:"home",patro:"
  $("#bnav").innerHTML=NAV.map(([k,i,en,ne])=>k==="sod"?`<button class="sodn" id="navSod" aria-label="${L("Start the Day","दिन सुरु गर्नुहोस्")}"><span>${i}</span>${L(en,ne)}</button>`
   :`<button data-go="${k}" class="${sub===k?"on":""}" aria-current="${sub===k?"page":"false"}"><span>${i}</span>${L(en,ne)}</button>`).join("");
  $$("#bnav [data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));$("#navSod").onclick=startDay}
-function go(v){st.view=v;S.set("lastView",v);renderNav();renderMain();window.scrollTo(0,0)}
+function go(v){st.view=v;st._lim=30;S.set("lastView",v);renderNav();renderMain();window.scrollTo(0,0)}
 function renderAll(){applyTheme();renderHeader();renderNav();tick();renderMain();if($("#adm").classList.contains("show"))renderAdmin()}
 function renderMain(){const m=$("#main");({privacy:vPrivacy,notifs:vNotifs,home:vHome,local:vLocal,patro:vPatro,saved:vSaved,me:vMe,interests:vInterests,widgets:vWidgets,recap:vRecap}[st.view]||vHome)(m);activateAds(m)}
 function back(to,title){return `<div class="sec-t"><button class="btn-g" data-go2="${to}">← ${L("Back","फर्कनुहोस्")}</button><h2 style="flex:1;text-align:center">${title}</h2><span style="width:70px"></span></div>`}
@@ -441,7 +441,7 @@ function wireBack(m){$$("[data-go2]",m).forEach(b=>b.onclick=()=>go(b.dataset.go
 
 /* ================= Cards ================= */
 function engCounts(id){const e=st.eng[id]||{};return `👍 ${num(e.likes||0)} · 💬 ${num((e.comments||[]).length)}`}
-function photoHtml(s){return s.verifiedSourcePhotoUrl?`<img class="photo" src="${esc(s.verifiedSourcePhotoUrl)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=&quot;nophoto&quot;>${esc(L("Photo unavailable","फोटो उपलब्ध छैन"))}</div>'">`:""}
+function photoHtml(s){return s.verifiedSourcePhotoUrl?`<img class="photo" src="${esc(s.verifiedSourcePhotoUrl)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}
 function pinHtml(s,compact){const on=st.saved.includes(s.id);
  return `<article class="pin" style="--c:${catCol(s.cat)}" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(H(s))}"><div class="meta"><span class="tag">${esc(catName(s.cat))}${s.breaking?`<span class="brk">${L("BREAKING","ताजा")}</span>`:""}</span><button class="save ${on?"on":""}" data-save="${s.id}" aria-pressed="${on}" aria-label="${L("Save story","सेभ गर्नुहोस्")}">${on?"📌 "+L("Saved","सेभ"):"📌"}</button></div>${compact?"":photoHtml(s)}<h3>${esc(H(s))}</h3><div class="meta"><span>${esc(s.source)} · ${ago(s.ts)}</span><span>${engCounts(s.id)}</span></div></article>`}
 /* ================= Ads engine =================
@@ -486,9 +486,9 @@ function activateAds(root){root=root||document;
  const ins=$$("ins.adsbygoogle",root).filter(x=>!x.dataset.pushed);if(ins.length){ensureAdsense();ins.forEach(x=>{x.dataset.pushed="1";try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}})}}
 document.addEventListener("click",e=>{const a=e.target.closest("a");const box=e.target.closest("[data-adk]");if(a&&box)bump(box.dataset.adk,"c")},true);
 window.addEventListener("blur",()=>{setTimeout(()=>{const f=document.activeElement;if(f&&f.tagName==="IFRAME"){const box=f.closest("[data-adk]");if(box)bump(box.dataset.adk,"c")}},0)});
-function boardHtml(list,layout,noAds){if(!list.length)return"";let h="",i=0;const ev=Math.max(2,+st.ads.every||5);
- let n=0;list.forEach(s=>{h+=pinHtml(s,layout==="ticker");i++;if(!noAds&&i%ev===0&&i<list.length){const o=adSlot("feed",n);if(o)h+=wrapAd(o,"f"+n);n++}});return `<div class="board ${layout}">${h}</div>`}
-function wireBoard(root){$$(".pin",root).forEach(p=>{p.onclick=e=>{const sv=e.target.closest("[data-save]");if(sv){e.stopPropagation();toggleSave(+sv.dataset.save||sv.dataset.save);return}openStory(p.dataset.id)};p.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openStory(p.dataset.id)}}})}
+function boardHtml(list,layout,noAds){if(!list.length)return"";const total=list.length,lim=st._lim||30;list=list.slice(0,lim);let h="",i=0;const ev=Math.max(2,+st.ads.every||5);
+ let n=0;list.forEach(s=>{h+=pinHtml(s,layout==="ticker");i++;if(!noAds&&i%ev===0&&i<list.length){const o=adSlot("feed",n);if(o)h+=wrapAd(o,"f"+n);n++}});return `<div class="board ${layout}">${h}</div>`+(total>lim?`<p style="text-align:center"><button class="btn-b" data-more>${L(`Show more (${total-lim} left)`,`थप हेर्नुहोस् (${dev(total-lim)} बाँकी)`)}</button></p>`:"")}
+function wireBoard(root){$$("[data-more]",root).forEach(b=>b.onclick=()=>{const y=scrollY;st._lim=(st._lim||30)+30;renderMain();scrollTo(0,y)});$$(".pin",root).forEach(p=>{p.onclick=e=>{const sv=e.target.closest("[data-save]");if(sv){e.stopPropagation();toggleSave(+sv.dataset.save||sv.dataset.save);return}openStory(p.dataset.id)};p.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openStory(p.dataset.id)}}})}
 function findStory(id){return everyStory().find(x=>String(x.id)===String(id))}
 function toggleSave(id){const s=findStory(id);if(!s)return;const k=s.id,was=st.saved.includes(k);st.saved=was?st.saved.filter(x=>x!==k):[...st.saved,k];S.set("saved",st.saved);toast(was?L("Removed from Saved","सेभबाट हटाइयो"):L("Saved for later","पछि पढ्न सेभ गरियो"));
  if($("#deck").classList.contains("show"))drawDeck();else renderMain()}
@@ -501,13 +501,13 @@ function vHome(m){const all=allStories(),cats=["All",...Object.keys(CATS)];let l
  const top=rankTop(all,5),u=me(),hr=npt().h;
  const greet=hr<12?L("Good morning","शुभ प्रभात"):hr<17?L("Good afternoon","शुभ दिन"):L("Good evening","शुभ सन्ध्या");
  m.innerHTML=`<div class="sod"><div><h2>☀️ ${greet}${u?", "+esc(u.name.split(" ")[0]):""}</h2><div style="font-size:.88rem;opacity:.92">${L("Start the day with today's top stories, one card at a time.","आजका मुख्य समाचार, एक-एक कार्डमा।")}</div></div><button id="sodBtn">${L("Start the Day","दिन सुरु गर्नुहोस्")} →</button></div>
- <section class="card recap"><div style="display:flex;justify-content:space-between;align-items:center"><b>📰 ${L("5-Line Recap","५-लाइन सारांश")}</b><button class="btn-g" id="rcopy" style="min-height:0;padding:4px 8px">${L("Copy","कपी")}</button></div><ol>${top.map(s=>`<li><a href="#" data-open="${s.id}">${esc(H(s))}</a></li>`).join("")}</ol></section>
+ ${top.length?`<section class="card recap"><div style="display:flex;justify-content:space-between;align-items:center"><b>📰 ${L("5-Line Recap","५-लाइन सारांश")}</b><button class="btn-g" id="rcopy" style="min-height:0;padding:4px 8px">${L("Copy","कपी")}</button></div><ol>${top.map(s=>`<li><a href="#" data-open="${s.id}">${esc(H(s))}</a></li>`).join("")}</ol></section>`:""}
  <div class="pills" role="tablist">${cats.map(c=>`<button role="tab" class="pill ${st.cat===c?"on":""}" data-cat="${c}" aria-selected="${st.cat===c}">${c==="All"?L("For You","तपाईंका लागि"):esc(catName(c))}</button>`).join("")}</div>
- ${list.length?boardHtml(list,st.cat==="All"?activeLayout():"pinboard"):emptyHtml("🗞️",L("No stories here yet","अहिले कुनै समाचार छैन"),L("Try another category.","अर्को श्रेणी हेर्नुहोस्।"))}
+ ${list.length?boardHtml(list,st.cat==="All"?activeLayout():"pinboard"):(!usingLive()&&feedConfigured()?emptyHtml("📡",L("Couldn't load the news","समाचार लोड गर्न सकिएन"),L("Check your internet connection and try again.","इन्टरनेट जाँच गरी फेरि प्रयास गर्नुहोस्।"),`<button class="btn-p" id="retryNews">${L("Try again","फेरि प्रयास")}</button>`):emptyHtml("🗞️",L("No stories here yet","अहिले कुनै समाचार छैन"),L("Try another category.","अर्को श्रेणी हेर्नुहोस्।")))}
  <p class="note" style="text-align:center">${usingLive()?L("Live from trusted news sources · tap a story to read it at the source","विश्वसनीय समाचार स्रोतबाट प्रत्यक्ष"):L("Sample headlines — connect the news server in Admin → Settings to get live news.","नमुना शीर्षक — प्रत्यक्ष समाचारका लागि Admin → Settings मा सर्भर जोड्नुहोस्।")}</p>`;
- $("#sodBtn").onclick=startDay;$$("[data-cat]",m).forEach(b=>b.onclick=()=>{st.cat=b.dataset.cat;renderMain()});
+ $("#sodBtn").onclick=startDay;if($("#retryNews"))$("#retryNews").onclick=()=>fetchNews(true);$$("[data-cat]",m).forEach(b=>b.onclick=()=>{st.cat=b.dataset.cat;st._lim=30;renderMain()});
  $$("[data-open]",m).forEach(a=>a.onclick=e=>{e.preventDefault();openStory(a.dataset.open)});
- $("#rcopy").onclick=()=>copyText(top.map((s,i)=>`${i+1}. ${H(s)}`).join("\n"));wireBoard(m)}
+ if($("#rcopy"))$("#rcopy").onclick=()=>copyText(top.map((s,i)=>`${i+1}. ${H(s)}`).join("\n"));wireBoard(m)}
 
 const NP_PLACES=[["Taplejung","ताप्लेजुङ","Koshi",["Phungling"]],["Panchthar","पाँचथर","Koshi",["Phidim"]],["Ilam","इलाम","Koshi",["Ilam"]],["Jhapa","झापा","Koshi",["Birtamod","Damak","Mechinagar","Bhadrapur","Kakarbhitta"]],["Morang","मोरङ","Koshi",["Biratnagar","Urlabari","Belbari"]],["Sunsari","सुनसरी","Koshi",["Itahari","Dharan","Inaruwa"]],["Dhankuta","धनकुटा","Koshi",["Dhankuta"]],["Terhathum","तेह्रथुम","Koshi",["Myanglung"]],["Sankhuwasabha","संखुवासभा","Koshi",["Khandbari"]],["Bhojpur","भोजपुर","Koshi",["Bhojpur"]],["Solukhumbu","सोलुखुम्बु","Koshi",["Salleri","Lukla","Namche"]],["Okhaldhunga","ओखलढुंगा","Koshi",["Okhaldhunga"]],["Khotang","खोटाङ","Koshi",["Diktel"]],["Udayapur","उदयपुर","Koshi",["Gaighat","Triyuga"]],["Saptari","सप्तरी","Madhesh",["Rajbiraj"]],["Siraha","सिराहा","Madhesh",["Siraha","Lahan"]],["Dhanusha","धनुषा","Madhesh",["Janakpur"]],["Mahottari","महोत्तरी","Madhesh",["Jaleshwar"]],["Sarlahi","सर्लाही","Madhesh",["Malangwa"]],["Rautahat","रौतहट","Madhesh",["Gaur","Chandrapur"]],["Bara","बारा","Madhesh",["Kalaiya","Simara","Jitpur"]],["Parsa","पर्सा","Madhesh",["Birgunj"]],["Sindhuli","सिन्धुली","Bagmati",["Sindhulimadi","Kamalamai"]],["Ramechhap","रामेछाप","Bagmati",["Manthali"]],["Dolakha","दोलखा","Bagmati",["Charikot","Bhimeshwar"]],["Sindhupalchok","सिन्धुपाल्चोक","Bagmati",["Chautara","Melamchi"]],["Kavrepalanchok","काभ्रेपलाञ्चोक","Bagmati",["Dhulikhel","Banepa","Panauti"]],["Lalitpur","ललितपुर","Bagmati",["Lalitpur","Patan"]],["Bhaktapur","भक्तपुर","Bagmati",["Bhaktapur"]],["Kathmandu","काठमाडौं","Bagmati",["Kathmandu","Kirtipur"]],["Nuwakot","नुवाकोट","Bagmati",["Bidur"]],["Rasuwa","रसुवा","Bagmati",["Dhunche"]],["Dhading","धादिङ","Bagmati",["Dhadingbesi","Nilkantha"]],["Makwanpur","मकवानपुर","Bagmati",["Hetauda","Thaha"]],["Chitwan","चितवन","Bagmati",["Bharatpur","Ratnanagar","Sauraha"]],["Gorkha","गोरखा","Gandaki",["Gorkha"]],["Manang","मनाङ","Gandaki",["Chame"]],["Mustang","मुस्ताङ","Gandaki",["Jomsom"]],["Myagdi","म्याग्दी","Gandaki",["Beni"]],["Kaski","कास्की","Gandaki",["Pokhara"]],["Lamjung","लमजुङ","Gandaki",["Besisahar"]],["Tanahun","तनहुँ","Gandaki",["Damauli","Byas"]],["Nawalpur","नवलपुर","Gandaki",["Kawasoti","Gaindakot"]],["Syangja","स्याङ्जा","Gandaki",["Putalibazar","Waling"]],["Parbat","पर्वत","Gandaki",["Kushma"]],["Baglung","बागलुङ","Gandaki",["Baglung"]],["Rukum East","रुकुम पूर्व","Lumbini",["Rukumkot"]],["Rolpa","रोल्पा","Lumbini",["Liwang"]],["Pyuthan","प्युठान","Lumbini",["Pyuthan"]],["Gulmi","गुल्मी","Lumbini",["Tamghas"]],["Arghakhanchi","अर्घाखाँची","Lumbini",["Sandhikharka"]],["Palpa","पाल्पा","Lumbini",["Tansen"]],["Parasi","परासी","Lumbini",["Ramgram","Sunwal"]],["Rupandehi","रुपन्देही","Lumbini",["Butwal","Bhairahawa","Siddharthanagar","Lumbini"]],["Kapilvastu","कपिलवस्तु","Lumbini",["Taulihawa"]],["Dang","दाङ","Lumbini",["Ghorahi","Tulsipur"]],["Banke","बाँके","Lumbini",["Nepalgunj","Kohalpur"]],["Bardiya","बर्दिया","Lumbini",["Gulariya"]],["Rukum West","रुकुम पश्चिम","Karnali",["Musikot"]],["Salyan","सल्यान","Karnali",["Salyan"]],["Dolpa","डोल्पा","Karnali",["Dunai"]],["Humla","हुम्ला","Karnali",["Simkot"]],["Jumla","जुम्ला","Karnali",["Chandannath"]],["Kalikot","कालिकोट","Karnali",["Manma"]],["Mugu","मुगु","Karnali",["Gamgadhi"]],["Surkhet","सुर्खेत","Karnali",["Birendranagar"]],["Dailekh","दैलेख","Karnali",["Narayan"]],["Jajarkot","जाजरकोट","Karnali",["Khalanga"]],["Darchula","दार्चुला","Sudurpashchim",["Darchula"]],["Bajhang","बझाङ","Sudurpashchim",["Chainpur"]],["Bajura","बाजुरा","Sudurpashchim",["Martadi"]],["Baitadi","बैतडी","Sudurpashchim",["Dasharathchand"]],["Doti","डोटी","Sudurpashchim",["Dipayal","Silgadhi"]],["Achham","अछाम","Sudurpashchim",["Mangalsen"]],["Dadeldhura","डडेल्धुरा","Sudurpashchim",["Amargadhi"]],["Kanchanpur","कञ्चनपुर","Sudurpashchim",["Mahendranagar","Bhimdatta"]],["Kailali","कैलाली","Sudurpashchim",["Dhangadhi","Tikapur","Attariya"]]];
 const PROVS=["Koshi","Madhesh","Bagmati","Gandaki","Lumbini","Karnali","Sudurpashchim"],PROV_NE={Koshi:"कोशी",Madhesh:"मधेश",Bagmati:"बागमती",Gandaki:"गण्डकी",Lumbini:"लुम्बिनी",Karnali:"कर्णाली",Sudurpashchim:"सुदूरपश्चिम"};
@@ -837,7 +837,7 @@ function rankTop(list,n){const out=[],perSrc={},perCat={};
  if(out.length<n)for(const s of [...list].sort((a,b)=>storyScore(b)-storyScore(a))){if(out.length>=n)break;if(!out.includes(s))out.push(s)}return out}
 /* ================= Start the Day deck ================= */
 const dk={list:[],i:0};
-function startDay(){dk.busy=false;const top=rankTop(allStories(),10),ev=Math.max(2,+st.ads.deckEvery||3);
+function startDay(){dk.busy=false;const top=rankTop(allStories(),10);if(!top.length)return toast(L("No stories yet — check your connection","अहिले समाचार छैन — इन्टरनेट जाँच गर्नुहोस्"));const ev=Math.max(2,+st.ads.deckEvery||3);
  dk.list=[];top.forEach((s,j)=>{dk.list.push(s);if(st.ads.enabled&&(j+1)%ev===0&&j<top.length-1)(()=>{const n=dk.list.filter(x=>x.ad).length,o=adSlot("deck",n);if(o)dk.list.push({ad:true,o,n:"d"+n})})()});dk.i=0;
  $("#deck").classList.add("show");document.body.style.overflow="hidden";drawDeck();extractPhotos(top).then(n=>{if(n&&$("#deck").classList.contains("show"))drawDeck()})}
 function endDay(){$("#deck").classList.remove("show");document.body.style.overflow="";renderMain()}
