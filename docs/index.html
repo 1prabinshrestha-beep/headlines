@@ -252,8 +252,6 @@ main{max-width:1100px;margin:auto;padding:6px 16px 30px}
 .badge.r{background:var(--acc);color:#fff}.badge.b{background:var(--acc2);color:#fff}.badge.g{background:var(--ok);color:#fff}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.toolbar input,.toolbar select{flex:1;min-width:150px}
 .native body{padding-top:env(safe-area-inset-top)}
-.hasbanner body{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
-.hasbanner .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
 .toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:120;opacity:0;transition:.25s;pointer-events:none;font-size:.9rem;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%)}
 </style>
@@ -478,7 +476,7 @@ const liveHost=()=>/^https?:$/.test(location.protocol);
 function netReady(){const a=st.ads;return a.mode==="adsense"?validClient(a.client):a.mode==="custom"?!!(a.netCode||"").trim():false}
 /* pick what fills slot n of a placement */
 function adSlot(placement,n){const a=st.ads;if(!a.enabled)return null;const net=a.mode!=="direct"&&netReady();
- const wantNet=placement==="article"?net:(net&&n%2===1);
+ const wantNet=isNative()?false:(placement==="article"?net:(net&&n%2===1));
  if(wantNet)return mkAd(a.mode,null,placement);const sp=nextSponsor();if(sp)return mkAd("sponsor",sp,placement);return net?mkAd(a.mode,null,placement):null}
 function mkAd(kind,sp,placement){const a=st.ads,src=kind==="sponsor"?"sp:"+sp.id:"net:"+kind;let html;
  if(kind==="sponsor")html=`${sp.img?`<img class="adimg" src="${esc(sp.img)}" alt="" loading="lazy" onerror="this.remove()">`:""}<p class="adtx"><b>${esc(sp.text||sp.name)}</b></p>${sp.url?`<a class="adcta" href="${esc(sp.url)}" target="_blank" rel="noopener sponsored">${L("Learn more","थप हेर्नुहोस्")} →</a>`:""}`;
@@ -1046,9 +1044,9 @@ function aAds(p){const a=st.ads,{r,tot}=adReport(),badge={live:"g",scheduled:"b"
  <label>Ad code (HTML / &lt;script&gt; from your network)</label><textarea id="acode" rows="6" style="font-family:monospace;font-size:.82rem" placeholder="&lt;script src=&quot;https://network.example/ad.js&quot; data-zone=&quot;123&quot;&gt;&lt;/script&gt;">${esc(a.netCode)}</textarea>
  <div class="row"><div><label>Ad height (px)</label><input id="ah" type="number" min="50" max="800" value="${a.netHeight}"></div><div></div></div>
  <p class="note">The code runs inside a sealed frame, so it can't read your users' data or change the app.</p></div>
- <div class="card"><h3 style="margin-top:0">📱 Android app ads (Google AdMob)</h3><p class="note">AdSense isn't allowed inside apps, so the Android app uses AdMob: a banner above the bottom bar, and a full-screen ad in Start the Day where an ad card would be. Leave IDs empty while testing — Google's test ads are used. ${isNative()?"✅ Running in the Android app.":"These settings take effect in the Android app."}</p>
+ <div class="card"><h3 style="margin-top:0">📱 Android app ads (Google AdMob)</h3><p class="note">AdSense isn't allowed inside apps. In the Android app your sponsor ads fill the slots inside the feed and inside a story, and AdMob shows a full-screen ad between Start the Day cards. There is no floating banner. Leave IDs empty while testing — Google's test ads are used. ${isNative()?"✅ Running in the Android app.":"These settings take effect in the Android app."}</p>
  <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="amOn" ${a.admobOn?"checked":""} style="width:auto;min-height:0"> Show AdMob ads in the Android app</label>
- <div class="row"><div><label>Banner ad unit ID</label><input id="amB" placeholder="ca-app-pub-…/…" value="${esc(a.admobBanner)}"></div><div><label>Interstitial ad unit ID</label><input id="amI" placeholder="ca-app-pub-…/…" value="${esc(a.admobInter)}"></div></div>
+ <div class="row"><div><label>Banner ad unit ID (unused)</label><input id="amB" placeholder="ca-app-pub-…/…" value="${esc(a.admobBanner)}"></div><div><label>Interstitial ad unit ID</label><input id="amI" placeholder="ca-app-pub-…/…" value="${esc(a.admobInter)}"></div></div>
  <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="amT" ${a.admobTest?"checked":""} style="width:auto;min-height:0"> Test mode (turn off only for the Play Store release)</label>
  <p class="note">Your AdMob <b>App ID</b> goes in <code>android/app/src/main/AndroidManifest.xml</code> (see README).</p></div>
  <div class="card"><h3 style="margin-top:0">Frequency</h3><div class="row"><div><label>Feed: one ad every N stories</label><input id="aev" type="number" min="2" max="20" value="${a.every}"></div><div><label>Start the Day: one ad every N cards</label><input id="adv" type="number" min="2" max="10" value="${a.deckEvery}"></div></div>
@@ -1156,8 +1154,8 @@ function isNative(){const C=window.Capacitor;return!!(C&&C.isNativePlatform&&C.i
  /* AdMob (Google test IDs are used when no unit ID is set or test mode is on) */
  const TEST_B="ca-app-pub-3940256099942544/6300978111",TEST_I="ca-app-pub-3940256099942544/1033173712";
  window.nativeAds={ready:false,async init(){if(!P.AdMob)return;try{await P.AdMob.initialize({initializeForTesting:!!st.ads.admobTest});this.ready=true;this.refresh()}catch(e){}},
-  async refresh(){if(!this.ready)return;const a=st.ads,on=a.enabled&&a.admobOn;try{await P.AdMob.removeBanner()}catch(e){}document.documentElement.classList.toggle("hasbanner",on);if(!on)return;
-   try{await P.AdMob.showBanner({adId:(!a.admobTest&&a.admobBanner)||TEST_B,adSize:"ADAPTIVE_BANNER",position:"BOTTOM_CENTER",margin:64,isTesting:!!a.admobTest})}catch(e){document.documentElement.classList.remove("hasbanner")}},
+  /* No docked banner: ads belong inside the feed, inside a story and between swipe cards. */
+  async refresh(){document.documentElement.classList.remove("hasbanner");try{await P.AdMob.removeBanner()}catch(e){}},
   async interstitial(){const a=st.ads;if(!this.ready||!a.enabled||!a.admobOn)return false;try{await P.AdMob.prepareInterstitial({adId:(!a.admobTest&&a.admobInter)||TEST_I,isTesting:!!a.admobTest});await P.AdMob.showInterstitial();return true}catch(e){return false}}};
  nativeAds.init();
  if(P.LocalNotifications){P.LocalNotifications.addListener("localNotificationActionPerformed",ev=>{const x=ev&&ev.notification&&ev.notification.extra;if(x&&x.action==="sod")startDay()});setTimeout(()=>scheduleSod(false),1500)}
