@@ -101,6 +101,8 @@ main{max-width:1100px;margin:auto;padding:6px 16px 30px}
 .ad p{margin:6px 0}
 .adimg{width:100%;aspect-ratio:1200/628;object-fit:cover;border-radius:10px;display:block;margin:6px 0}
 .adframe{width:100%;border:0;display:block;border-radius:10px;background:#fff;margin-top:6px}
+.admobbox{width:100%;display:block;border-radius:10px;margin-top:6px;background:color-mix(in srgb,var(--mute) 8%,transparent)}
+.scard.adc .admobbox{max-width:420px;margin:10px auto;height:min(52vh,340px)}
 .adcta{font-weight:700}
 .scard.adc .adbody{width:100%}.scard.adc .adimg{max-height:38vh;width:auto;max-width:100%;margin:10px auto}.scard.adc .adtx{font-size:1.4rem}.scard.adc .note{color:inherit;opacity:.8}
 .empty{text-align:center;padding:40px 16px;color:var(--mute)}
@@ -317,7 +319,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 /* ================= State ================= */
-const DEF_ADS={mode:"direct",sponsor:"Hetauda Organic Tea — fresh from Makwanpur hills",sponsorUrl:"https://example.com",client:"",feedSlot:"",articleSlot:"",netName:"",netTag:"",every:5,deckEvery:3,enabled:true,sponsors:null,netCode:"",netHeight:250,adtest:false,admobOn:true,admobBanner:"",admobInter:"",admobTest:true};
+const DEF_ADS={mode:"direct",sponsor:"Hetauda Organic Tea — fresh from Makwanpur hills",sponsorUrl:"https://example.com",client:"",feedSlot:"",articleSlot:"",netName:"",netTag:"",every:5,deckEvery:3,enabled:true,sponsors:null,netCode:"",netHeight:250,adtest:false,admobOn:true,admobBanner:"",admobInter:"",admobNative:"",admobCards:true,admobTest:true};
 const st={lang:S.get("lang","en"),theme:S.get("theme","light"),fs:S.get("fs",15),view:"home",cat:"All",
  users:S.get("users",[]),session:S.get("session",null),saved:S.get("saved",[]),interests:S.get("interests",["Nepal","Economy","Local"]),
  custom:S.get("custom",[]),hidden:S.get("hidden",[]),brkOverride:S.get("brkOverride",{}),reminders:S.get("reminders",{}),cache:S.get("cache",{}),
@@ -464,7 +466,8 @@ function pinHtml(s,compact){const on=st.saved.includes(s.id);
    Placements: feed, deck (Start the Day), article (end of story). Views = ad ≥50% on screen (once per slot per page load);
    clicks = taps on sponsor links, or focus moving into an AdSense/custom ad frame. */
 function migrateAds(){const a=st.ads;if(!Array.isArray(a.sponsors))a.sponsors=a.sponsor?[{id:uid(),name:a.sponsor.split(" — ")[0].slice(0,40),text:a.sponsor,url:a.sponsorUrl||"",img:"",start:"",end:"",active:true}]:[];
- if(a.netCode==null)a.netCode="";if(a.netHeight==null)a.netHeight=250;if(a.adtest==null)a.adtest=false;if(a.admobOn==null){a.admobOn=true;a.admobBanner="";a.admobInter="";a.admobTest=true}}
+ if(a.netCode==null)a.netCode="";if(a.netHeight==null)a.netHeight=250;if(a.adtest==null)a.adtest=false;if(a.admobOn==null){a.admobOn=true;a.admobBanner="";a.admobInter="";a.admobTest=true}
+ if(a.admobNative==null)a.admobNative="";if(a.admobCards==null)a.admobCards=true}
 migrateAds();
 const todayStr=()=>{const p=npt();return `${p.y}-${z2(p.mo+1)}-${z2(p.d)}`};
 function spStatus(s){const d=todayStr();if(!s.active)return"paused";if(s.start&&s.start>d)return"scheduled";if(s.end&&s.end<d)return"ended";return"live"}
@@ -476,9 +479,14 @@ const liveHost=()=>/^https?:$/.test(location.protocol);
 function netReady(){const a=st.ads;return a.mode==="adsense"?validClient(a.client):a.mode==="custom"?!!(a.netCode||"").trim():false}
 /* pick what fills slot n of a placement */
 function adSlot(placement,n){const a=st.ads;if(!a.enabled)return null;const net=a.mode!=="direct"&&netReady();
- const wantNet=isNative()?false:(placement==="article"?net:(net&&n%2===1));
+ if(isNative()){if(admobCardsOn())return mkAd("admob",null,placement);const s1=nextSponsor();return s1?mkAd("sponsor",s1,placement):null}
+ const wantNet=placement==="article"?net:(net&&n%2===1);
  if(wantNet)return mkAd(a.mode,null,placement);const sp=nextSponsor();if(sp)return mkAd("sponsor",sp,placement);return net?mkAd(a.mode,null,placement):null}
+const admobCardsOn=()=>{const a=st.ads;return !!(a.enabled&&a.admobOn&&a.admobCards&&window.nativeAds&&nativeAds.feedReady)};
 function mkAd(kind,sp,placement){const a=st.ads,src=kind==="sponsor"?"sp:"+sp.id:"net:"+kind;let html;
+ if(kind==="admob")return{kind,key:"net:admob|"+placement,admob:true,
+  html:`<div class="admobbox" data-admob="${esc(placement)}" style="min-height:${placement==="deck"?300:260}px"></div>`,
+  label:L("ADVERTISEMENT","विज्ञापन")};
  if(kind==="sponsor")html=`${sp.img?`<img class="adimg" src="${esc(sp.img)}" alt="" loading="lazy" onerror="this.remove()">`:""}<p class="adtx"><b>${esc(sp.text||sp.name)}</b></p>${sp.url?`<a class="adcta" href="${esc(sp.url)}" target="_blank" rel="noopener sponsored">${L("Learn more","थप हेर्नुहोस्")} →</a>`:""}`;
  else if(kind==="adsense"){const slot=placement==="article"?a.articleSlot:a.feedSlot;
   html=liveHost()?`<ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="${esc(a.client)}"${slot?` data-ad-slot="${esc(slot)}"`:""} data-ad-format="auto" data-full-width-responsive="true"${a.adtest?' data-adtest="on"':""}></ins>`
@@ -498,7 +506,8 @@ function ensureAdsense(){if(document.getElementById("adsjs")||!validClient(st.ad
  s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+encodeURIComponent(st.ads.client);document.head.appendChild(s)}
 function activateAds(root){root=root||document;
  $$("[data-adk]",root).forEach(el=>{if(el.dataset.obs)return;el.dataset.obs="1";if(adIO)adIO.observe(el);else{const id=el.dataset.adk+"#"+el.dataset.adn;if(!seenAds.has(id)){seenAds.add(id);bump(el.dataset.adk,"v")}}});
- const ins=$$("ins.adsbygoogle",root).filter(x=>!x.dataset.pushed);if(ins.length){ensureAdsense();ins.forEach(x=>{x.dataset.pushed="1";try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}})}}
+ const ins=$$("ins.adsbygoogle",root).filter(x=>!x.dataset.pushed);if(ins.length){ensureAdsense();ins.forEach(x=>{x.dataset.pushed="1";try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}})}
+ if(window.nativeAds&&nativeAds.feed)nativeAds.sync()}
 document.addEventListener("click",e=>{const a=e.target.closest("a");const box=e.target.closest("[data-adk]");if(a&&box)bump(box.dataset.adk,"c")},true);
 window.addEventListener("blur",()=>{setTimeout(()=>{const f=document.activeElement;if(f&&f.tagName==="IFRAME"){const box=f.closest("[data-adk]");if(box)bump(box.dataset.adk,"c")}},0)});
 function boardHtml(list,layout,noAds){if(!list.length)return"";const total=list.length,lim=st._lim||30;list=list.slice(0,lim);let h="",i=0;const ev=Math.max(2,+st.ads.every||5);
@@ -754,7 +763,8 @@ function openStory(id){const s=findStory(id);if(!s)return toast(L("Story not fou
  try{const u=new URL(location.href);u.hash="";u.searchParams.set("story",s.id);history.replaceState(null,"",u.href)}catch(e){}
  $("#cp1").onclick=()=>copyText(H(s)+" — "+s.source);
  $("#rdSave").onclick=()=>{toggleSave(s.id);const o=st.saved.includes(s.id);$("#rdSave").textContent="📌 "+(o?L("Saved","सेभ"):L("Save","सेभ"))};setTimeout(()=>{const b=r.querySelector("[data-rclose]");if(b)b.focus()},50)}
-function closeReader(){$("#reader").classList.remove("show");$("#scrim").classList.remove("show");if(!$("#deck").classList.contains("show")&&!$("#adm").classList.contains("show"))document.body.style.overflow="";try{const u=new URL(location.href);u.hash="";u.searchParams.delete("story");history.replaceState(null,"",u.href)}catch(e){}}
+function closeReader(){$("#reader").classList.remove("show");$("#scrim").classList.remove("show");if(!$("#deck").classList.contains("show")&&!$("#adm").classList.contains("show"))document.body.style.overflow="";try{const u=new URL(location.href);u.hash="";u.searchParams.delete("story");history.replaceState(null,"",u.href)}catch(e){}
+ if(window.nativeAds&&nativeAds.feed)nativeAds.sync()}
 $("#scrim").onclick=closeReader;
 
 /* ================= Engagement ================= */
@@ -864,7 +874,7 @@ const dk={list:[],i:0};
 function startDay(){dk.busy=false;const top=rankTop(allStories(),10);if(!top.length)return toast(L("No stories yet — check your connection","अहिले समाचार छैन — इन्टरनेट जाँच गर्नुहोस्"));const ev=Math.max(2,+st.ads.deckEvery||3);
  dk.list=[];top.forEach((s,j)=>{dk.list.push(s);if(st.ads.enabled&&(j+1)%ev===0&&j<top.length-1)(()=>{const n=dk.list.filter(x=>x.ad).length,o=adSlot("deck",n);if(o)dk.list.push({ad:true,o,n:"d"+n})})()});dk.i=0;
  $("#deck").classList.add("show");document.body.style.overflow="hidden";drawDeck();extractPhotos(top).then(n=>{if(n&&$("#deck").classList.contains("show"))drawDeck()})}
-function endDay(){$("#deck").classList.remove("show");document.body.style.overflow="";renderMain()}
+function endDay(){$("#deck").classList.remove("show");document.body.style.overflow="";renderMain();if(window.nativeAds&&nativeAds.feed)nativeAds.sync()}
 function adCard(it,cls){const o=it.o,net=o.kind!=="sponsor";
  return `<article class="scard adc ${net?"net":""} ${cls}" data-adk="${esc(o.key)}" data-adn="${esc(it.n)}"><small style="letter-spacing:1.5px">${o.label}</small><div class="adbody">${o.html}</div><p style="opacity:.7;font-size:.85rem">${L("Swipe to continue","अघि बढ्न स्वाइप गर्नुहोस्")}</p></article>`}
 function sCard(s,cls){if(s.ad)return adCard(s,cls);const c=catCol(s.cat),ph=s.verifiedSourcePhotoUrl,v=(st.eng[s.id]&&st.eng[s.id].voters||{})[voterId()]||0;
@@ -1044,9 +1054,12 @@ function aAds(p){const a=st.ads,{r,tot}=adReport(),badge={live:"g",scheduled:"b"
  <label>Ad code (HTML / &lt;script&gt; from your network)</label><textarea id="acode" rows="6" style="font-family:monospace;font-size:.82rem" placeholder="&lt;script src=&quot;https://network.example/ad.js&quot; data-zone=&quot;123&quot;&gt;&lt;/script&gt;">${esc(a.netCode)}</textarea>
  <div class="row"><div><label>Ad height (px)</label><input id="ah" type="number" min="50" max="800" value="${a.netHeight}"></div><div></div></div>
  <p class="note">The code runs inside a sealed frame, so it can't read your users' data or change the app.</p></div>
- <div class="card"><h3 style="margin-top:0">📱 Android app ads (Google AdMob)</h3><p class="note">AdSense isn't allowed inside apps. In the Android app your sponsor ads fill the slots inside the feed and inside a story, and in Start the Day they appear as their own swipeable card between stories. There is no floating banner and no full-screen ad. Leave IDs empty while testing — Google's test ads are used. ${isNative()?"✅ Running in the Android app.":"These settings take effect in the Android app."}</p>
+ <div class="card"><h3 style="margin-top:0">📱 Android app ads (Google AdMob)</h3><p class="note">AdSense isn't allowed inside apps. In the Android app your sponsor ads fill the slots inside the feed and inside a story, the Android app draws real <b>AdMob native ads</b> straight inside your own ad cards — in the feed, inside a story and as a swipeable card in Start the Day. No floating banner, no full-screen ad. If an ad can't load, your sponsor ad fills the card instead. Leave IDs empty while testing — Google's test ads are used. ${isNative()?"✅ Running in the Android app.":"These settings take effect in the Android app."}</p>
  <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="amOn" ${a.admobOn?"checked":""} style="width:auto;min-height:0"> Show AdMob ads in the Android app</label>
- <div class="row"><div><label>Banner ad unit ID (unused)</label><input id="amB" placeholder="ca-app-pub-…/…" value="${esc(a.admobBanner)}"></div><div><label>Interstitial ad unit ID (unused)</label><input id="amI" placeholder="ca-app-pub-…/…" value="${esc(a.admobInter)}"></div></div>
+ <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="amC" ${a.admobCards?"checked":""} style="width:auto;min-height:0"> Show AdMob ads inside the cards (feed, story and swipe deck)</label>
+   <div><label>Native ad unit ID <small class="note">— the one the cards use</small></label><input id="amN" placeholder="ca-app-pub-…/…" value="${esc(a.admobNative)}"></div>
+   <p class="note">Make it in AdMob under <b>Ad units → Native</b>. Leave it empty to keep showing Google's test ad.</p>
+   <details><summary class="note" style="cursor:pointer">Banner and interstitial IDs (not used)</summary><div class="row" style="margin-top:8px"><div><label>Banner ad unit ID</label><input id="amB" placeholder="ca-app-pub-…/…" value="${esc(a.admobBanner)}"></div><div><label>Interstitial ad unit ID</label><input id="amI" placeholder="ca-app-pub-…/…" value="${esc(a.admobInter)}"></div></div></details>
  <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="amT" ${a.admobTest?"checked":""} style="width:auto;min-height:0"> Test mode (turn off only for the Play Store release)</label>
  <p class="note">Your AdMob <b>App ID</b> goes in <code>android/app/src/main/AndroidManifest.xml</code> (see README).</p></div>
  <div class="card"><h3 style="margin-top:0">Frequency</h3><div class="row"><div><label>Feed: one ad every N stories</label><input id="aev" type="number" min="2" max="20" value="${a.every}"></div><div><label>Start the Day: one ad every N cards</label><input id="adv" type="number" min="2" max="10" value="${a.deckEvery}"></div></div>
@@ -1061,7 +1074,7 @@ function aAds(p){const a=st.ads,{r,tot}=adReport(),badge={live:"g",scheduled:"b"
  $("#aon").onchange=e=>{a.enabled=e.target.checked;S.set("ads",a);logA("Ads "+(a.enabled?"enabled":"disabled"));toast(a.enabled?"Ads on":"Ads off");aAds(p)};
  $("#adF").onsubmit=e=>{e.preventDefault();const cl=$("#ac").value.trim();if(mode==="adsense"&&cl&&!validClient(cl))return toast("Publisher ID should look like ca-pub-1234567890123456");
   const fs=$("#af").value.trim(),as=$("#aa").value.trim();if((fs&&!/^\d+$/.test(fs))||(as&&!/^\d+$/.test(as)))return toast("Slot IDs are numbers only");
-  Object.assign(a,{mode,client:cl,feedSlot:fs,articleSlot:as,adtest:$("#atst").checked,netName:$("#an").value.trim(),netCode:$("#acode").value,netHeight:Math.min(800,Math.max(50,+$("#ah").value||250)),admobOn:$("#amOn").checked,admobBanner:$("#amB").value.trim(),admobInter:$("#amI").value.trim(),admobTest:$("#amT").checked,every:Math.min(20,Math.max(2,+$("#aev").value||5)),deckEvery:Math.min(10,Math.max(2,+$("#adv").value||3))});
+  Object.assign(a,{mode,client:cl,feedSlot:fs,articleSlot:as,adtest:$("#atst").checked,netName:$("#an").value.trim(),netCode:$("#acode").value,netHeight:Math.min(800,Math.max(50,+$("#ah").value||250)),admobOn:$("#amOn").checked,admobCards:$("#amC").checked,admobNative:$("#amN").value.trim(),admobBanner:$("#amB").value.trim(),admobInter:$("#amI").value.trim(),admobTest:$("#amT").checked,every:Math.min(20,Math.max(2,+$("#aev").value||5)),deckEvery:Math.min(10,Math.max(2,+$("#adv").value||3))});
   S.set("ads",a);if(window.nativeAds)nativeAds.refresh();logA("Updated ad settings ("+mode+")");toast("Ad settings saved");aAds(p)};
  $("#spNew").onclick=()=>sponsorForm(null,p);
  const SP=id=>a.sponsors.find(s=>s.id===id);
@@ -1152,11 +1165,40 @@ function isNative(){const C=window.Capacitor;return!!(C&&C.isNativePlatform&&C.i
  if(P.App)P.App.addListener("appUrlOpen",ev=>{try{const id=new URL(ev.url).searchParams.get("story");if(id&&findStory(id))openStory(id)}catch(e){}});
  /* native share sheet instead of the web share buttons */
  /* AdMob (Google test IDs are used when no unit ID is set or test mode is on) */
-  window.nativeAds={ready:false,async init(){if(!P.AdMob)return;try{await P.AdMob.initialize({initializeForTesting:!!st.ads.admobTest});this.ready=true;this.refresh()}catch(e){}},
-  /* No docked banner: ads belong inside the feed, inside a story and between swipe cards. */
-  async refresh(){document.documentElement.classList.remove("hasbanner");try{await P.AdMob.removeBanner()}catch(e){}},
+  const TEST_NATIVE="ca-app-pub-3940256099942544/2247696110";
+ const loadMod=()=>new Promise(res=>{if(window.HLAdMob)return res(window.HLAdMob);
+  const t=document.createElement("script");t.src="admob.js";t.onload=()=>res(window.HLAdMob||null);t.onerror=()=>res(null);document.head.appendChild(t)});
+ window.nativeAds={ready:false,feedReady:false,feed:null,mod:null,
+  async init(){if(!P.AdMob)return;
+   try{await P.AdMob.initialize({initializeForTesting:!!st.ads.admobTest});this.ready=true}catch(e){return}
+   document.documentElement.classList.remove("hasbanner");try{await P.AdMob.removeBanner()}catch(e){}
+   this.mod=await loadMod();await this.makeFeed();
+   if(this.feedReady)renderMain()},
+  /* One feed manager draws every in-card ad and follows the page as it scrolls. */
+  async makeFeed(){const a=st.ads,M=this.mod;
+   if(this.feed){try{await this.feed.destroy()}catch(e){}this.feed=null;this.feedReady=false}
+   if(!M||!M.NativeAdFeed||!(a.enabled&&a.admobOn&&a.admobCards))return;
+   const test=!!a.admobTest||!a.admobNative;
+   try{this.feed=await M.NativeAdFeed.create({feedId:"hl-cards",isTesting:test,adId:test?TEST_NATIVE:a.admobNative,
+     template:(M.NativeAdTemplate&&M.NativeAdTemplate.Medium)||"medium",androidScrollSnapshot:true,
+     visibleArea:()=>{const top=$("#deck").classList.contains("show")||$("#reader").classList.contains("show")?0:56;
+      return{x:0,y:top,width:innerWidth,height:Math.max(0,innerHeight-top-74)}},
+     style:{backgroundColor:"#00000000",cornerRadius:10,
+      headlineColor:st.theme==="dark"?"#f3f4f6":"#111827",bodyColor:st.theme==="dark"?"#cbd5e1":"#4b5563",
+      callToActionBackgroundColor:"#c8102e",callToActionTextColor:"#ffffff"}});
+    this.feedReady=true}catch(e){this.feedReady=false}},
+  /* Only the layer the reader is actually looking at keeps its ads on screen. */
+  layer(){return $("#deck").classList.contains("show")?$("#deck"):$("#reader").classList.contains("show")?$("#reader"):document.body},
+  sync(){const f=this.feed;if(!f)return;const top=this.layer(),inDeck=$("#deck").classList.contains("show"),inRd=$("#reader").classList.contains("show");
+   $$(".admobbox").forEach(el=>{const live=top.contains(el)&&(top!==document.body||!(inDeck||inRd));
+    const key=(el.closest("[data-adk]")||{}).dataset;const slot="s"+((key&&key.adn)||el.dataset.admob);
+    if(live){if(el.dataset.att!==slot){el.dataset.att=slot;try{f.attach(slot,el)}catch(e){}}}
+    else if(el.dataset.att){delete el.dataset.att;try{f.detach(el)}catch(e){}}});
+   try{f.invalidateLayout()}catch(e){}},
+  async refresh(){await this.makeFeed();this.sync()},
   async interstitial(){return false}};
  nativeAds.init();
+ addEventListener("resize",()=>{if(window.nativeAds&&nativeAds.feed)nativeAds.sync()});
  if(P.LocalNotifications){P.LocalNotifications.addListener("localNotificationActionPerformed",ev=>{const x=ev&&ev.notification&&ev.notification.extra;if(x&&x.action==="sod")startDay()});setTimeout(()=>scheduleSod(false),1500)}
  if(P.Share)navigator.share=o=>P.Share.share({title:o.title,text:o.text,url:o.url,dialogTitle:"Share story"});
  /* external links open in the system browser */

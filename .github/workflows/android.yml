@@ -39,6 +39,10 @@ jobs:
           cp ../docs/index.html www/
           [ -f ../docs/privacy.html ] && cp ../docs/privacy.html www/ || true
 
+      - name: Bundle the AdMob native-ads module
+        working-directory: android-kit
+        run: npx --yes esbuild@0.24.0 native-ads-entry.js --bundle --format=iife --global-name=HLAdMob --minify --outfile=www/admob.js
+
       - name: Add the Android project
         working-directory: android-kit
         run: npx cap add android
