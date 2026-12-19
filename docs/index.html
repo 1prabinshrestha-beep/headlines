@@ -319,7 +319,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 /* ================= State ================= */
-const DEF_ADS={mode:"direct",sponsor:"Hetauda Organic Tea — fresh from Makwanpur hills",sponsorUrl:"https://example.com",client:"",feedSlot:"",articleSlot:"",netName:"",netTag:"",every:5,deckEvery:3,enabled:true,sponsors:null,netCode:"",netHeight:250,adtest:false,admobOn:true,admobBanner:"",admobInter:"",admobNative:"",admobCards:true,admobTest:true};
+const DEF_ADS={mode:"direct",sponsor:"Hetauda Organic Tea — fresh from Makwanpur hills",sponsorUrl:"https://example.com",client:"",feedSlot:"",articleSlot:"",netName:"",netTag:"",every:5,deckEvery:3,enabled:true,sponsors:null,netCode:"",netHeight:250,adtest:false,admobOn:true,admobBanner:"",admobInter:"",admobNative:"ca-app-pub-8855594701100885/5409442919",admobCards:true,admobTest:false};
 const st={lang:S.get("lang","en"),theme:S.get("theme","light"),fs:S.get("fs",15),view:"home",cat:"All",
  users:S.get("users",[]),session:S.get("session",null),saved:S.get("saved",[]),interests:S.get("interests",["Nepal","Economy","Local"]),
  custom:S.get("custom",[]),hidden:S.get("hidden",[]),brkOverride:S.get("brkOverride",{}),reminders:S.get("reminders",{}),cache:S.get("cache",{}),
@@ -467,7 +467,8 @@ function pinHtml(s,compact){const on=st.saved.includes(s.id);
    clicks = taps on sponsor links, or focus moving into an AdSense/custom ad frame. */
 function migrateAds(){const a=st.ads;if(!Array.isArray(a.sponsors))a.sponsors=a.sponsor?[{id:uid(),name:a.sponsor.split(" — ")[0].slice(0,40),text:a.sponsor,url:a.sponsorUrl||"",img:"",start:"",end:"",active:true}]:[];
  if(a.netCode==null)a.netCode="";if(a.netHeight==null)a.netHeight=250;if(a.adtest==null)a.adtest=false;if(a.admobOn==null){a.admobOn=true;a.admobBanner="";a.admobInter="";a.admobTest=true}
- if(a.admobNative==null)a.admobNative="";if(a.admobCards==null)a.admobCards=true}
+ if(a.admobCards==null)a.admobCards=true;
+ if(!a.admobNative){a.admobNative="ca-app-pub-8855594701100885/5409442919";a.admobTest=false}}
 migrateAds();
 const todayStr=()=>{const p=npt();return `${p.y}-${z2(p.mo+1)}-${z2(p.d)}`};
 function spStatus(s){const d=todayStr();if(!s.active)return"paused";if(s.start&&s.start>d)return"scheduled";if(s.end&&s.end<d)return"ended";return"live"}
