@@ -1,0 +1,80 @@
+name: Build Android app
+
+# Builds Headlines.apk on GitHub's free runners and publishes it as a download.
+# Run it from Actions → "Build Android app" → Run workflow.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'docs/index.html'
+      - 'android-kit/**'
+      - '.github/workflows/android.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Capacitor
+        working-directory: android-kit
+        run: npm install --no-audit --no-fund
+
+      - name: Copy the web app in
+        working-directory: android-kit
+        run: |
+          mkdir -p www
+          cp ../docs/index.html www/
+          [ -f ../docs/privacy.html ] && cp ../docs/privacy.html www/ || true
+
+      - name: Add the Android project
+        working-directory: android-kit
+        run: npx cap add android
+
+      - name: Apply icons and manifest
+        working-directory: android-kit
+        run: |
+          cp overrides/AndroidManifest.xml android/app/src/main/
+          cp -r overrides/res/. android/app/src/main/res/
+          npx cap sync android
+
+      - name: Build the APK
+        working-directory: android-kit/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Name it Headlines.apk
+        run: cp android-kit/android/app/build/outputs/apk/debug/app-debug.apk Headlines.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Headlines-apk
+          path: Headlines.apk
+
+      - name: Publish as a download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-latest
+          name: Headlines app (latest)
+          body: |
+            Install on Android: download **Headlines.apk** below, tap it, and allow
+            "Install unknown apps" if your phone asks.
+
+            Built automatically from the current app. This is a test build (debug),
+            fine for installing on your own phones — the Play Store version needs a
+            signed .aab.
+          files: Headlines.apk
+          make_latest: true
