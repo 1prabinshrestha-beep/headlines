@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="Headlines">
 <meta property="og:title" content="Headlines — 1-Line News & Nepali Patro">
 <meta property="og:description" content="1-line news from Nepal & the world, in English and Nepali.">
-<meta property="og:image" content="og-default.png">
+<meta property="og:image" content="https://1prabinshrestha-beep.github.io/headlines/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--bg:#f5f4f0;--card:#fff;--ink:#18181b;--mute:#6b6b74;--line:#e7e4dd;--acc:#c8102e;--acc2:#003893;--chip:#eeebe4;--ok:#1f9d55;--shadow:0 1px 3px rgba(0,0,0,.05),0 6px 18px rgba(0,0,0,.06);--r:18px;--fs:15px}
@@ -344,7 +344,7 @@ st.live=S.get("liveNews",[]);st.newsLang=S.get("newsLang","both");
 const newsServer=()=>((S.get("shareServer","")||"").trim().replace(/\/$/,""));
 /* Where live news comes from, in order: the News feed URL setting (GitHub Pages news.json),
    the Headlines server, or news.json next to the page when the app is opened from its website. */
-const DEFAULT_NEWS_URL="";
+const DEFAULT_NEWS_URL="https://1prabinshrestha-beep.github.io/headlines/news.json";
 function newsJsonUrl(){const n=(S.get("newsUrl",DEFAULT_NEWS_URL)||"").trim();if(/^https?:\/\//i.test(n))return n;const srv=newsServer();if(/^https?:\/\//i.test(srv))return srv+"/api/news";
  if(/^https?:$/.test(location.protocol)&&!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()))return new URL("news.json",location.href).href;return""}
 function pagesBase(){const n=newsJsonUrl();return /news\.json(\?.*)?$/.test(n)?n.replace(/news\.json(\?.*)?$/,""):""}
