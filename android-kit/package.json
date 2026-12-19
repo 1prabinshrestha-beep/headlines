@@ -18,6 +18,6 @@
     "@capacitor/share": "^9.0.2",
     "@capacitor/splash-screen": "^9.0.2",
     "@capacitor/status-bar": "^9.0.2",
-    "@capacitor/local-notifications": "^9.2.0"
+    "@capacitor/local-notifications": "^9.0.1"
   }
 }
