@@ -105,5 +105,103 @@
   "region": "Nepal",
   "url": "https://nagariknews.nagariknetwork.com/feed",
   "on": true
+ },
+
+ {
+  "id": "ekantipur",
+  "name": "कान्तिपुर",
+  "lang": "ne",
+  "region": "Nepal",
+  "url": "https://ekantipur.com/feed",
+  "on": true
+ },
+ {
+  "id": "khabarhub",
+  "name": "Khabarhub English",
+  "lang": "en",
+  "region": "Nepal",
+  "url": "https://english.khabarhub.com/feed/",
+  "on": true
+ },
+ {
+  "id": "republica",
+  "name": "My Republica",
+  "lang": "en",
+  "region": "Nepal",
+  "url": "https://myrepublica.nagariknetwork.com/feeds",
+  "on": true
+ },
+ {
+  "id": "gorkhapatra",
+  "name": "गोरखापत्र",
+  "lang": "ne",
+  "region": "Nepal",
+  "url": "https://gorkhapatraonline.com/feed",
+  "on": true
+ },
+ {
+  "id": "ujyaalo",
+  "name": "उज्यालो अनलाइन",
+  "lang": "ne",
+  "region": "Nepal",
+  "url": "https://ujyaaloonline.com/feed",
+  "on": true
+ },
+
+ {
+  "id": "tht-koshi",
+  "name": "Himalayan Times (Koshi)",
+  "lang": "en",
+  "region": "Nepal",
+  "url": "https://thehimalayantimes.com/rssFeed/15/29",
+  "on": true
+ },
+ {
+  "id": "tht-madhesh",
+  "name": "Himalayan Times (Madhesh)",
+  "lang": "en",
+  "region": "Nepal",
+  "url": "https://thehimalayantimes.com/rssFeed/15/30",
+  "on": true
+ },
+ {
+  "id": "tht-bagmati",
+  "name": "Himalayan Times (Bagmati)",
+  "lang": "en",
+  "region": "Nepal",
+  "url": "https://thehimalayantimes.com/rssFeed/15/31",
+  "on": true
+ },
+ {
+  "id": "tht-gandaki",
+  "name": "Himalayan Times (Gandaki)",
+  "lang": "en",
+  "region": "Nepal",
+  "url": "https://thehimalayantimes.com/rssFeed/15/32",
+  "on": true
+ },
+ {
+  "id": "tht-lumbini",
+  "name": "Himalayan Times (Lumbini)",
+  "lang": "en",
+  "region": "Nepal",
+  "url": "https://thehimalayantimes.com/rssFeed/15/33",
+  "on": true
+ },
+ {
+  "id": "tht-karnali",
+  "name": "Himalayan Times (Karnali)",
+  "lang": "en",
+  "region": "Nepal",
+  "url": "https://thehimalayantimes.com/rssFeed/15/35",
+  "on": true
+ },
+ {
+  "id": "tht-sudurpashchim",
+  "name": "Himalayan Times (Sudurpashchim)",
+  "lang": "en",
+  "region": "Nepal",
+  "url": "https://thehimalayantimes.com/rssFeed/15/34",
+  "on": true
  }
 ]
